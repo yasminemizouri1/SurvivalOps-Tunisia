@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "question": "Comment rendre l'eau potable en urgence ?",
+    "doc_id": "make-water-safe-during-emergency-p",
+    "page": 1,
+    "context": "After a disaster or emergency, tap water may not be safe to use. Use bottled water for drinking, cooking, and brushing teeth if possible. If bottled water is not available, choose one of the following methods to make your water safe. BOIL: Boil your water for 1 minute. At elevations above 6,500 feet, boil for 3 minutes. Let the water cool. DISINFECT: Add 8 drops or a little less than 1/8 of a teaspoon of 5%-9% unscented household bleach to 1 gallon water. For cloudy tap water, use 16 drops or 1/4 teaspoon. Wait at least 30 minutes before using. FILTER: Choose a water filter labeled to remove parasites, and follow manufacturer's instructions. Most portable water filters do not remove bacteria or viruses. Filtered water might need additional treatment to be safe. Water contaminated with harmful chemicals or toxins cannot be made safe by boiling, disinfecting, or filtering.",
+    "ground_truth": "On peut rendre l'eau potable en la faisant bouillir 1 minute (3 minutes au-dessus de 6 500 pieds d'altitude), en la désinfectant avec de l'eau de Javel non parfumée, ou en la filtrant avec un filtre qui retire les parasites. L'ébullition est la meilleure méthode."
+  },
+  {
+    "id": 2,
+    "question": "Combien de gouttes d'eau de Javel faut-il pour 1 gallon d'eau ?",
+    "doc_id": "make-water-safe-during-emergency-p",
+    "page": 1,
+    "context": "Add 8 drops or a little less than 1/8 of a teaspoon of 5%-9% unscented household bleach to 1 gallon water. For cloudy tap water, use 16 drops or 1/4 teaspoon. Add bleach to water. Mix well. Wait at least 30 minutes before using.",
+    "ground_truth": "Il faut 8 gouttes d'eau de Javel non parfumée (5 à 9 %) pour 1 gallon d'eau, et 16 gouttes si l'eau est trouble. Il faut attendre au moins 30 minutes avant de l'utiliser."
+  },
+  {
+    "id": 3,
+    "question": "Combien de temps la nourriture reste-t-elle sûre sans électricité ?",
+    "doc_id": "cdc_food_safety_power_outage",
+    "page": 1,
+    "context": "KEEP Refrigerator & Freezer Doors CLOSED. 4 Hours in a Refrigerator. 48 Hours in a FULL Freezer. 24 Hours in a HALF-FULL Freezer. Never taste food to determine if it is safe to eat. When in doubt, throw it out. Throw out perishable food in your refrigerator (meat, fish, cut fruits and vegetables, eggs, milk, and leftovers) after 4 hours without power or a cold source.",
+    "ground_truth": "La nourriture reste sûre 4 heures dans un réfrigérateur, 48 heures dans un congélateur plein et 24 heures dans un congélateur à moitié plein, à condition de garder les portes fermées."
+  },
+  {
+    "id": 4,
+    "question": "Quelle quantité minimale d'eau faut-il par personne et par jour ?",
+    "doc_id": "sphere_handbook_2018",
+    "page": 131,
+    "context": "Key indicators: Average volume of water used for drinking and domestic hygiene per household. Minimum of 15 litres per person per day. Determine quantity based on context and phase of response.",
+    "ground_truth": "Au minimum 15 litres par personne et par jour pour la boisson et l'hygiène domestique, la quantité exacte dépendant du contexte et de la phase de la réponse."
+  },
+  {
+    "id": 5,
+    "question": "Quelles sont les étapes du contrôle d'une épidémie en situation d'urgence ?",
+    "doc_id": "who_communicable_disease_emergencies",
+    "page": 113,
+    "context": "4. OUTBREAK CONTROL. This chapter outlines the key activities of outbreak control in an emergency on a step-by-step basis. 4.1 Preparedness. 4.2 Detection. 4.3 Confirmation. 4.4 Response. 4.5 Evaluation.",
+    "ground_truth": "Le contrôle d'une épidémie suit cinq étapes : préparation, détection, confirmation, réponse, puis évaluation."
+  }
+]
