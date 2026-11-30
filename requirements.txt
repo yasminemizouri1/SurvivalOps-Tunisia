@@ -1,2 +1,4 @@
 ragas
 datasets
+openai
+python-dotenv
