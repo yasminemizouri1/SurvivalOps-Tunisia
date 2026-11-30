@@ -1,0 +1,49 @@
+[
+  {
+    "id": 1,
+    "question": "Comment rendre l'eau potable en urgence ?",
+    "answer": "En cas d'urgence, si vous n'avez pas d'eau en bouteille, vous pouvez utiliser l'une des méthodes suivantes pour rendre l'eau potable :\n\n* **Faire bouillir (BOIL) :** Faites bouillir votre eau pendant 1 minute. À une altitude supérieure à 6 500 pieds, faites bouillir pendant 3 minutes, puis laissez l'eau refroidir.\n* **Désinfecter (DISINFECT) :** Ajoutez 8 gouttes (ou un peu moins de 1/8 de cuillère à café) d'eau de Javel domestique non parfumée à 5-9 % pour 1 gallon d'eau. Pour de l'eau du robinet trouble, utilisez 16 gouttes ou 1/4 de cuillère à café. Attendez au moins 30 minutes avant de l'utiliser.\n* **Filtrer (FILTER) :** Choisissez un filtre à eau étiqueté pour éliminer les parasites et suivez les instructions du fabricant (sachant que la plupart des filtres à eau portables n'éliminent pas les bactéries ou les virus et que l'eau filtrée peut nécessiter un traitement supplémentaire).\n\n*(make-water-safe-during-emergency-p, p. 1)*",
+    "tokens": 568,
+    "latency_s": 1.5,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.926
+  },
+  {
+    "id": 2,
+    "question": "Combien de gouttes d'eau de Javel faut-il pour 1 gallon d'eau ?",
+    "answer": "Il faut 8 gouttes (ou un peu moins d'1/8 de cuillère à café) d'eau de Javel non parfumée à 5%-9% pour 1 gallon d'eau claire. Pour de l'eau du robinet trouble, il faut utiliser 16 gouttes (ou 1/4 de cuillère à café).\n\nSource : (make-water-safe-during-emergency-p, p. 1)",
+    "tokens": 260,
+    "latency_s": 0.72,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.828
+  },
+  {
+    "id": 3,
+    "question": "Combien de temps la nourriture reste-t-elle sûre sans électricité ?",
+    "answer": "D'après les passages fournis, le temps pendant lequel la nourriture reste sûre sans électricité dépend du type d'appareil et de son remplissage :\n\n* **Réfrigérateur :** 4 heures (il faut jeter les aliments périssables comme la viande, le poisson, les fruits et légumes coupés, les œufs, le lait et les restes après 4 heures sans électricité ou source de froid).\n* **Congélateur plein :** 48 heures.\n* **Congélateur à moitié plein :** 24 heures.\n\nSource : (cdc_food_safety_power_outage, p. 1)",
+    "tokens": 323,
+    "latency_s": 0.86,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.916
+  },
+  {
+    "id": 4,
+    "question": "Quelle quantité minimale d'eau faut-il par personne et par jour ?",
+    "answer": "La quantité minimale est de 15 litres d'eau par personne et par jour.\n\nSource : (sphere_handbook_2018, p. 131)",
+    "model": "gemini-3.5-flash-lite",
+    "tokens": 169,
+    "latency_s": 0.89,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.904
+  },
+  {
+    "id": 5,
+    "question": "Quelles sont les étapes du contrôle d'une épidémie en situation d'urgence ?",
+    "answer": "Les étapes du contrôle d'une épidémie en situation d'urgence sont :\n1. La préparation (Preparedness)\n2. La détection (Detection)\n3. La confirmation (Confirmation)\n4. La réponse (Response)\n5. L'évaluation (Evaluation)\n\nSource : (who_communicable_disease_emergencies, p. 113)",
+    "model": "gemini-3.5-flash-lite",
+    "tokens": 235,
+    "latency_s": 0.73,
+    "faithfulness": 1.0,
+    "answer_relevancy": 1.0
+  }
+]
