@@ -5,18 +5,23 @@ from ragas.llms import llm_factory
 from ragas.embeddings import OpenAIEmbeddings
 from ragas.metrics.collections import Faithfulness, AnswerRelevancy
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 load_dotenv()
 BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
 API_KEY = os.environ["LLM_API_KEY"]
 MODEL = os.environ["LLM_MODEL"]
 EMBED_MODEL = os.environ.get("EMBED_MODEL", "")
-RESULTS = "data/eval_results.json"
 
 # Usage :
-#   python scripts\eval_ragas.py            -> les 5 questions
-#   python scripts\eval_ragas.py 4 5        -> seulement les questions 4 et 5
-#   python scripts\eval_ragas.py missing    -> seulement celles pas encore notées
+#   python scripts\eval_ragas.py                    -> 5 questions, passage du golden
+#   python scripts\eval_ragas.py retrieve 1         -> question 1 avec la vraie recherche
+#   python scripts\eval_ragas.py retrieve missing   -> celles pas encore notées
 ARGS = sys.argv[1:]
+USE_RETRIEVE = "retrieve" in ARGS
+ARGS = [a for a in ARGS if a != "retrieve"]
+RESULTS = ("data/eval_results_retrieval.json" if USE_RETRIEVE
+           else "data/eval_results.json")
 
 sync_client = OpenAI(api_key=API_KEY, base_url=BASE_URL, timeout=120, max_retries=4)
 async_client = AsyncOpenAI(api_key=API_KEY, base_url=BASE_URL, timeout=120, max_retries=4)
@@ -30,16 +35,22 @@ if EMBED_MODEL:
 else:
     print("EMBED_MODEL vide : seule la Faithfulness sera calculée.")
 
+engine = None
+if USE_RETRIEVE:
+    from app.services.rag_engine import RagEngine
+    engine = RagEngine(embed_model="BAAI/bge-m3")
+    engine.retrieve("eau potable", k=5)  # appel de chauffe, non mesuré
 
-def generate_answer(question, contexts, doc_id, page):
-    """The LLM answers in French, only from the passages, and cites the source."""
-    passages = "\n\n".join(contexts)
+
+def generate_answer(question, passages):
+    """passages = liste de (texte, doc_id, page). Réponse en français, avec sources."""
+    block = "\n\n".join(f"[{d}, p. {p}]\n{t}" for t, d, p in passages)
     prompt = (
         "Tu es un assistant de gestion de crise. Réponds en français, "
         "uniquement à partir des passages ci-dessous. Si la réponse n'y est pas, "
-        "dis-le. Termine par la source au format (document, page).\n\n"
-        f"Passages :\n{passages}\n\nSource : ({doc_id}, p. {page})\n\n"
-        f"Question : {question}"
+        "dis-le. Termine par la source au format (document, page), "
+        "en citant le passage que tu as utilisé.\n\n"
+        f"Passages :\n{block}\n\nQuestion : {question}"
     )
     resp = sync_client.chat.completions.create(
         model=MODEL, messages=[{"role": "user", "content": prompt}]
@@ -75,22 +86,30 @@ async def main():
 
     rows = []
     for it in items:
-        # TODO: quand Yasmine livre retrieve(), remplacer par :
-        # contexts = [r["text"] for r in retrieve(it["question"], k=5)]
-        contexts = [it["context"]]
+        retrieval_ms, hit, sources = None, None, None
+        if USE_RETRIEVE:
+            t = time.time()
+            res = engine.retrieve(it["question"], k=5)
+            retrieval_ms = round((time.time() - t) * 1000)
+            passages = [(r["text"], r.get("doc_id"), r.get("page")) for r in res]
+            sources = [f'{r.get("doc_id")} p.{r.get("page")}' for r in res]
+            hit = any(r.get("doc_id") == it["doc_id"] for r in res)
+        else:
+            passages = [(it["context"], it["doc_id"], it["page"])]
+        contexts = [p[0] for p in passages]
 
         t0 = time.time()
         try:
-            answer, tokens = generate_answer(
-                it["question"], contexts, it["doc_id"], it["page"]
-            )
+            answer, tokens = generate_answer(it["question"], passages)
         except Exception as e:
             print(f"Question {it['id']} : génération échouée -> {e}")
             continue
         latency = round(time.time() - t0, 2)
 
         row = {"id": it["id"], "question": it["question"], "answer": answer,
-               "model": MODEL, "tokens": tokens, "latency_s": latency,
+               "model": MODEL, "mode": "retrieve" if USE_RETRIEVE else "golden",
+               "retrieval_ms": retrieval_ms, "right_doc_in_top5": hit,
+               "sources": sources, "tokens": tokens, "latency_s": latency,
                "faithfulness": None, "answer_relevancy": None}
         try:
             r = await faith.ascore(user_input=it["question"], response=answer,
@@ -103,10 +122,10 @@ async def main():
             print(f"Question {it['id']} : erreur Ragas -> {e}")
         rows.append(row)
         print(f"[{it['id']}] faith={row['faithfulness']} "
-              f"rel={row['answer_relevancy']} tokens={tokens}")
-        time.sleep(5)  # pause pour éviter l'erreur 429 (limite de requêtes)
+              f"rel={row['answer_relevancy']} tokens={tokens} "
+              f"retrieval_ms={retrieval_ms} bon_doc={hit}")
+        time.sleep(5)  # pause pour éviter l'erreur 429
 
-    # fusionne avec les résultats déjà sauvegardés (par id)
     good = [r for r in rows if r["faithfulness"] is not None]
     new_ids = {r["id"] for r in good}
     merged = sorted([r for r in load_old() if r["id"] not in new_ids] + good,
