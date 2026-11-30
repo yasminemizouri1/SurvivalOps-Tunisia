@@ -1,0 +1,537 @@
+[
+  {
+    "id": 1,
+    "question": "Comment rendre l'eau potable en urgence ?",
+    "doc_id": "make-water-safe-during-emergency-p",
+    "page": 1,
+    "modes": {
+      "dense": {
+        "found": true,
+        "latency_ms": 2353,
+        "sources": [
+          {
+            "doc_id": "make-water-safe-during-emergency-p",
+            "page": 1
+          },
+          {
+            "doc_id": "emergency-water-supply-planning-guide-2019-508",
+            "page": 63
+          },
+          {
+            "doc_id": "emergency-water-supply-planning-guide-2019-508",
+            "page": 63
+          },
+          {
+            "doc_id": "emergency-water-supply-planning-guide-2019-508",
+            "page": 63
+          },
+          {
+            "doc_id": "emergency-water-supply-planning-guide-2019-508",
+            "page": 16
+          }
+        ],
+        "contexts": [
+          "Accessible version: https://www.cdc.gov/healthywater/emergency/making-water-safe.html Make Water Safe During an Emergency Water contaminated with harmful chemicals or toxins cannot be made safe by boiling,disinfecting, or ﬁltering. After a disaster or emergency, tap water may not be safe to use. Always listen to your local authorities for speciﬁc advice. Use bottled water for drinking, cooking, and brushing teeth if possible. If bottled water is not available, choose one of the following methods to make your water safe. BOIL This method will kill bacteria, viruses, and parasites. Boiling water is the best method. Boil your water for 1 minute. At elevations above 6,500 feet, boil for 3 minutes. Let the water cool. DISINFECT This method will kill most viruses and bacteria. 30 MIN Mix well. Add bleach to water. Wait at least 30 minutes before using.",
+          "If another public water supply is all that is available to you, you must go to Figure 7.3-1a for instructions. If groundwater is available to you and it is onsite or you are able to arrange for its use by the facility, you must make sure the water supply is potable. If it is not potable, you must determine the ability to isolate potable from non-potable systems and use the non-potable for cooling towers and other non-potable uses. If the available groundwater is potable and capacity is sufficient for all critical areas, you must determine what is needed to bring the water to the critical areas (such as valve isolation, hoses, or pumps). Do not use fire trucks for potable water pumping.",
+          "Do not use fire trucks for potable water pumping. If the available groundwater is potable but the capacity is not sufficient for all critical areas, you must determine what is needed to bring/convey the potable water to limited critical areas as listed in in water use audit (such as valve isolation, hoses, pumps). Do not use fire trucks for potable water pumping. Figure 7.1-1 (page 16)—an overview of how to determine which alternative water supplies are available and which should be used depending on the type of water outage. The first step is to determine the anticipated duration of the water outage. If the anticipated water outage duration is less than 8 hours, the next step is to consider how much water will be needed based on critical function uses identified in the water use audit. Some ways to limit the water use are as follows: use bottled water for drinking;",
+          "use bottled water for drinking; use large containers (for example, 5 and 10 gallon) for food prep, hand washing, and other specialized needs; use large containers and buckets for toilet flushing; use back-up groundwater well(s), if available; use non-potable water for HVAC, if appropriate; label faucets as NON-POTABLE/DO NOT DRINK; consider actions that may be necessary if outage continues longer than 8 hours. If the anticipated water outage duration is more than 8 hours, the next step in that case is to assess the feasibility of potential actions and alternative water supply options, which are as follows: limit available water supplies to critical functions only; label faucets as NON-POTABLE/DO NOT DRINK; use existing and nearby storage tanks: see Section 7.2 and Figure 7.2-1; use other nearby source: see Section 7.3 and Figure 7.3-1; use tanker-transported water:",
+          "✔ ✔Use large containers and buckets for toilet flushing ✔ ✔Use back-up groundwater well(s), if available ✔ ✔Use non-potable water for HVAC, if appropriate ✔ ✔Label faucets as NON-POTABLE/DO NOT DRINK ✔ ✔Consider actions that may be necessary if outage continues longer than 8 hours ASSESS THE FEASIBILITY OF POTENTIAL ACTIONS AND ALTERNATIVE WATER SUPPLY OPTIONS ✔ ✔Limit available water supplies to critical functions only ✔ ✔Label faucets as NON-POTABLE/DO NOT DRINK ✔ ✔Use existing and nearby storage tanks: See Section 7.2 and Figure 7.2-1 ✔ ✔Use other nearby source: See Section 7.3 and Figure 7.3-1 ✔ ✔Use tanker-transported water: See Section 7.4 and Figure 7.4-1 ✔ ✔Use bladders or other storage units: See Section 7.5 and Figure 7.5-1 ✔ ✔Use portable treatment units for nearby source, if appropriate: See Section 7.8 and Figure 7.8-1 7.2. Storage Tanks 7.2.4."
+        ]
+      },
+      "hybrid": {
+        "found": true,
+        "latency_ms": 1341,
+        "sources": [
+          {
+            "doc_id": "make-water-safe-during-emergency-p",
+            "page": 1
+          },
+          {
+            "doc_id": "cdc_hurricane_flooding_messaging",
+            "page": 20
+          },
+          {
+            "doc_id": "emergency-water-supply-planning-guide-2019-508",
+            "page": 63
+          },
+          {
+            "doc_id": "cdc_stacks_48338",
+            "page": 25
+          },
+          {
+            "doc_id": "emergency-water-supply-planning-guide-2019-508",
+            "page": 63
+          }
+        ],
+        "contexts": [
+          "Accessible version: https://www.cdc.gov/healthywater/emergency/making-water-safe.html Make Water Safe During an Emergency Water contaminated with harmful chemicals or toxins cannot be made safe by boiling,disinfecting, or ﬁltering. After a disaster or emergency, tap water may not be safe to use. Always listen to your local authorities for speciﬁc advice. Use bottled water for drinking, cooking, and brushing teeth if possible. If bottled water is not available, choose one of the following methods to make your water safe. BOIL This method will kill bacteria, viruses, and parasites. Boiling water is the best method. Boil your water for 1 minute. At elevations above 6,500 feet, boil for 3 minutes. Let the water cool. DISINFECT This method will kill most viruses and bacteria. 30 MIN Mix well. Add bleach to water. Wait at least 30 minutes before using.",
+          "Note: Do not use your fireplace for cooking until the chimney has been inspected for cracks and damage. Sparks may escape into your attic through an undetected crack and start a fire. For more information about how to keep food safe during a disaster, visit https://www.cdc.gov/disasters/foodwater/facts.html. 20 Preparedness and Safety Messaging for Hurricanes, Flooding, and Similar Disasters | KEY MESSAGES Water Safe drinking water ■ ■After an emergency, especially after flooding, drinking water may not be available or safe to drink for personal use. ■ ■Do not use water you suspect or have been told is contaminated to wash dishes, brush your teeth, wash and prepare food, make ice, or make baby formula. ■ ■Alcohol dehydrates the body, which increases the need for drinking water. ■ ■Floods and other disasters can damage drinking water wells and lead to aquifer and well",
+          "If another public water supply is all that is available to you, you must go to Figure 7.3-1a for instructions. If groundwater is available to you and it is onsite or you are able to arrange for its use by the facility, you must make sure the water supply is potable. If it is not potable, you must determine the ability to isolate potable from non-potable systems and use the non-potable for cooling towers and other non-potable uses. If the available groundwater is potable and capacity is sufficient for all critical areas, you must determine what is needed to bring the water to the critical areas (such as valve isolation, hoses, or pumps). Do not use fire trucks for potable water pumping.",
+          "3. Sanitize by immersing for 1 minute in a solution of 1 cup (8 ounces or 250 milliliters) of chlorine bleach (5.25%, unscented) in 5 gallons of clean water. 4. Allow to air dry. Note: Do not use your fireplace for cooking until the chimney has been inspected for cracks and damage. Sparks may escape into your attic through an undetected crack and start a fire. WATER Safe Drinking Water  After an emergency, especially after flooding, drinking water may not be available or safe to drink for personal use.  Do not use water you suspect or have been told is contaminated to wash dishes, brush your teeth, wash and prepare food, make ice, or make baby formula.  Alcohol dehydrates the body, which increases the need for drinking water.  Floods and other disasters can damage drinking water wells and lead to aquifer and well contamination.",
+          "Do not use fire trucks for potable water pumping. If the available groundwater is potable but the capacity is not sufficient for all critical areas, you must determine what is needed to bring/convey the potable water to limited critical areas as listed in in water use audit (such as valve isolation, hoses, pumps). Do not use fire trucks for potable water pumping. Figure 7.1-1 (page 16)—an overview of how to determine which alternative water supplies are available and which should be used depending on the type of water outage. The first step is to determine the anticipated duration of the water outage. If the anticipated water outage duration is less than 8 hours, the next step is to consider how much water will be needed based on critical function uses identified in the water use audit. Some ways to limit the water use are as follows: use bottled water for drinking;"
+        ]
+      },
+      "rerank": {
+        "found": true,
+        "latency_ms": 7008,
+        "sources": [
+          {
+            "doc_id": "make-water-safe-during-emergency-p",
+            "page": 1
+          },
+          {
+            "doc_id": "cdc_stacks_48338",
+            "page": 25
+          },
+          {
+            "doc_id": "emergency-water-supply-planning-guide-2019-508",
+            "page": 63
+          },
+          {
+            "doc_id": "cdc_power_outage_fact_sheet",
+            "page": 1
+          },
+          {
+            "doc_id": "cdc_hurricane_flooding_messaging",
+            "page": 20
+          }
+        ],
+        "contexts": [
+          "Accessible version: https://www.cdc.gov/healthywater/emergency/making-water-safe.html Make Water Safe During an Emergency Water contaminated with harmful chemicals or toxins cannot be made safe by boiling,disinfecting, or ﬁltering. After a disaster or emergency, tap water may not be safe to use. Always listen to your local authorities for speciﬁc advice. Use bottled water for drinking, cooking, and brushing teeth if possible. If bottled water is not available, choose one of the following methods to make your water safe. BOIL This method will kill bacteria, viruses, and parasites. Boiling water is the best method. Boil your water for 1 minute. At elevations above 6,500 feet, boil for 3 minutes. Let the water cool. DISINFECT This method will kill most viruses and bacteria. 30 MIN Mix well. Add bleach to water. Wait at least 30 minutes before using.",
+          "3. Sanitize by immersing for 1 minute in a solution of 1 cup (8 ounces or 250 milliliters) of chlorine bleach (5.25%, unscented) in 5 gallons of clean water. 4. Allow to air dry. Note: Do not use your fireplace for cooking until the chimney has been inspected for cracks and damage. Sparks may escape into your attic through an undetected crack and start a fire. WATER Safe Drinking Water  After an emergency, especially after flooding, drinking water may not be available or safe to drink for personal use.  Do not use water you suspect or have been told is contaminated to wash dishes, brush your teeth, wash and prepare food, make ice, or make baby formula.  Alcohol dehydrates the body, which increases the need for drinking water.  Floods and other disasters can damage drinking water wells and lead to aquifer and well contamination.",
+          "use bottled water for drinking; use large containers (for example, 5 and 10 gallon) for food prep, hand washing, and other specialized needs; use large containers and buckets for toilet flushing; use back-up groundwater well(s), if available; use non-potable water for HVAC, if appropriate; label faucets as NON-POTABLE/DO NOT DRINK; consider actions that may be necessary if outage continues longer than 8 hours. If the anticipated water outage duration is more than 8 hours, the next step in that case is to assess the feasibility of potential actions and alternative water supply options, which are as follows: limit available water supplies to critical functions only; label faucets as NON-POTABLE/DO NOT DRINK; use existing and nearby storage tanks: see Section 7.2 and Figure 7.2-1; use other nearby source: see Section 7.3 and Figure 7.3-1; use tanker-transported water:",
+          "• Keeping Food Safe in an Emergency, United States Department of Agriculture (www.fsis.usda.gov/oa/pubs/pofeature.htm) Fact sheet and FAQs on food and water safety including guidance on when to discard perishable foods. • Being Prepared, American Red Cross (www.redcross.org/services/disaster/beprepared) Comprehensive site on preparing for emergencies including power outages. • Food Safety Office, CDC (www.cdc.gov/foodsafety) Comprehensive food safety information. Safe Drinking Water When power goes out, water purification systems may not be functioning fully. Safe water for drinking, cooking, and personal hygiene includes bottled, boiled, or treated water. Your state or local health department can make specific recommendations for boiling or treating water in your area. Here are some general rules concerning water for drinking, cooking, and personal hygiene. Remember:",
+          "Note: Do not use your fireplace for cooking until the chimney has been inspected for cracks and damage. Sparks may escape into your attic through an undetected crack and start a fire. For more information about how to keep food safe during a disaster, visit https://www.cdc.gov/disasters/foodwater/facts.html. 20 Preparedness and Safety Messaging for Hurricanes, Flooding, and Similar Disasters | KEY MESSAGES Water Safe drinking water ■ ■After an emergency, especially after flooding, drinking water may not be available or safe to drink for personal use. ■ ■Do not use water you suspect or have been told is contaminated to wash dishes, brush your teeth, wash and prepare food, make ice, or make baby formula. ■ ■Alcohol dehydrates the body, which increases the need for drinking water. ■ ■Floods and other disasters can damage drinking water wells and lead to aquifer and well"
+        ]
+      }
+    }
+  },
+  {
+    "id": 2,
+    "question": "Combien de gouttes d'eau de Javel faut-il pour 1 gallon d'eau ?",
+    "doc_id": "make-water-safe-during-emergency-p",
+    "page": 1,
+    "modes": {
+      "dense": {
+        "found": false,
+        "latency_ms": 391,
+        "sources": [
+          {
+            "doc_id": "basic_preparedness",
+            "page": 21
+          },
+          {
+            "doc_id": "who_communicable_disease_emergencies",
+            "page": 244
+          },
+          {
+            "doc_id": "who_communicable_disease_emergencies",
+            "page": 203
+          },
+          {
+            "doc_id": "who_communicable_disease_emergencies",
+            "page": 245
+          },
+          {
+            "doc_id": "cdc_stacks_48338",
+            "page": 27
+          }
+        ],
+        "contexts": [
+          "| Youshouldstoreatleastonegallonof waterperpersonperday Anormallyactive . person needs at least one-half gallon of water daily just for drinking . Additionally indeterminingadequatequantities takethefollowingintoaccount: , , | HowMuchWaterdoINeed? |\n| --- | --- |\n| • Individualneedsvary dependingonage physicalcondition activity diet and , , , , , |  |\n| climate . |  |\n| • Children nursingmothers andillpeopleneedmorewater , , . |  |",
+          "238 * Communicable disease control in emergencies – A field manual Table A7.2 Preparation and use of disinfectants Measurements used: 1 teaspoon = 5 ml; 1 tablespoon = 15 ml; 1 cup = 200 ml. Do not use metallic bucket for preparation and storage of chlorinated solutions",
+          "| Water Quantity | Averagerequirements 20litresperpersonperday |\n| --- | --- |\n| Quality | 250peopleperwaterpoint not moreth an 150m etresfromhousing |\n| Sanitation |  |\n| Latrine | Ideally1perfamily Minimu m 1s eatpe r20people 30metres f rom hou sing |\n| Refusedisposal | 1communalpitper500people 2 x5x2met res |\n| Shelter |  |\n| Individualrequirements | 35squaremetresperperson . |\n| Collectiverequirements | 30squaremetresperperson includingshelter sanitation services warehousing access , , , , |\n| Householdfuel |  |\n| Firewood | 15kgperhouseholdperday wit ho nee conomics tove perfamily theneedsmaybe , reducedto5kgperstoveperday |",
+          "| ITEM | Population(+numbersexpectedtofallill) |  |  |  |  |  | Yourarea |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  | 5000 | 10000 | 15000 | 20000 | 50000 | 100000 |  |\n|  | (10) | (20) | (30) | (40) | (100) | (200) |  |\n| Rehydrationsupplies |  |  |  |  |  |  |  |\n| ORSpackets(for1litreeach) | 65 | 130 | 195 | 260 | 650 | 1300 |  |\n| Nasogastrictubes(adults) 53/35mm . . (16Flack)50cm | 1 | 1 | 1 | 2 | 3 | 6 |  |\n| Nasogastrictubes(children) | 1 | 1 | 1 | 2 | 3 | 6 |  |\n| Ringer’slactatebags 1litre , , withgivi ngsets | 12 | 24 | 36 | 48 | 120 | 240 |  |\n| Scalpveinsets | 2 | 3 | 4 | 5 | 10 | 20 |  |\n| Antimicrobial |  |  |  |  |  |  |  |\n| Doxycycline 100mg(adults) , | 6 | 12 | 18 | 24 | 60 | 120 |  |\n| Erythromycin 250mg , (children) | 24 | 48 | 72 | 96 | 240 | 480 |  |\n| Othertreatmentsupplies |  |  |  |  |  |  |  |\n| Largewaterdispenserswith tap (m arked at 5 –10 lit res) | 1 | 1 | 1 | 2 | 2 | 4 |  |\n| 1 -litre bottles for ORS solution | 2 | 4 | 6 | 12 | 20 | 40 |  |\n| 0 so.5 lu- tli it or ne bottles for ORS | 2 | 4 | 6 | 12 | 20 | 20 |  |\n| Tumblers 200ml , | 4 | 8 | 12 | 16 | 40 | 80 |  |\n| Teaspoons | 2 | 4 | 6 | 8 | 20 | 40 |  |\n| Cottonwool kg , | 1/2 | 1 | 11/2 | 2 | 5 | 10 |  |\n| Adhesivetape reels , | 1 | 1 | 1 | 2 | 3 | 6 |  |",
+          "9/8/17  Add a little less than 1/8 teaspoon (8 drops or about 0.5 milliliters) for each gallon of clear water (or 2 drops of bleach for each liter or each quart of clear water).  If you do not have clear water or are not able to filter the water to make it clear, add a little less than ¼ teaspoon (16 drops, or about 1 milliliter) of bleach for each gallon of cloudy water (or 4 drops of bleach for each liter or each quart of cloudy water). Stir the mixture well.  Let it stand for at least 30 minutes before using.  Store the disinfected water in clean, disinfected containers with tight covers. When using 8.25% unscented liquid household chlorine bleach:"
+        ]
+      },
+      "hybrid": {
+        "found": true,
+        "latency_ms": 1221,
+        "sources": [
+          {
+            "doc_id": "cdc_stacks_48338",
+            "page": 27
+          },
+          {
+            "doc_id": "make-water-safe-during-emergency-p",
+            "page": 1
+          },
+          {
+            "doc_id": "who_communicable_disease_emergencies",
+            "page": 257
+          },
+          {
+            "doc_id": "emergency-water-supply-planning-guide-2019-508",
+            "page": 26
+          },
+          {
+            "doc_id": "basic_preparedness",
+            "page": 21
+          }
+        ],
+        "contexts": [
+          "9/8/17  Add a little less than 1/8 teaspoon (8 drops or about 0.5 milliliters) for each gallon of clear water (or 2 drops of bleach for each liter or each quart of clear water).  If you do not have clear water or are not able to filter the water to make it clear, add a little less than ¼ teaspoon (16 drops, or about 1 milliliter) of bleach for each gallon of cloudy water (or 4 drops of bleach for each liter or each quart of cloudy water). Stir the mixture well.  Let it stand for at least 30 minutes before using.  Store the disinfected water in clean, disinfected containers with tight covers. When using 8.25% unscented liquid household chlorine bleach:",
+          "Wait at least 30 minutes before using. + Add 8 drops or a little less than 1/8 of a teaspoon of 5%-9% unscented household bleach to 1 gallon water. For cloudy tap water, use 16 drops or ¼ teaspoon. If you don't have household bleach, chlorine dioxide tablets or iodine can be used according to label instructions. FILTER This method can remove parasites. Most portable water ﬁlters do not remove bacteria or viruses. Choose a water ﬁlter labeled to remove parasites, and follow manufacturer’s instructions. Filtered water might need additional treatment to be safe. Learn more: www.cdc.gov/healthywater/emergency/making-water-safe.html CS334749-A",
+          "• sodium hypochlorite; • commercial liquid bleaches such as household bleach (e.g. Chlorox®, Eau-de- Javel), which generally contain 5% (50 g/litre or 50 000 ppm) available chlorine. However, the latter preparations lose a proportion of their chlorine content over time. Thick bleach solutions should never be used directly for disinfection purposes in disasters as they contain potentially poisonous additives. To prepare a 0.1% chlorine solution with commercial bleach, make a 1 in 50 dilution, i.e. 1 part bleach in 49 parts water to give final concentrations of available chlorine of 0.1%. (For example, this could entail adding 20 ml of bleach to approximately 1 litre of water.) Similarly, to make a 0.5% chlorine solution, make a 1 in 10 dilution, i.e. 1 part bleach in 9 parts water to give final concentrations of available chlorine of 0.5% (e.g. add 100 ml of bleach to 900 ml water.)",
+          "Consideration should be given to obtaining and storing hard-to-find fittings and other necessary hardware. The above chlorine solution can be prepared by adding 1 gallon of 5.25%-6.0% sodium hypochlorite (unscented regular household bleach) into every 1,000 gallons of water. After at least 30 minutes of contact time, this solution will need to be drained. Check with the local wastewater utility to determine the appropriate method for disposal of this solution. The tank should be flushed with a safe source of water and drained. Water stored in the tanker truck or potable tank should be maintained at a free chlorine residual between 0.5 mg/L and 2.0 mg/L. Levels above 2.0 mg/L can sometimes create taste issues and make water less palatable. Warm weather conditions can cause chlorine to dissipate from the tanks, so more frequent monitoring of chlorine levels may be necessary.",
+          "| Youshouldstoreatleastonegallonof waterperpersonperday Anormallyactive . person needs at least one-half gallon of water daily just for drinking . Additionally indeterminingadequatequantities takethefollowingintoaccount: , , | HowMuchWaterdoINeed? |\n| --- | --- |\n| • Individualneedsvary dependingonage physicalcondition activity diet and , , , , , |  |\n| climate . |  |\n| • Children nursingmothers andillpeopleneedmorewater , , . |  |"
+        ]
+      },
+      "rerank": {
+        "found": true,
+        "latency_ms": 11189,
+        "sources": [
+          {
+            "doc_id": "cdc_hurricane_flooding_messaging",
+            "page": 22
+          },
+          {
+            "doc_id": "cdc_stacks_48338",
+            "page": 27
+          },
+          {
+            "doc_id": "cdc_stacks_48338",
+            "page": 27
+          },
+          {
+            "doc_id": "make-water-safe-during-emergency-p",
+            "page": 1
+          },
+          {
+            "doc_id": "emergency-water-supply-planning-guide-2019-508",
+            "page": 26
+          }
+        ],
+        "contexts": [
+          "When using 8.25% unscented liquid household chlorine bleach: ■ ■Add a little less than 1 / 8 teaspoon (6 drops or about 0.5 milliliters) of unscented liquid household chlorine (8.25%) bleach for each gallon of clear water (or 2 drops of bleach for each liter or each quart of clear water). ■ ■If you do not have clear water or are not able to filter the water to make it clear, add 12 drops (about 1 milliliter) of bleach for each gallon of cloudy water (or 3 drops of bleach for each liter or each quart of cloudy water). Filters Many portable water filters can remove disease-causing parasites such as Cryptosporidium and Giardia from drinking water. ■ ■If you are choosing a portable water filter, try to pick one that has a filter pore size small enough to remove both bacteria and parasites. Most portable water filters do not remove bacteria or viruses.",
+          " Add a little less than 1/8 teaspoon (6 drops or about 0.5 milliliters) of unscented liquid household chlorine (8.25%) bleach for each gallon of clear water (or 2 drops of bleach for each liter or each quart of clear water).  If you do not have clear water or are not able to filter the water to make it clear, add 12 drops (about 1 milliliter) of bleach for each gallon of cloudy water (or 3 drops of bleach for each liter or each quart of cloudy water). Filters: Many portable water filters can remove disease-causing parasites such as Cryptosporidium and Giardia from drinking water.  If you are choosing a portable water filter, try to pick one that has a filter pore size small enough to remove both bacteria and parasites. Most portable water filters do not remove bacteria or viruses.  Carefully read and follow the manufacturer’s instructions for the water filter.",
+          "9/8/17  Add a little less than 1/8 teaspoon (8 drops or about 0.5 milliliters) for each gallon of clear water (or 2 drops of bleach for each liter or each quart of clear water).  If you do not have clear water or are not able to filter the water to make it clear, add a little less than ¼ teaspoon (16 drops, or about 1 milliliter) of bleach for each gallon of cloudy water (or 4 drops of bleach for each liter or each quart of cloudy water). Stir the mixture well.  Let it stand for at least 30 minutes before using.  Store the disinfected water in clean, disinfected containers with tight covers. When using 8.25% unscented liquid household chlorine bleach:",
+          "Wait at least 30 minutes before using. + Add 8 drops or a little less than 1/8 of a teaspoon of 5%-9% unscented household bleach to 1 gallon water. For cloudy tap water, use 16 drops or ¼ teaspoon. If you don't have household bleach, chlorine dioxide tablets or iodine can be used according to label instructions. FILTER This method can remove parasites. Most portable water ﬁlters do not remove bacteria or viruses. Choose a water ﬁlter labeled to remove parasites, and follow manufacturer’s instructions. Filtered water might need additional treatment to be safe. Learn more: www.cdc.gov/healthywater/emergency/making-water-safe.html CS334749-A",
+          "Consideration should be given to obtaining and storing hard-to-find fittings and other necessary hardware. The above chlorine solution can be prepared by adding 1 gallon of 5.25%-6.0% sodium hypochlorite (unscented regular household bleach) into every 1,000 gallons of water. After at least 30 minutes of contact time, this solution will need to be drained. Check with the local wastewater utility to determine the appropriate method for disposal of this solution. The tank should be flushed with a safe source of water and drained. Water stored in the tanker truck or potable tank should be maintained at a free chlorine residual between 0.5 mg/L and 2.0 mg/L. Levels above 2.0 mg/L can sometimes create taste issues and make water less palatable. Warm weather conditions can cause chlorine to dissipate from the tanks, so more frequent monitoring of chlorine levels may be necessary."
+        ]
+      }
+    }
+  },
+  {
+    "id": 3,
+    "question": "Combien de temps la nourriture reste-t-elle sûre sans électricité ?",
+    "doc_id": "cdc_food_safety_power_outage",
+    "page": 1,
+    "modes": {
+      "dense": {
+        "found": true,
+        "latency_ms": 347,
+        "sources": [
+          {
+            "doc_id": "cdc_power_outage_fact_sheet",
+            "page": 1
+          },
+          {
+            "doc_id": "cdc_food_safety_power_outage",
+            "page": 1
+          },
+          {
+            "doc_id": "basic_preparedness",
+            "page": 30
+          },
+          {
+            "doc_id": "ready_gov_hazard_info_sheets",
+            "page": 23
+          },
+          {
+            "doc_id": "cdc_hurricane_flooding_messaging",
+            "page": 19
+          }
+        ],
+        "contexts": [
+          "What You Need to Know When the Power Goes Out Unexpectedly CDC offers these tips to help you prepare for and cope with sudden loss of power. Food Safety If the power is out for less than 2 hours, then the food in your refrigerator and freezer will be safe to consume. While the power is out, keep the refrigerator and freezer doors closed as much as possible to keep food cold for longer. If the power is out for longer than 2 hours, follow the guidelines below: • For the Freezer section: A freezer that is half full will hold food safely for up to 24 hours. A full freezer will hold food safely for 48 hours. Do not open the freezer door if you can avoid it. • For the Refrigerated section: Pack milk, other dairy products, meat, fish, eggs, gravy, and spoilable leftovers into a cooler surrounded by ice. Inexpensive Styrofoam coolers are fine for this purpose.",
+          "Accessible version: https://www.cdc.gov/foodsafety/food-safety-during-a-power-outage.html Eat Safe Food after a Power Outage Refrigerated or frozen foods may not be safe to eat after the loss of power. Find out what you can do to keep food safe during a power outage, and E E E G Z R I R E A R F T F when you need to throw away food that could make you sick. Before Prepare for emergencies or natural disasters R O E R R and gel packs to help keep your food at 40°F or below. Have a cooler handy. Freeze containers of water Keep appliance thermometers in your refrigerator and freezer. The refrigerator should be at 40°F or below. The freezer should be at 0°F or below. 40° 0° Buy dry ice or block ice to keep food cold in the refrigerator if the power might be out for a long time. During 4 Hours 48 Hours 24 Hours in a HALF-FULL in a KEEP Refrigerator Refrigerator & Freezer Doors",
+          "Cooking • Alternative cooking sources in times of emergency include candle warmers, chaﬁ ng dishes, fondue pots, or a ﬁ replace. • Charcoal grills and camp stoves are for outdoor use only. • Commercially canned food may be eaten out of the can without warming. • To heat food in a can: 1. Remove the label. 2. Thoroughly wash and disinfect the can. (Use a diluted solution of one part bleach to ten parts water.) 3. Open the can before heating. Managing without Power Here are two options for keeping food safe if you are without power for a long period: • Look for alternate storage space for your perishable food. • Use dry ice. Twenty-ﬁ ve pounds of dry ice will keep a 10-cubic-foot freezer below freezing for 3-4 days. Use care when handling dry ice, and wear dry, heavy gloves to avoid injury. 1.5 Hazard-Speciﬁ c Preparedness Are You Ready? Hazard-Speciﬁ c Preparedness 1.5",
+          "Plan for alternative power sources that you can use to charge devices. Keep freezers and refrigerators closed. A refrigerator will keep food cold for about 4 hours. A full freezer will stay a safe temperature for about 48 hours. Do not store food in the outside or in the snow during cold weather. Know how to stay cool in extreme heat, even when the power is out. Find places with air conditioning that you can go to. Find shade, wet your skin with water, avoid high-energy activities and wear lightweight, light-colored clothing. Unplug appliances, equipment and electronics to avoid damage from electrical surges. Use surge protection devices. Determine whether your phone will work in a power outage and how long your battery backup will last. Remember that landline phones will not work if the lines are damaged. Make a plan to stay warm if a power outage happens in the winter.",
+          "Thawed food that contains ice crystals can be refrozen or cooked. Freezers, if left unopened and full during a power outage, will keep food safe for 48 hours (24 hours if half full). How to reuse commercially prepared cans and retort pouches (like flexible, shelf-stable juice and seafood packages) ■ ■Remove labels if they are removable."
+        ]
+      },
+      "hybrid": {
+        "found": true,
+        "latency_ms": 937,
+        "sources": [
+          {
+            "doc_id": "basic_preparedness",
+            "page": 30
+          },
+          {
+            "doc_id": "ready_gov_hazard_info_sheets",
+            "page": 23
+          },
+          {
+            "doc_id": "ready_gov_hazard_info_sheets",
+            "page": 22
+          },
+          {
+            "doc_id": "ready_gov_power_outage",
+            "page": 2
+          },
+          {
+            "doc_id": "cdc_food_safety_power_outage",
+            "page": 1
+          }
+        ],
+        "contexts": [
+          "Cooking • Alternative cooking sources in times of emergency include candle warmers, chaﬁ ng dishes, fondue pots, or a ﬁ replace. • Charcoal grills and camp stoves are for outdoor use only. • Commercially canned food may be eaten out of the can without warming. • To heat food in a can: 1. Remove the label. 2. Thoroughly wash and disinfect the can. (Use a diluted solution of one part bleach to ten parts water.) 3. Open the can before heating. Managing without Power Here are two options for keeping food safe if you are without power for a long period: • Look for alternate storage space for your perishable food. • Use dry ice. Twenty-ﬁ ve pounds of dry ice will keep a 10-cubic-foot freezer below freezing for 3-4 days. Use care when handling dry ice, and wear dry, heavy gloves to avoid injury. 1.5 Hazard-Speciﬁ c Preparedness Are You Ready? Hazard-Speciﬁ c Preparedness 1.5",
+          "Plan for alternative power sources that you can use to charge devices. Keep freezers and refrigerators closed. A refrigerator will keep food cold for about 4 hours. A full freezer will stay a safe temperature for about 48 hours. Do not store food in the outside or in the snow during cold weather. Know how to stay cool in extreme heat, even when the power is out. Find places with air conditioning that you can go to. Find shade, wet your skin with water, avoid high-energy activities and wear lightweight, light-colored clothing. Unplug appliances, equipment and electronics to avoid damage from electrical surges. Use surge protection devices. Determine whether your phone will work in a power outage and how long your battery backup will last. Remember that landline phones will not work if the lines are damaged. Make a plan to stay warm if a power outage happens in the winter.",
+          "may cause injuries, disease may cause food spoilage stores, gas stations, ATMs, banks, schools and water contamination. and other services to may disrupt communications, water utilities, and transportation for a Power outages . . . or death, or prevent use of medical devices. close. long time. PROTECT YOURSELF FROM A POWER OUTAGE Keep freezers and refrigerators closed. Unplug appliances and electronics to avoid damage from electrical surges. Use generators outdoors and at least 20 feet away from building openings. Make a plan for refrigerating medicines and powering medical devices. Stay fire safe. Do not use a gas stove to heat your home. If safe, go to an alternate location for heat or cooling. Keep mobile phones and electronic equipment charged. HOW TO STAY SAFE FROM A POWER OUTAGE Prepare Be Safe NOW Survive DURING AFTER Create a communications plan and keep a paper copy.",
+          "Keep freezers and refrigerators closed. A refrigerator will keep food cold for about 4 hours. A full freezer will stay a safe temperature for about 48 hours. Do not store food in the outside or in the snow during cold weather.",
+          "in a KEEP Refrigerator Refrigerator & Freezer Doors in a FULL Freezer Freezer CLOSED After 4 hours without power, put refrigerated perishable foods in a cooler. Add ice or another cold source to keep them at 40°F or below. After Never taste food to determine if it is safe to eat. When in doubt, throw it out. Throw out perishable food in your refrigerator (meat, ÿsh, cut fruits and vegetables, eggs, milk, and leftovers) after 4 hours without power or a cold source. Throw out any food with an unusual odor, color, or texture. Check temperatures of food kept in coolers or your refrigerator with a cold source. Throw out food above 40°F. If you have an appliance thermometer in your freezer, check to see if it is still at 40 °F or below. You can safely refreeze or cook thawed frozen food that still contains ice crystals or is at 40 °F or below. www.cdc.gov/foodsafety CS310309-A"
+        ]
+      },
+      "rerank": {
+        "found": true,
+        "latency_ms": 5857,
+        "sources": [
+          {
+            "doc_id": "cdc_power_outage_fact_sheet",
+            "page": 1
+          },
+          {
+            "doc_id": "cdc_food_safety_power_outage",
+            "page": 1
+          },
+          {
+            "doc_id": "cdc_food_safety_power_outage",
+            "page": 1
+          },
+          {
+            "doc_id": "ready_gov_power_outage",
+            "page": 2
+          },
+          {
+            "doc_id": "basic_preparedness",
+            "page": 30
+          }
+        ],
+        "contexts": [
+          "What You Need to Know When the Power Goes Out Unexpectedly CDC offers these tips to help you prepare for and cope with sudden loss of power. Food Safety If the power is out for less than 2 hours, then the food in your refrigerator and freezer will be safe to consume. While the power is out, keep the refrigerator and freezer doors closed as much as possible to keep food cold for longer. If the power is out for longer than 2 hours, follow the guidelines below: • For the Freezer section: A freezer that is half full will hold food safely for up to 24 hours. A full freezer will hold food safely for 48 hours. Do not open the freezer door if you can avoid it. • For the Refrigerated section: Pack milk, other dairy products, meat, fish, eggs, gravy, and spoilable leftovers into a cooler surrounded by ice. Inexpensive Styrofoam coolers are fine for this purpose.",
+          "Accessible version: https://www.cdc.gov/foodsafety/food-safety-during-a-power-outage.html Eat Safe Food after a Power Outage Refrigerated or frozen foods may not be safe to eat after the loss of power. Find out what you can do to keep food safe during a power outage, and E E E G Z R I R E A R F T F when you need to throw away food that could make you sick. Before Prepare for emergencies or natural disasters R O E R R and gel packs to help keep your food at 40°F or below. Have a cooler handy. Freeze containers of water Keep appliance thermometers in your refrigerator and freezer. The refrigerator should be at 40°F or below. The freezer should be at 0°F or below. 40° 0° Buy dry ice or block ice to keep food cold in the refrigerator if the power might be out for a long time. During 4 Hours 48 Hours 24 Hours in a HALF-FULL in a KEEP Refrigerator Refrigerator & Freezer Doors",
+          "in a KEEP Refrigerator Refrigerator & Freezer Doors in a FULL Freezer Freezer CLOSED After 4 hours without power, put refrigerated perishable foods in a cooler. Add ice or another cold source to keep them at 40°F or below. After Never taste food to determine if it is safe to eat. When in doubt, throw it out. Throw out perishable food in your refrigerator (meat, ÿsh, cut fruits and vegetables, eggs, milk, and leftovers) after 4 hours without power or a cold source. Throw out any food with an unusual odor, color, or texture. Check temperatures of food kept in coolers or your refrigerator with a cold source. Throw out food above 40°F. If you have an appliance thermometer in your freezer, check to see if it is still at 40 °F or below. You can safely refreeze or cook thawed frozen food that still contains ice crystals or is at 40 °F or below. www.cdc.gov/foodsafety CS310309-A",
+          "Keep freezers and refrigerators closed. A refrigerator will keep food cold for about 4 hours. A full freezer will stay a safe temperature for about 48 hours. Do not store food in the outside or in the snow during cold weather.",
+          "Cooking • Alternative cooking sources in times of emergency include candle warmers, chaﬁ ng dishes, fondue pots, or a ﬁ replace. • Charcoal grills and camp stoves are for outdoor use only. • Commercially canned food may be eaten out of the can without warming. • To heat food in a can: 1. Remove the label. 2. Thoroughly wash and disinfect the can. (Use a diluted solution of one part bleach to ten parts water.) 3. Open the can before heating. Managing without Power Here are two options for keeping food safe if you are without power for a long period: • Look for alternate storage space for your perishable food. • Use dry ice. Twenty-ﬁ ve pounds of dry ice will keep a 10-cubic-foot freezer below freezing for 3-4 days. Use care when handling dry ice, and wear dry, heavy gloves to avoid injury. 1.5 Hazard-Speciﬁ c Preparedness Are You Ready? Hazard-Speciﬁ c Preparedness 1.5"
+        ]
+      }
+    }
+  },
+  {
+    "id": 4,
+    "question": "Quelle quantité minimale d'eau faut-il par personne et par jour ?",
+    "doc_id": "sphere_handbook_2018",
+    "page": 131,
+    "modes": {
+      "dense": {
+        "found": false,
+        "latency_ms": 360,
+        "sources": [
+          {
+            "doc_id": "sphere_handbook_2018",
+            "page": 170
+          },
+          {
+            "doc_id": "sphere_handbook_2018",
+            "page": 132
+          },
+          {
+            "doc_id": "sphere_handbook_2018",
+            "page": 132
+          },
+          {
+            "doc_id": "basic_preparedness",
+            "page": 21
+          },
+          {
+            "doc_id": "who_communicable_disease_emergencies",
+            "page": 40
+          }
+        ],
+        "contexts": [
+          "| Survivingneeds:waterintake (drinkingandfood) | 2 .5–3 litres per person per day (depends on climate and individualphysiology) |\n| --- | --- |\n| Basichygienepractices | 2–6 litres per person per day (depends on social and culturalnorms) |\n| Basiccookingneeds | 3–6 litres per person per day (depends on food type , socialandculturalnorms) |\n| Healthcentresandhospitals | 5litresperoutpatient 40–60 litres per in-patient per day 100litrespersurgicalinterventionanddelivery Additionalquantitiesmaybeneededforlaundry equipment flushing toilets and so on , |\n| Choleracentres | 60litresperpatientperday 15litrespercarerperday |\n| Viralhaemorrhagicfevercentre | 300–400 litres per patient per day |\n| Therapeuticfeedingcentres | 30 litres per in-patient per day 15litrespercarerperday |\n| Mobileclinicwithinfrequentvisits | 1litreperpatientperday |\n| Mobileclinicwithfrequentvisits | 5litresperpatientperday |\n| Oralrehydrationpoints(ORPs) | 10litresperpatientperday |\n| Reception/transitcentres | 15litresperpersonperdayifstayismorethanoneday 3 litres per person per day if stay is limited to day-time |\n| Schools | 3litresperpupilperdayfordrinkingandhandwashing (Usefortoiletsnotincluded:seePublictoiletsbelow) |\n| Mosques | 2–5 litres per person per day for washing and drinking |\n| Publictoilets | 1–2 litres per user per day for hand washing 2–8 litres per cubicle per day for toilet cleaning |\n| Allflushingtoilets | 20–40 litres per user per day for conventional flushing toiletsconnectedtoasewer 3–5 litres per user per day for pour-flush toilets |\n| Analwashing | 1–2 litres per person per day |\n| Livestock | 20–30 litres per large or medium animal per day 5litrespersmallanimalperday |",
+          "In an urban middle-income context, 50 litres per person per day may be the minimum acceptable amount to maintain health and dignity. The consequences of providing different quantities of water should be reviewed against morbidity and mortality rates for WASH-related diseases. Coordinate with other WASH actors to agree on a common minimum for quantity in context. For guidance on determining water quantities for human, livestock, institutional and other uses ⊕ see Essential healthcare – communicable diseases standards 2.1.1 to 2.1.4 and WASH Appendix 3. For emergency livestock water needs ⊕ see LEGS Handbook. Minimum basic survival water needs: Water needs will vary within the population, particularly for persons with disabilities or facing mobility barriers, and among groups with different religious practices. Measurement:",
+          "Water supply Needs: The quantity of water needed for drinking, hygiene and domestic use depends upon the context and phase of a response. It will be influenced by factors such as pre-crisis use and habits, excreta containment design and cultural habits ⊕ see Understanding and managing WASH risks in Hygiene promotion standard 1.1 and Excreta management standard 3.2. A minimum of 15 litres per person per day is established practice. It is never a “maximum” and may not suit all contexts or phases of a response. For example, it is not appropriate where people may be displaced for many years. In the acute phase of a drought, 7.5 litres per person per day may be appropriate for a short time. In an urban middle-income context, 50 litres per person per day may be the minimum acceptable amount to maintain health and dignity.",
+          "| Youshouldstoreatleastonegallonof waterperpersonperday Anormallyactive . person needs at least one-half gallon of water daily just for drinking . Additionally indeterminingadequatequantities takethefollowingintoaccount: , , | HowMuchWaterdoINeed? |\n| --- | --- |\n| • Individualneedsvary dependingonage physicalcondition activity diet and , , , , , |  |\n| climate . |  |\n| • Children nursingmothers andillpeopleneedmorewater , , . |  |",
+          "Sufficient water of low quality is better than very little water of high quality. During the rapid assessment of a proposed site it is essential to protect existing water sources from possible contamination. If the population have already moved into the area in question, then immediate measures should be taken to isolate and protect the water source, if it is on or near the site. Essential water requirements • The minimum amount of water required in extreme situations is 7 litres per person per day (only tolerable for a short duration). This amount does not reduce the risk of epidemics in the population as it permits only a very low level of hygiene. • The emergency requirement guideline is 20 litres per person per day. This allows for cooking, laundry, bathing and activities essential to preventing the transmission of water-borne diseases."
+        ]
+      },
+      "hybrid": {
+        "found": false,
+        "latency_ms": 1114,
+        "sources": [
+          {
+            "doc_id": "sphere_handbook_2018",
+            "page": 170
+          },
+          {
+            "doc_id": "sphere_handbook_2018",
+            "page": 132
+          },
+          {
+            "doc_id": "who_communicable_disease_emergencies",
+            "page": 40
+          },
+          {
+            "doc_id": "sphere_handbook_2018",
+            "page": 132
+          },
+          {
+            "doc_id": "who_emt_blue_book_2021",
+            "page": 79
+          }
+        ],
+        "contexts": [
+          "| Survivingneeds:waterintake (drinkingandfood) | 2 .5–3 litres per person per day (depends on climate and individualphysiology) |\n| --- | --- |\n| Basichygienepractices | 2–6 litres per person per day (depends on social and culturalnorms) |\n| Basiccookingneeds | 3–6 litres per person per day (depends on food type , socialandculturalnorms) |\n| Healthcentresandhospitals | 5litresperoutpatient 40–60 litres per in-patient per day 100litrespersurgicalinterventionanddelivery Additionalquantitiesmaybeneededforlaundry equipment flushing toilets and so on , |\n| Choleracentres | 60litresperpatientperday 15litrespercarerperday |\n| Viralhaemorrhagicfevercentre | 300–400 litres per patient per day |\n| Therapeuticfeedingcentres | 30 litres per in-patient per day 15litrespercarerperday |\n| Mobileclinicwithinfrequentvisits | 1litreperpatientperday |\n| Mobileclinicwithfrequentvisits | 5litresperpatientperday |\n| Oralrehydrationpoints(ORPs) | 10litresperpatientperday |\n| Reception/transitcentres | 15litresperpersonperdayifstayismorethanoneday 3 litres per person per day if stay is limited to day-time |\n| Schools | 3litresperpupilperdayfordrinkingandhandwashing (Usefortoiletsnotincluded:seePublictoiletsbelow) |\n| Mosques | 2–5 litres per person per day for washing and drinking |\n| Publictoilets | 1–2 litres per user per day for hand washing 2–8 litres per cubicle per day for toilet cleaning |\n| Allflushingtoilets | 20–40 litres per user per day for conventional flushing toiletsconnectedtoasewer 3–5 litres per user per day for pour-flush toilets |\n| Analwashing | 1–2 litres per person per day |\n| Livestock | 20–30 litres per large or medium animal per day 5litrespersmallanimalperday |",
+          "Water supply Needs: The quantity of water needed for drinking, hygiene and domestic use depends upon the context and phase of a response. It will be influenced by factors such as pre-crisis use and habits, excreta containment design and cultural habits ⊕ see Understanding and managing WASH risks in Hygiene promotion standard 1.1 and Excreta management standard 3.2. A minimum of 15 litres per person per day is established practice. It is never a “maximum” and may not suit all contexts or phases of a response. For example, it is not appropriate where people may be displaced for many years. In the acute phase of a drought, 7.5 litres per person per day may be appropriate for a short time. In an urban middle-income context, 50 litres per person per day may be the minimum acceptable amount to maintain health and dignity.",
+          "Sufficient water of low quality is better than very little water of high quality. During the rapid assessment of a proposed site it is essential to protect existing water sources from possible contamination. If the population have already moved into the area in question, then immediate measures should be taken to isolate and protect the water source, if it is on or near the site. Essential water requirements • The minimum amount of water required in extreme situations is 7 litres per person per day (only tolerable for a short duration). This amount does not reduce the risk of epidemics in the population as it permits only a very low level of hygiene. • The emergency requirement guideline is 20 litres per person per day. This allows for cooking, laundry, bathing and activities essential to preventing the transmission of water-borne diseases.",
+          "In an urban middle-income context, 50 litres per person per day may be the minimum acceptable amount to maintain health and dignity. The consequences of providing different quantities of water should be reviewed against morbidity and mortality rates for WASH-related diseases. Coordinate with other WASH actors to agree on a common minimum for quantity in context. For guidance on determining water quantities for human, livestock, institutional and other uses ⊕ see Essential healthcare – communicable diseases standards 2.1.1 to 2.1.4 and WASH Appendix 3. For emergency livestock water needs ⊕ see LEGS Handbook. Minimum basic survival water needs: Water needs will vary within the population, particularly for persons with disabilities or facing mobility barriers, and among groups with different religious practices. Measurement:",
+          "Classification and minimum standards for emergency medical teams Annexes WATER SUPPLY HYGIENE Type 1 Mobile Type 1 Fixed Type 2 Type 3 Assumptions: Team members “hub” 40–60 litres/per person per day (ppd) Team members “field” 5 L/ppd Outpatients 5 L/ppd Assumptions: Team members 40– 60 litres/ppd (per person per day) Outpatients 5 L/ppd Assumptions: Team members 40– 60 litres/ppd Outpatients 5 L/ppd Inpatients 60 L/ppd Surgical procedure 100 L Assumptions: Team members 40– 60 litres/ppd Outpatients 5 L/ppd Inpatients 60 L/ppd Surgical procedure 100 L An additional 50 L potable water per day will provide for cleaning and sterilization if required An additional 150 L potable water per day will provide for cleaning and sterilization if required 60-person team running a 20 bed 1 operating theatre T2 Calculation:"
+        ]
+      },
+      "rerank": {
+        "found": false,
+        "latency_ms": 10953,
+        "sources": [
+          {
+            "doc_id": "sphere_handbook_2018",
+            "page": 132
+          },
+          {
+            "doc_id": "sphere_handbook_2018",
+            "page": 132
+          },
+          {
+            "doc_id": "who_communicable_disease_emergencies",
+            "page": 40
+          },
+          {
+            "doc_id": "basic_preparedness",
+            "page": 21
+          },
+          {
+            "doc_id": "who_emt_blue_book_2021",
+            "page": 79
+          }
+        ],
+        "contexts": [
+          "Water supply Needs: The quantity of water needed for drinking, hygiene and domestic use depends upon the context and phase of a response. It will be influenced by factors such as pre-crisis use and habits, excreta containment design and cultural habits ⊕ see Understanding and managing WASH risks in Hygiene promotion standard 1.1 and Excreta management standard 3.2. A minimum of 15 litres per person per day is established practice. It is never a “maximum” and may not suit all contexts or phases of a response. For example, it is not appropriate where people may be displaced for many years. In the acute phase of a drought, 7.5 litres per person per day may be appropriate for a short time. In an urban middle-income context, 50 litres per person per day may be the minimum acceptable amount to maintain health and dignity.",
+          "In an urban middle-income context, 50 litres per person per day may be the minimum acceptable amount to maintain health and dignity. The consequences of providing different quantities of water should be reviewed against morbidity and mortality rates for WASH-related diseases. Coordinate with other WASH actors to agree on a common minimum for quantity in context. For guidance on determining water quantities for human, livestock, institutional and other uses ⊕ see Essential healthcare – communicable diseases standards 2.1.1 to 2.1.4 and WASH Appendix 3. For emergency livestock water needs ⊕ see LEGS Handbook. Minimum basic survival water needs: Water needs will vary within the population, particularly for persons with disabilities or facing mobility barriers, and among groups with different religious practices. Measurement:",
+          "Sufficient water of low quality is better than very little water of high quality. During the rapid assessment of a proposed site it is essential to protect existing water sources from possible contamination. If the population have already moved into the area in question, then immediate measures should be taken to isolate and protect the water source, if it is on or near the site. Essential water requirements • The minimum amount of water required in extreme situations is 7 litres per person per day (only tolerable for a short duration). This amount does not reduce the risk of epidemics in the population as it permits only a very low level of hygiene. • The emergency requirement guideline is 20 litres per person per day. This allows for cooking, laundry, bathing and activities essential to preventing the transmission of water-borne diseases.",
+          "| Youshouldstoreatleastonegallonof waterperpersonperday Anormallyactive . person needs at least one-half gallon of water daily just for drinking . Additionally indeterminingadequatequantities takethefollowingintoaccount: , , | HowMuchWaterdoINeed? |\n| --- | --- |\n| • Individualneedsvary dependingonage physicalcondition activity diet and , , , , , |  |\n| climate . |  |\n| • Children nursingmothers andillpeopleneedmorewater , , . |  |",
+          "Classification and minimum standards for emergency medical teams Annexes WATER SUPPLY HYGIENE Type 1 Mobile Type 1 Fixed Type 2 Type 3 Assumptions: Team members “hub” 40–60 litres/per person per day (ppd) Team members “field” 5 L/ppd Outpatients 5 L/ppd Assumptions: Team members 40– 60 litres/ppd (per person per day) Outpatients 5 L/ppd Assumptions: Team members 40– 60 litres/ppd Outpatients 5 L/ppd Inpatients 60 L/ppd Surgical procedure 100 L Assumptions: Team members 40– 60 litres/ppd Outpatients 5 L/ppd Inpatients 60 L/ppd Surgical procedure 100 L An additional 50 L potable water per day will provide for cleaning and sterilization if required An additional 150 L potable water per day will provide for cleaning and sterilization if required 60-person team running a 20 bed 1 operating theatre T2 Calculation:"
+        ]
+      }
+    }
+  },
+  {
+    "id": 5,
+    "question": "Quelles sont les étapes du contrôle d'une épidémie en situation d'urgence ?",
+    "doc_id": "who_communicable_disease_emergencies",
+    "page": 113,
+    "modes": {
+      "dense": {
+        "found": true,
+        "latency_ms": 291,
+        "sources": [
+          {
+            "doc_id": "who_communicable_disease_emergencies",
+            "page": 10
+          },
+          {
+            "doc_id": "who_communicable_disease_emergencies",
+            "page": 113
+          },
+          {
+            "doc_id": "who_communicable_disease_emergencies",
+            "page": 128
+          },
+          {
+            "doc_id": "who_communicable_disease_emergencies",
+            "page": 12
+          },
+          {
+            "doc_id": "who_communicable_disease_emergencies",
+            "page": 133
+          }
+        ],
+        "contexts": [
+          "INTRODUCTION * 3 Steps in ensuring communicable disease control in emergencies Conduct rapid health assessment • Identify main disease threats, including potential epidemic diseases • Obtain data on the host country, on the country of origin of displaced persons and on the areas through which they may have passed • Identify priority public health interventions • Identify the lead health agency • Establish health coordination mechanisms Prevent communicable diseases • Select and plan sites • Ensure adequate water and sanitation facilities • Ensure availability of food • Control vectors • Implement vaccination campaigns (e.g. measles) • Provide essential clinical services • Provide basic laboratory facilities Set up surveillance/early warning system • Detect outbreaks early • Report diseases of epidemic potential immediately • Monitor disease trends ➜ ➜ ➜ Control outbreaks 1.",
+          "4. OUTBREAK CONTROL This chapter outlines the key activities of outbreak control in an emergency on a step-by-step basis. An epidemic is the occurrence of a number of cases of a disease that is unusually large or unexpected for a given place and time. Outbreaks and epidemics refer to the same thing (although lay persons often regard outbreaks as small localized epidemics). The term outbreak will be used in this manual. Outbreaks can spread very rapidly in emergency situations and lead to high morbidity and mortality rates. The aim is to detect an outbreak as early as possible so as to control the spread of disease among the population at risk. Control measures specific to different diseases are detailed under individual disease headings in Chapter 5. It must never be forgotten that an increase in the number of cases of a disease may result from a sudden influx of displaced individuals.",
+          "During an epidemic, data should be analysed rapidly to determine the extent of the outbreak and the impact of actions taken to date (Fig. 4.4). 4. OUTBREAK CONTROL * 123 Cases Place Person Time Evaluate information Source? Pathogen? Transmission? Figure 4.4 Collection and analysis of descriptive data The following steps should be taken by members of the outbreak control team in charge of the epidemiological investigation. • Define the extent of the outbreak in time, place and person: – when did the cases occur – dates of onset (e.g. epidemic curve)? – where do cases live (e.g. spot map)? – who are they (e.g. tables of age, vaccination status)? • Measure the severity of the outbreak: – how many cases were hospitalized? – how many cases suffered complications? – how many cases died as a proportion of all cases (case-fatality rate)? • Draw an epidemic curve, i.e.",
+          "The tasks of the team during this initial phase are to: • prepare a rapid health assessment checklist, • prepare a timetable of assessment, • assign tasks, • obtain necessary equipment (e.g. computers, scales, laboratory supplies), • organize visas, transport, vehicles, fuel, • set up a communication system, • inform the local authorities, • inform potential donors and key decision-makers. 1.3 Methods of data collection The collection of data in an emergency may not proceed in a step-by-step manner, but the plan for data collection and analysis must be systematic. The four main methods of collecting data are: • review of existing information, • visual inspection of the affected area, • interviews with key informants, • rapid surveys. 1.3.1 Review of existing information",
+          "4. OUTBREAK CONTROL * 127 Table 3.10 General precautions to be taken for isolation of cases in outbreaks Prompt diagnosis and effective case management There are two steps in this process: timely presentation to the health facility and effective diagnosis and treatment by the clinical workers. Home visitors and health educators can play an important role in ensuring that the community is aware of the symptoms and signs a disease, and that they know that effective treatment is available at the health facility. The second step is the use of standard treatment protocols by clinical workers well trained in their use. The early diagnosis of a disease is important, not only to avoid serious sequelae and death in the patient but also to prevent further transmission. 128 * Communicable disease control in emergencies – A field manual 4.5 Evaluation CONTROL MEASURES"
+        ]
+      },
+      "hybrid": {
+        "found": true,
+        "latency_ms": 1179,
+        "sources": [
+          {
+            "doc_id": "who_communicable_disease_emergencies",
+            "page": 128
+          },
+          {
+            "doc_id": "who_communicable_disease_emergencies",
+            "page": 113
+          },
+          {
+            "doc_id": "who_communicable_disease_emergencies",
+            "page": 116
+          },
+          {
+            "doc_id": "who_communicable_disease_emergencies",
+            "page": 134
+          },
+          {
+            "doc_id": "who_communicable_disease_emergencies",
+            "page": 133
+          }
+        ],
+        "contexts": [
+          "During an epidemic, data should be analysed rapidly to determine the extent of the outbreak and the impact of actions taken to date (Fig. 4.4). 4. OUTBREAK CONTROL * 123 Cases Place Person Time Evaluate information Source? Pathogen? Transmission? Figure 4.4 Collection and analysis of descriptive data The following steps should be taken by members of the outbreak control team in charge of the epidemiological investigation. • Define the extent of the outbreak in time, place and person: – when did the cases occur – dates of onset (e.g. epidemic curve)? – where do cases live (e.g. spot map)? – who are they (e.g. tables of age, vaccination status)? • Measure the severity of the outbreak: – how many cases were hospitalized? – how many cases suffered complications? – how many cases died as a proportion of all cases (case-fatality rate)? • Draw an epidemic curve, i.e.",
+          "4. OUTBREAK CONTROL This chapter outlines the key activities of outbreak control in an emergency on a step-by-step basis. An epidemic is the occurrence of a number of cases of a disease that is unusually large or unexpected for a given place and time. Outbreaks and epidemics refer to the same thing (although lay persons often regard outbreaks as small localized epidemics). The term outbreak will be used in this manual. Outbreaks can spread very rapidly in emergency situations and lead to high morbidity and mortality rates. The aim is to detect an outbreak as early as possible so as to control the spread of disease among the population at risk. Control measures specific to different diseases are detailed under individual disease headings in Chapter 5. It must never be forgotten that an increase in the number of cases of a disease may result from a sudden influx of displaced individuals.",
+          "110 * Communicable disease control in emergencies – A field manual 4. EVALUATION • Assess appropriateness and effectiveness of containment measures. • Assess timeliness of outbreak detection and response.. • Change public health policy if indicated (e.g. preparedness). • Write and disseminate outbreak report. Table 4.3 Risk factors for outbreaks in emergency situations 4. OUTBREAK CONTROL * 111 Table 4.4 Example of resources needed for outbreak response • Personnel (trained staff) • Supplies (e.g.",
+          "CONTROL MEASURES May occur at any time during the outbreak Prevent exposure: isolation, prompt diagnosis and case management, vector control, health education Prevent infection: vaccination, health education Prevent disease/death: effective case management, chemoprophylaxis EVALUATION Figure 4.5 Control strategies for an outbreak 4.5 Evaluation After an outbreak, the outbreak control team must carry out a thorough evaluation of the following: • cause of the outbreak, • surveillance and detection of the outbreak, • preparedness for the outbreak, • management of the outbreak, • control measures. The specific issues under each heading that should be evaluated include: • timeliness of detection and response, • effectiveness, • cost, • lost opportunities, • new/revised policies. The findings of this evaluation should be documented in a written report containing clear recommendations on:",
+          "4. OUTBREAK CONTROL * 127 Table 3.10 General precautions to be taken for isolation of cases in outbreaks Prompt diagnosis and effective case management There are two steps in this process: timely presentation to the health facility and effective diagnosis and treatment by the clinical workers. Home visitors and health educators can play an important role in ensuring that the community is aware of the symptoms and signs a disease, and that they know that effective treatment is available at the health facility. The second step is the use of standard treatment protocols by clinical workers well trained in their use. The early diagnosis of a disease is important, not only to avoid serious sequelae and death in the patient but also to prevent further transmission. 128 * Communicable disease control in emergencies – A field manual 4.5 Evaluation CONTROL MEASURES"
+        ]
+      },
+      "rerank": {
+        "found": true,
+        "latency_ms": 5368,
+        "sources": [
+          {
+            "doc_id": "who_communicable_disease_emergencies",
+            "page": 113
+          },
+          {
+            "doc_id": "who_communicable_disease_emergencies",
+            "page": 131
+          },
+          {
+            "doc_id": "who_communicable_disease_emergencies",
+            "page": 10
+          },
+          {
+            "doc_id": "who_communicable_disease_emergencies",
+            "page": 116
+          },
+          {
+            "doc_id": "who_communicable_disease_emergencies",
+            "page": 134
+          }
+        ],
+        "contexts": [
+          "4. OUTBREAK CONTROL This chapter outlines the key activities of outbreak control in an emergency on a step-by-step basis. An epidemic is the occurrence of a number of cases of a disease that is unusually large or unexpected for a given place and time. Outbreaks and epidemics refer to the same thing (although lay persons often regard outbreaks as small localized epidemics). The term outbreak will be used in this manual. Outbreaks can spread very rapidly in emergency situations and lead to high morbidity and mortality rates. The aim is to detect an outbreak as early as possible so as to control the spread of disease among the population at risk. Control measures specific to different diseases are detailed under individual disease headings in Chapter 5. It must never be forgotten that an increase in the number of cases of a disease may result from a sudden influx of displaced individuals.",
+          "The data gathered in the course of these investigations should reveal why the outbreak occurred and the mechanisms by which it spread. These in turn, together with what is known about the epidemiology and biology of the organism involved, will make it possible to define the measures needed to control the outbreak and prevent further problems. An outbreak may be controlled by eliminating or reducing the source of infection, interrupting transmission and protecting persons at risk. In the initial stage of an outbreak in an emergency situation, the exact nature of the causative agent may not be known and general control measures may have to be taken for a suspected cause. Once the cause is confirmed, specific measures such as vaccination can be undertaken. These disease-specific measures are detailed in Chapter 5. Control strategies fall into four major categories of activity. 1.",
+          "INTRODUCTION * 3 Steps in ensuring communicable disease control in emergencies Conduct rapid health assessment • Identify main disease threats, including potential epidemic diseases • Obtain data on the host country, on the country of origin of displaced persons and on the areas through which they may have passed • Identify priority public health interventions • Identify the lead health agency • Establish health coordination mechanisms Prevent communicable diseases • Select and plan sites • Ensure adequate water and sanitation facilities • Ensure availability of food • Control vectors • Implement vaccination campaigns (e.g. measles) • Provide essential clinical services • Provide basic laboratory facilities Set up surveillance/early warning system • Detect outbreaks early • Report diseases of epidemic potential immediately • Monitor disease trends ➜ ➜ ➜ Control outbreaks 1.",
+          "110 * Communicable disease control in emergencies – A field manual 4. EVALUATION • Assess appropriateness and effectiveness of containment measures. • Assess timeliness of outbreak detection and response.. • Change public health policy if indicated (e.g. preparedness). • Write and disseminate outbreak report. Table 4.3 Risk factors for outbreaks in emergency situations 4. OUTBREAK CONTROL * 111 Table 4.4 Example of resources needed for outbreak response • Personnel (trained staff) • Supplies (e.g.",
+          "CONTROL MEASURES May occur at any time during the outbreak Prevent exposure: isolation, prompt diagnosis and case management, vector control, health education Prevent infection: vaccination, health education Prevent disease/death: effective case management, chemoprophylaxis EVALUATION Figure 4.5 Control strategies for an outbreak 4.5 Evaluation After an outbreak, the outbreak control team must carry out a thorough evaluation of the following: • cause of the outbreak, • surveillance and detection of the outbreak, • preparedness for the outbreak, • management of the outbreak, • control measures. The specific issues under each heading that should be evaluated include: • timeliness of detection and response, • effectiveness, • cost, • lost opportunities, • new/revised policies. The findings of this evaluation should be documented in a written report containing clear recommendations on:"
+        ]
+      }
+    }
+  }
+]
