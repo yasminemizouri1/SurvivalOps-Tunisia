@@ -1,7 +1,8 @@
 """Tests de l'API sans Qdrant, PostgreSQL ni LLM (moteur et base factices).
 
-    python -m unittest backend.tests.test_api -v
+python -m unittest backend.tests.test_api -v
 """
+
 import json
 import unittest
 
@@ -13,7 +14,9 @@ from backend.api.main import app, get_store
 
 class FakeEngine:
     def retrieve(self, question, k=5, mode="hybrid"):
-        return [{"doc_id": "doc", "page": 1, "category": "cdc", "score": 0.5, "text": "Boil water."}]
+        return [
+            {"doc_id": "doc", "page": 1, "category": "cdc", "score": 0.5, "text": "Boil water."}
+        ]
 
 
 class FakeStore:
@@ -34,15 +37,21 @@ class TestApi(unittest.IsolatedAsyncioTestCase):
         app.state.engine = FakeEngine()
         app.state.lock = asyncio.Semaphore(1)
         app.dependency_overrides[get_store] = lambda: self.store
-        self.client = httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test")
+        self.client = httpx.AsyncClient(
+            transport=httpx.ASGITransport(app=app), base_url="http://test"
+        )
 
     async def asyncTearDown(self):
         await self.client.aclose()
         app.dependency_overrides.clear()
 
     async def test_flux_status_tokens_done(self):
-        response = await self.client.post("/api/v1/chat/stream", json={"prompt": "Comment traiter l'eau ?"})
-        events = [json.loads(line[6:]) for line in response.text.splitlines() if line.startswith("data: ")]
+        response = await self.client.post(
+            "/api/v1/chat/stream", json={"prompt": "Comment traiter l'eau ?"}
+        )
+        events = [
+            json.loads(line[6:]) for line in response.text.splitlines() if line.startswith("data: ")
+        ]
         types = [e["type"] for e in events]
         self.assertEqual(types[0], "status")
         self.assertLess(types.index("sources"), types.index("token"))

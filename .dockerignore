@@ -1,0 +1,11 @@
+# Tout est exclu, puis on ajoute ce qui est nécessaire (aucun secret dans les images).
+*
+!requirements.txt
+!app
+!backend
+!frontend
+frontend/node_modules
+frontend/dist
+frontend/.env*
+**/__pycache__
+**/*.py[cod]

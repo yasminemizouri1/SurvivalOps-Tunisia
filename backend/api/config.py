@@ -1,4 +1,5 @@
 """Configuration lue dans .env (jamais de secret dans le code)."""
+
 import os
 from dataclasses import dataclass, field
 from pathlib import Path

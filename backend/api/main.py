@@ -1,11 +1,14 @@
 """API FastAPI : recherche hybride + réponse en streaming SSE.
 
-    uvicorn backend.api.main:app --port 8000
+uvicorn backend.api.main:app --port 8000
 """
+
 import asyncio
 import logging
 import time
+from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from typing import Any, Literal, cast
 from uuid import UUID, uuid4
 
 import anyio
@@ -15,15 +18,21 @@ from sse_starlette.sse import EventSourceResponse
 
 from app.services.rag_engine import RagEngine
 from backend.api.config import settings
-from backend.api.database import Store
+from backend.api.database import Message, Store
 from backend.api.llm import stream_answer
-from backend.api.schemas import CitationDTO, HealthResponse, MessageDTO, QueryRequest, StreamChunkDTO
+from backend.api.schemas import (
+    CitationDTO,
+    HealthResponse,
+    MessageDTO,
+    QueryRequest,
+    StreamChunkDTO,
+)
 
 log = logging.getLogger("survivalops")
 
 
 @asynccontextmanager
-async def lifespan(app: FastAPI):
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     """Charge les modèles et ouvre le pool PostgreSQL une seule fois."""
     db_engine = create_async_engine(settings.database_url, pool_pre_ping=True)
     try:
@@ -41,29 +50,36 @@ app = FastAPI(title="SurvivalOps Tunisia API", version="0.1.0", lifespan=lifespa
 
 
 def get_store(request: Request) -> Store:
-    return request.app.state.store
+    return cast(Store, request.app.state.store)
 
 
-async def search(app: FastAPI, question: str, k: int, mode: str) -> list[dict]:
+async def search(app: FastAPI, question: str, k: int, mode: str) -> list[dict[str, Any]]:
     """retrieve() est bloquant : il tourne dans un thread. shield garde le verrou
     jusqu'à la fin du calcul, même si le client se déconnecte."""
-    async def locked():
+
+    async def locked() -> list[dict[str, Any]]:
         async with app.state.lock:
-            return await asyncio.to_thread(app.state.engine.retrieve, question, k, mode)
+            passages = await asyncio.to_thread(app.state.engine.retrieve, question, k, mode)
+            return cast(list[dict[str, Any]], passages)
 
     return await asyncio.shield(locked())
 
 
-def event(**fields) -> dict:
+def event(**fields: Any) -> dict[str, str]:
     return {"data": StreamChunkDTO(**fields).model_dump_json(exclude_none=True)}
 
 
-async def chat_events(app: FastAPI, query: QueryRequest, store: Store):
+async def chat_events(
+    app: FastAPI, query: QueryRequest, store: Store
+) -> AsyncIterator[dict[str, str]]:
     started = time.perf_counter()
-    elapsed = lambda: round((time.perf_counter() - started) * 1000)
+
+    def elapsed() -> int:
+        return round((time.perf_counter() - started) * 1000)
+
     session_id = query.session_id or uuid4()
     answer: list[str] = []
-    citations: list[dict] = []
+    citations: list[dict[str, Any]] = []
     ttft_ms = retrieval_ms = None
     saved = False
     try:
@@ -72,12 +88,25 @@ async def chat_events(app: FastAPI, query: QueryRequest, store: Store):
         search_started = time.perf_counter()
         mode = query.mode or settings.rag_mode
         passages = await search(app, query.prompt, query.top_k, mode)
-        score_type = {"rerank": "cross_encoder", "hybrid": "rrf", "dense": "cosine"}[mode]
+        score_types: dict[str, Literal["cross_encoder", "rrf", "cosine"]] = {
+            "rerank": "cross_encoder",
+            "hybrid": "rrf",
+            "dense": "cosine",
+        }
+        score_type = score_types[mode]
         retrieval_ms = round((time.perf_counter() - search_started) * 1000)
-        citations = [CitationDTO(doc_id=p["doc_id"], page=p["page"], category=p["category"],
-                                 score=p["score"], snippet=p["text"][:300], text=p["text"],
-                                 score_type=score_type).model_dump()
-                     for p in passages]
+        citations = [
+            CitationDTO(
+                doc_id=p["doc_id"],
+                page=p["page"],
+                category=p["category"],
+                score=p["score"],
+                snippet=p["text"][:300],
+                text=p["text"],
+                score_type=score_type,
+            ).model_dump()
+            for p in passages
+        ]
 
         yield event(type="sources", citations=citations)
         yield event(type="status", message="Génération...")
@@ -87,12 +116,19 @@ async def chat_events(app: FastAPI, query: QueryRequest, store: Store):
             yield event(type="token", content=token)
 
         latency = elapsed()
-        await store.add_message(session_id, "assistant", "".join(answer),
-                                latency_ms=latency, citations=citations)
+        await store.add_message(
+            session_id, "assistant", "".join(answer), latency_ms=latency, citations=citations
+        )
         saved = True
-        yield event(type="done", session_id=session_id, sources=citations,
-                    retrieval_ms=retrieval_ms, ttft_ms=ttft_ms, latency_ms=latency,
-                    total_latency_ms=latency)
+        yield event(
+            type="done",
+            session_id=session_id,
+            sources=citations,
+            retrieval_ms=retrieval_ms,
+            ttft_ms=ttft_ms,
+            latency_ms=latency,
+            total_latency_ms=latency,
+        )
     except Exception:
         log.exception("Échec du flux de chat")
         yield event(type="error", message="La génération a échoué. Voir les journaux du serveur.")
@@ -100,24 +136,41 @@ async def chat_events(app: FastAPI, query: QueryRequest, store: Store):
         # client parti ou erreur : on garde la réponse partielle, marquée comme telle
         if not saved and answer:
             with anyio.CancelScope(shield=True):
-                await store.add_message(session_id, "assistant", "".join(answer), status="partial",
-                                        latency_ms=elapsed(), citations=citations)
+                await store.add_message(
+                    session_id,
+                    "assistant",
+                    "".join(answer),
+                    status="partial",
+                    latency_ms=elapsed(),
+                    citations=citations,
+                )
 
 
-@app.post("/api/v1/chat/stream", response_class=EventSourceResponse,
-          responses={200: {"model": StreamChunkDTO,
-                           "description": "Flux text/event-stream : un StreamChunkDTO par événement"}})
-async def chat_stream(query: QueryRequest, request: Request, store: Store = Depends(get_store)):
+@app.post(
+    "/api/v1/chat/stream",
+    response_class=EventSourceResponse,
+    responses={
+        200: {
+            "model": StreamChunkDTO,
+            "description": "Flux text/event-stream : un StreamChunkDTO par événement",
+        }
+    },
+)
+async def chat_stream(
+    query: QueryRequest, request: Request, store: Store = Depends(get_store)
+) -> EventSourceResponse:
     return EventSourceResponse(chat_events(request.app, query, store), sep="\n")
 
 
 @app.get("/api/v1/sessions/{session_id}/messages", response_model=list[MessageDTO])
-async def session_messages(session_id: UUID, store: Store = Depends(get_store)):
+async def session_messages(session_id: UUID, store: Store = Depends(get_store)) -> list[Message]:
     return await store.messages(session_id)
 
 
 @app.get("/health", response_model=HealthResponse)
-async def health(request: Request, response: Response, store: Store = Depends(get_store)):
+async def health(
+    request: Request, response: Response, store: Store = Depends(get_store)
+) -> HealthResponse:
     engine = getattr(request.app.state, "engine", None)
     qdrant = postgres = False
     try:
@@ -132,5 +185,10 @@ async def health(request: Request, response: Response, store: Store = Depends(ge
         log.exception("PostgreSQL injoignable")
     ok = bool(engine) and qdrant and postgres
     response.status_code = 200 if ok else 503
-    return HealthResponse(status="ok" if ok else "degraded", qdrant=qdrant, postgres=postgres,
-                          rag_engine=bool(engine), llm_mode=settings.llm_mode)
+    return HealthResponse(
+        status="ok" if ok else "degraded",
+        qdrant=qdrant,
+        postgres=postgres,
+        rag_engine=bool(engine),
+        llm_mode=settings.llm_mode,
+    )
