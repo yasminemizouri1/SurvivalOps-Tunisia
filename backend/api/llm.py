@@ -8,18 +8,20 @@ from backend.api.config import settings
 
 
 def build_prompt(question: str, passages: list[dict]) -> str:
-    blocks = "\n\n".join(f"({p['doc_id']}, p. {p['page']}) {p['text']}" for p in passages)
+    blocks = "\n\n".join(f"[{n}] ({p['doc_id']}, p. {p['page']}) {p['text']}"
+                         for n, p in enumerate(passages, start=1))
     return (
         "Tu es un assistant de gestion de crise. Réponds en français, uniquement à partir des "
-        "passages ci-dessous. Si la réponse n'y est pas, dis-le. Cite la source au format "
-        f"(document, page).\n\nPassages :\n{blocks}\n\nQuestion : {question}"
+        "passages ci-dessous. Si la réponse n'y est pas, dis-le. Après chaque affirmation, cite "
+        f"le numéro du passage entre crochets, par exemple [1] ou [2]. Écris en texte simple, sans Markdown.\n\nPassages :\n{blocks}\n\nQuestion : {question}"
     )
 
 
 async def stream_answer(question: str, passages: list[dict]) -> AsyncIterator[str]:
     if settings.llm_mode == "mock":
-        source = f"({passages[0]['doc_id']}, p. {passages[0]['page']})" if passages else "(aucune)"
-        fake = f"[Réponse factice, sans LLM] Le passage le plus pertinent est {source}."
+        cited = " ".join(f"Voir la source {p['doc_id']}, page {p['page']} [{n}]."
+                         for n, p in enumerate(passages[:3], start=1))
+        fake = f"Réponse factice, sans LLM. {cited}"
         for word in fake.split():
             await asyncio.sleep(0.05)
             yield word + " "

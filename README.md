@@ -186,10 +186,46 @@ Format des événements (`data: {...}` suivi d'une ligne vide) :
 | `type` | Champs |
 |---|---|
 | `status` | `message`, `session_id` (premier événement) |
+| `sources` | `citations` (texte du chunk, score, `score_type`), envoyé avant les tokens |
 | `token` | `content` |
-| `done` | `session_id`, `sources`, `retrieval_ms`, `ttft_ms`, `latency_ms` |
+| `done` | `session_id`, `sources`, `retrieval_ms`, `ttft_ms`, `latency_ms`, `total_latency_ms` |
 | `error` | `message` |
 
 Variables `.env` : `LLM_MODE` (`mock` par défaut, `gemini` pour le vrai LLM), `LLM_API_KEY`, `LLM_MODEL`, `RAG_MODE` (`hybrid` par défaut).
 
 Exemple : `curl.exe -N -X POST http://localhost:8000/api/v1/chat/stream -H "Content-Type: application/json" --data-binary "@backend/examples/question.json"`
+
+## Interface web (séance 5)
+
+React + TypeScript (Vite), dans `frontend/`. L'API doit tourner sur le port 8000.
+
+```bash
+cd frontend
+npm install
+cp .env.local.example .env.local   # optionnel
+npm run dev                        # http://localhost:5173
+npm run build                      # vérification des types + build
+```
+
+| Élément | Fichier |
+|---|---|
+| Flux SSE, bouton Stop (`AbortController`), tampon de 50 ms | `src/hooks/useChatStream.ts` |
+| Bulles, curseur, pastilles de citation | `src/components/MessageBubble.tsx` |
+| Volet de la source (texte du passage et score) | `src/components/SourceDrawer.tsx` |
+| TTFT, latence, pertinence moyenne | `src/components/AnalyticsBar.tsx` |
+
+La jauge est la moyenne des scores Cross-Encoder des passages : ce n'est pas la probabilité que la réponse soit juste. En mode `hybrid` (score RRF), elle affiche « n/a ».
+
+### Captures d'écran
+
+Réponse avec citations et indicateurs (mode reranker, première requête après démarrage, CPU sans GPU) :
+
+![Chat et indicateurs](docs/screenshots/chat_metriques.jpg)
+
+Volet de la source citée :
+
+![Volet des sources](docs/screenshots/source_drawer.jpg)
+
+Interruption avec le bouton Stop pendant la recherche :
+
+![Bouton Stop](docs/screenshots/bouton_stop.jpg)
