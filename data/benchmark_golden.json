@@ -38,5 +38,85 @@
     "page": 113,
     "context": "4. OUTBREAK CONTROL. This chapter outlines the key activities of outbreak control in an emergency on a step-by-step basis. 4.1 Preparedness. 4.2 Detection. 4.3 Confirmation. 4.4 Response. 4.5 Evaluation.",
     "ground_truth": "Le contrôle d'une épidémie suit cinq étapes : préparation, détection, confirmation, réponse, puis évaluation."
+  },
+  {
+    "id": 6,
+    "question": "Combien de personnes au maximum par robinet d'eau en situation d'urgence ?",
+    "doc_id": "sphere_handbook_2018",
+    "page": 131,
+    "context": "Maximum number of people using water-based facility •• 250 people per tap (based on a flow rate of 7.5 litres/minute) •• 500 people per hand pump (based on a flow rate of 17 litres/minute)",
+    "ground_truth": "Au maximum 250 personnes par robinet, sur la base d'un débit de 7,5 litres par minute."
+  },
+  {
+    "id": 7,
+    "question": "Quelle ration énergétique par personne et par jour faut-il prévoir pour une ration générale ?",
+    "doc_id": "sphere_handbook_2018",
+    "page": 228,
+    "context": "2,100 kCal per person per day with 10–12 per cent of total energy provided by protein and 17 per cent provided by fat",
+    "ground_truth": "2 100 kcal par personne et par jour, dont 10 à 12 % fournis par les protéines et 17 % par les lipides."
+  },
+  {
+    "id": 8,
+    "question": "Quelle surface de vie minimale faut-il par personne dans un abri ?",
+    "doc_id": "sphere_handbook_2018",
+    "page": 289,
+    "context": "Minimum 3.5 square metres of living space per person, excluding cooking space, bathing area and sanitation facility",
+    "ground_truth": "Au minimum 3,5 m² par personne, sans compter l'espace de cuisine, la zone de toilette et les installations sanitaires."
+  },
+  {
+    "id": 9,
+    "question": "À quelle distance des ouvertures du bâtiment faut-il placer un générateur ?",
+    "doc_id": "ready_gov_power_outage",
+    "page": 1,
+    "context": "Keep freezers and refrigerators closed. Use generators outdoors and at least 20 feet away from building openings.",
+    "ground_truth": "Le générateur doit être utilisé dehors, à au moins 20 pieds (environ 6 mètres) des ouvertures du bâtiment."
+  },
+  {
+    "id": 10,
+    "question": "À partir de quelle température faut-il jeter un aliment après une coupure de courant ?",
+    "doc_id": "cdc_power_outage_fact_sheet",
+    "page": 1,
+    "context": "Throw away any food that has a temperature of more than 40 degrees Fahrenheit.",
+    "ground_truth": "Il faut jeter tout aliment dont la température dépasse 40 degrés Fahrenheit (environ 4 °C)."
+  },
+  {
+    "id": 11,
+    "question": "Combien de patients ambulatoires par jour une équipe médicale d'urgence de type 1 doit-elle pouvoir traiter ?",
+    "doc_id": "who_emt_blue_book_2021",
+    "page": 16,
+    "context": "Capable of treating at least 50 outpatients/day 100 outpatients/day",
+    "ground_truth": "Une équipe de type 1 mobile doit pouvoir traiter au moins 50 patients ambulatoires par jour, et une équipe de type 1 fixe 100 par jour."
+  },
+  {
+    "id": 12,
+    "question": "Quelle hauteur d'eau suffit pour perdre le contrôle d'une voiture ?",
+    "doc_id": "cdc_hurricane_flooding_messaging",
+    "page": 13,
+    "context": "Avoid driving through flooded areas and standing water. As little as six inches of water can cause you to lose control of your vehicle, and two feet of water can cause your car to be swept away. Turn around, don’t drown.",
+    "ground_truth": "Six pouces d'eau (environ 15 cm) peuvent faire perdre le contrôle du véhicule, et deux pieds (environ 60 cm) peuvent l'emporter."
+  },
+  {
+    "id": 13,
+    "question": "Que faire pour un enfant vacciné contre la rougeole entre 6 et 9 mois ?",
+    "doc_id": "who_communicable_disease_emergencies",
+    "page": 87,
+    "context": " Children aged between 6 and 9 months should be revaccinated as soon as they reach 9 months of age.",
+    "ground_truth": "Il doit être revacciné dès qu'il atteint l'âge de 9 mois."
+  },
+  {
+    "id": 14,
+    "question": "Quels critères de qualité l'eau doit-elle respecter pour les coliformes fécaux, la turbidité et le pH ?",
+    "doc_id": "who_communicable_disease_emergencies",
+    "page": 42,
+    "context": "Tests are needed several times a day at the beginning and in the middle of the chain for free residual chlorine. Weekly checks for faecal coliforms are needed in emergency situations, and particularly during epidemics. Criteria Guidelines Faecal coliforms a < 10 per 100 ml Odour/taste not detectable Turbidity b < 5 NTU Total dissolved solids c < 500 parts per million pH d 6.5–8.5",
+    "ground_truth": "Moins de 10 coliformes fécaux pour 100 ml, une turbidité inférieure à 5 NTU et un pH entre 6,5 et 8,5."
+  },
+  {
+    "id": 15,
+    "question": "Quels sont les signes d'une intoxication au monoxyde de carbone et comment s'en protéger à la maison ?",
+    "doc_id": "ready_gov_power_outage",
+    "page": 2,
+    "context": "Install smoke and carbon monoxide alarms with battery backup (if hardwired) on every level of your home and near sleeping areas. Learn the signs of carbon monoxide poisoning, which include flu-like symptoms.",
+    "ground_truth": "Les signes ressemblent à ceux de la grippe. Il faut installer des détecteurs de fumée et de monoxyde de carbone à chaque étage et près des chambres."
   }
 ]

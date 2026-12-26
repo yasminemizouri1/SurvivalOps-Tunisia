@@ -24,8 +24,20 @@ Objectif Faithfulness : ≥ 0,85. Au premier essai la moyenne était de 0,800, s
 ## Latence
 
 - Génération de la réponse par le LLM : 0,7 à 1,5 s par question (mesurée).
-- Retrieval : à compléter avec Yasmine (objectif < 200 ms).
-- Reranker : à compléter avec Yasmine (objectif < 150 ms).
+- Retrieval vectoriel seul : 290 ms en moyenne (objectif < 200 ms, non atteint).
+- Retrieval hybride (traduction + BM25 + RRF) : 904 ms en moyenne (non atteint). La traduction locale prend environ 500 ms.
+- Reranker `BAAI/bge-reranker-base` : 3,3 à 3,9 s pour 10 candidats (objectif < 150 ms, non atteint), 6,6 s pour 20. Total hybride + reranker : 5 646 ms en moyenne.
+- Cause : processeur portable sans GPU, environ 330 ms par paire. Le reranker traite donc 10 candidats au lieu des 20 de la consigne.
+
+## Retrieval : Recall@5 (10 requêtes de `benchmark_queries.md`)
+
+| Mode | Doc + page | Doc seul | MRR@5 |
+|---|---|---|---|
+| Vecteurs seuls | 0,70 | 0,90 | 0,53 |
+| Hybride (vecteurs + BM25 + RRF) | 0,90 | 1,00 | 0,63 |
+| Hybride + reranker | 0,90 | 1,00 | 0,54 |
+
+Le gain vient de l'hybride. Le reranker ne gagne pas de Recall et classe moins bien en moyenne. Le benchmark n'accepte qu'une page par question, ce qui peut le pénaliser quand plusieurs passages répondent.
 
 ## Analyse critique
 
@@ -37,9 +49,9 @@ Objectif Faithfulness : ≥ 0,85. Au premier essai la moyenne était de 0,800, s
 
 ## Limites
 
-- Échantillon très petit (5 questions, 15 prévues en séance 4).
+- Échantillon très petit : le golden dataset compte 15 triplets, mais seuls les 5 premiers sont évalués.
 - Le même modèle écrit et juge, et un juge léger peut se tromper (voir question 4).
 - Instabilité du juge : un même contenu a reçu 0,0 puis 1,0 (question 4). Avec 5 questions et un seul passage de juge, une moyenne peut varier fortement. Pour un résultat solide, il faudrait répéter chaque évaluation plusieurs fois.
-- Le contexte vient directement du golden dataset, pas de la recherche : cette évaluation mesure l'étape de réponse, pas le retrieval. Elle sera refaite avec `retrieve()` de Yasmine.
+- Le contexte vient directement du golden dataset, pas de la recherche : cette évaluation mesure l'étape de réponse, pas le retrieval. Le script accepte maintenant `retrieve` pour utiliser la vraie recherche ; les scores ci-dessus n'ont pas encore été refaits ainsi.
 - Les tokens comptés sont ceux de la génération seule, sans les appels du juge.
 - Plan gratuit : la limite quotidienne de requêtes impose de lancer l'évaluation par petits lots.

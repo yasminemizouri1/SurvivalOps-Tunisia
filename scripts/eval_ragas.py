@@ -16,7 +16,14 @@ RESULTS = "data/eval_results.json"
 #   python scripts\eval_ragas.py            -> les 5 questions
 #   python scripts\eval_ragas.py 4 5        -> seulement les questions 4 et 5
 #   python scripts\eval_ragas.py missing    -> seulement celles pas encore notées
+#   python scripts\eval_ragas.py retrieve [dense|hybrid|rerank] [ids | missing]
+#       -> les passages viennent de retrieve() au lieu du golden dataset (rerank par défaut)
 ARGS = sys.argv[1:]
+MODE = None
+if ARGS[:1] == ["retrieve"]:
+    ARGS = ARGS[1:]
+    MODE = ARGS.pop(0) if ARGS[:1] and ARGS[0] in ("dense", "hybrid", "rerank") else "rerank"
+    RESULTS = f"data/eval_results_retrieval_{MODE}.json"
 
 sync_client = OpenAI(api_key=API_KEY, base_url=BASE_URL, timeout=120, max_retries=4)
 async_client = AsyncOpenAI(api_key=API_KEY, base_url=BASE_URL, timeout=120, max_retries=4)
@@ -31,14 +38,15 @@ else:
     print("EMBED_MODEL vide : seule la Faithfulness sera calculée.")
 
 
-def generate_answer(question, contexts, doc_id, page):
+def generate_answer(question, contexts, doc_id=None, page=None):
     """The LLM answers in French, only from the passages, and cites the source."""
     passages = "\n\n".join(contexts)
     prompt = (
         "Tu es un assistant de gestion de crise. Réponds en français, "
         "uniquement à partir des passages ci-dessous. Si la réponse n'y est pas, "
         "dis-le. Termine par la source au format (document, page).\n\n"
-        f"Passages :\n{passages}\n\nSource : ({doc_id}, p. {page})\n\n"
+        f"Passages :\n{passages}\n\n"
+        f"{f'Source : ({doc_id}, p. {page})' if doc_id else ''}\n\n"
         f"Question : {question}"
     )
     resp = sync_client.chat.completions.create(
@@ -73,17 +81,27 @@ async def main():
         print("Rien à faire : toutes les questions demandées sont déjà notées.")
         return
 
+    engine = None
+    if MODE:
+        sys.path.insert(0, os.getcwd())
+        from app.services.rag_engine import RagEngine
+        # modèle explicite : EMBED_MODEL du .env désigne les embeddings de Ragas
+        engine = RagEngine(embed_model="BAAI/bge-m3")
+
     rows = []
     for it in items:
-        # TODO: quand Yasmine livre retrieve(), remplacer par :
-        # contexts = [r["text"] for r in retrieve(it["question"], k=5)]
-        contexts = [it["context"]]
+        if engine:
+            found = engine.retrieve(it["question"], k=5, mode=MODE)
+            # chaque passage porte sa propre source, pour que la citation soit vraie
+            contexts = [f"({p['doc_id']}, p. {p['page']}) {p['text']}" for p in found]
+            doc_id, page = None, None
+            hit = any(p["doc_id"] == it["doc_id"] and p["page"] == it["page"] for p in found)
+        else:
+            contexts, doc_id, page, hit = [it["context"]], it["doc_id"], it["page"], None
 
         t0 = time.time()
         try:
-            answer, tokens = generate_answer(
-                it["question"], contexts, it["doc_id"], it["page"]
-            )
+            answer, tokens = generate_answer(it["question"], contexts, doc_id, page)
         except Exception as e:
             print(f"Question {it['id']} : génération échouée -> {e}")
             continue
@@ -91,7 +109,8 @@ async def main():
 
         row = {"id": it["id"], "question": it["question"], "answer": answer,
                "model": MODEL, "tokens": tokens, "latency_s": latency,
-               "faithfulness": None, "answer_relevancy": None}
+               "faithfulness": None, "answer_relevancy": None,
+               "mode": MODE or "golden", "expected_page_found": hit}
         try:
             r = await faith.ascore(user_input=it["question"], response=answer,
                                    retrieved_contexts=contexts)
