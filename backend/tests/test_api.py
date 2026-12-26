@@ -29,6 +29,7 @@ class TestApi(unittest.IsolatedAsyncioTestCase):
         import asyncio
 
         settings.llm_mode = "mock"
+        settings.rag_mode = "hybrid"
         self.store = FakeStore()
         app.state.engine = FakeEngine()
         app.state.lock = asyncio.Semaphore(1)
@@ -44,7 +45,11 @@ class TestApi(unittest.IsolatedAsyncioTestCase):
         events = [json.loads(line[6:]) for line in response.text.splitlines() if line.startswith("data: ")]
         types = [e["type"] for e in events]
         self.assertEqual(types[0], "status")
-        self.assertIn("token", types)
+        self.assertLess(types.index("sources"), types.index("token"))
+        citations = events[types.index("sources")]["citations"]
+        self.assertEqual(citations[0]["text"], "Boil water.")
+        self.assertEqual(citations[0]["score_type"], "rrf")
+        self.assertIn("total_latency_ms", events[-1])
         self.assertEqual(types[-1], "done")
         self.assertEqual(events[-1]["sources"][0]["doc_id"], "doc")
         self.assertEqual([role for role, _, _ in self.store.saved], ["user", "assistant"])

@@ -24,15 +24,19 @@ class CitationDTO(BaseModel):
     category: str
     score: float
     snippet: str = Field(max_length=300)
+    text: str = Field(description="Texte intégral du chunk")
+    score_type: Literal["cross_encoder", "rrf", "cosine"] = Field(description="Nature du score")
 
 
 class StreamChunkDTO(BaseModel):
-    """Un événement SSE : status, token, done ou error."""
+    """Un événement SSE : status, sources, token, done ou error."""
 
-    type: Literal["status", "token", "done", "error"]
+    type: Literal["status", "sources", "token", "done", "error"]
     message: str | None = None
     content: str | None = None
-    sources: list[CitationDTO] | None = None
+    citations: list[CitationDTO] | None = Field(default=None, description="Événement sources")
+    sources: list[CitationDTO] | None = Field(default=None, description="Rappel dans done")
+    total_latency_ms: int | None = Field(default=None, ge=0, description="Durée totale (done)")
     session_id: UUID | None = None
     retrieval_ms: int | None = Field(default=None, ge=0, description="Durée de la recherche")
     ttft_ms: int | None = Field(default=None, ge=0, description="Délai avant le premier token")

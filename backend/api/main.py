@@ -70,12 +70,16 @@ async def chat_events(app: FastAPI, query: QueryRequest, store: Store):
         yield event(type="status", message="Recherche...", session_id=session_id)
         await store.add_message(session_id, "user", query.prompt)
         search_started = time.perf_counter()
-        passages = await search(app, query.prompt, query.top_k, query.mode or settings.rag_mode)
+        mode = query.mode or settings.rag_mode
+        passages = await search(app, query.prompt, query.top_k, mode)
+        score_type = {"rerank": "cross_encoder", "hybrid": "rrf", "dense": "cosine"}[mode]
         retrieval_ms = round((time.perf_counter() - search_started) * 1000)
         citations = [CitationDTO(doc_id=p["doc_id"], page=p["page"], category=p["category"],
-                                 score=p["score"], snippet=p["text"][:300]).model_dump()
+                                 score=p["score"], snippet=p["text"][:300], text=p["text"],
+                                 score_type=score_type).model_dump()
                      for p in passages]
 
+        yield event(type="sources", citations=citations)
         yield event(type="status", message="Génération...")
         async for token in stream_answer(query.prompt, passages):
             ttft_ms = ttft_ms if ttft_ms is not None else elapsed()
@@ -87,7 +91,8 @@ async def chat_events(app: FastAPI, query: QueryRequest, store: Store):
                                 latency_ms=latency, citations=citations)
         saved = True
         yield event(type="done", session_id=session_id, sources=citations,
-                    retrieval_ms=retrieval_ms, ttft_ms=ttft_ms, latency_ms=latency)
+                    retrieval_ms=retrieval_ms, ttft_ms=ttft_ms, latency_ms=latency,
+                    total_latency_ms=latency)
     except Exception:
         log.exception("Échec du flux de chat")
         yield event(type="error", message="La génération a échoué. Voir les journaux du serveur.")
