@@ -164,3 +164,32 @@ Revue croisée obligatoire : chaque Pull Request est relue par l'autre membre.
 - [Choix de la base vectorielle](docs/choix_base_vectorielle.md)
 - [Pitch S1](docs/pitch_s1.md)
 - [Guide de travail](docs/guide_de_travail.md)
+
+## API (séance 4)
+
+```powershell
+pip install -r requirements.txt
+docker compose up -d qdrant postgres
+uvicorn backend.api.main:app --port 8000
+```
+
+Documentation interactive : http://localhost:8000/docs
+
+| Endpoint | Rôle |
+|---|---|
+| `POST /api/v1/chat/stream` | Question (`prompt`, `session_id`, `top_k`, `mode`), réponse en SSE |
+| `GET /api/v1/sessions/{id}/messages` | Historique et citations |
+| `GET /health` | Qdrant, PostgreSQL et moteur ; 503 si l'un manque |
+
+Format des événements (`data: {...}` suivi d'une ligne vide) :
+
+| `type` | Champs |
+|---|---|
+| `status` | `message`, `session_id` (premier événement) |
+| `token` | `content` |
+| `done` | `session_id`, `sources`, `retrieval_ms`, `ttft_ms`, `latency_ms` |
+| `error` | `message` |
+
+Variables `.env` : `LLM_MODE` (`mock` par défaut, `gemini` pour le vrai LLM), `LLM_API_KEY`, `LLM_MODEL`, `RAG_MODE` (`hybrid` par défaut).
+
+Exemple : `curl.exe -N -X POST http://localhost:8000/api/v1/chat/stream -H "Content-Type: application/json" --data-binary "@backend/examples/question.json"`

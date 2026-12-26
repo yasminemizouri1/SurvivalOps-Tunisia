@@ -1,0 +1,25 @@
+@base = http://localhost:8000
+
+### Santé
+GET {{base}}/health
+
+### Question en streaming (SSE)
+POST {{base}}/api/v1/chat/stream
+Content-Type: application/json
+
+{"prompt": "Comment rendre l'eau potable en urgence ?"}
+
+### Question avec reranker, dans une conversation donnée
+POST {{base}}/api/v1/chat/stream
+Content-Type: application/json
+
+{"prompt": "Combien de gouttes d'eau de Javel pour 1 gallon ?", "session_id": "11111111-1111-1111-1111-111111111111", "mode": "rerank", "top_k": 5}
+
+### Historique de cette conversation
+GET {{base}}/api/v1/sessions/11111111-1111-1111-1111-111111111111/messages
+
+### Entrée invalide (422 attendu)
+POST {{base}}/api/v1/chat/stream
+Content-Type: application/json
+
+{"prompt": "a"}
