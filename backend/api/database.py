@@ -1,5 +1,7 @@
 """Historique conversationnel : SQLAlchemy 2.0 asynchrone + asyncpg."""
+
 from datetime import datetime
+from typing import Any
 from uuid import UUID
 
 from sqlalchemy import DateTime, ForeignKey, String, Text, Uuid, func, select, text
@@ -58,21 +60,40 @@ class Store:
             await db.execute(text("SELECT 1"))
         return True
 
-    async def add_message(self, session_id: UUID, role: str, content: str, *, status: str = "complete",
-                          latency_ms: int | None = None, citations: list[dict] | None = None) -> None:
+    async def add_message(
+        self,
+        session_id: UUID,
+        role: str,
+        content: str,
+        *,
+        status: str = "complete",
+        latency_ms: int | None = None,
+        citations: list[dict[str, Any]] | None = None,
+    ) -> None:
         async with self.sessions.begin() as db:
             if await db.get(Conversation, session_id) is None:
                 db.add(Conversation(id=session_id))
                 await db.flush()
-            db.add(Message(
-                session_id=session_id, role=role, content=content, status=status, latency_ms=latency_ms,
-                citations=[Citation(doc_id=c["doc_id"], page=c["page"], score=c["score"])
-                           for c in citations or []],
-            ))
+            db.add(
+                Message(
+                    session_id=session_id,
+                    role=role,
+                    content=content,
+                    status=status,
+                    latency_ms=latency_ms,
+                    citations=[
+                        Citation(doc_id=c["doc_id"], page=c["page"], score=c["score"])
+                        for c in citations or []
+                    ],
+                )
+            )
 
     async def messages(self, session_id: UUID) -> list[Message]:
         async with self.sessions() as db:
             result = await db.scalars(
-                select(Message).where(Message.session_id == session_id)
-                .options(selectinload(Message.citations)).order_by(Message.id))
+                select(Message)
+                .where(Message.session_id == session_id)
+                .options(selectinload(Message.citations))
+                .order_by(Message.id)
+            )
             return list(result)

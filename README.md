@@ -1,5 +1,7 @@
 # SurvivalOps Tunisia
 
+[![CI](https://github.com/yasminemizouri1/SurvivalOps-Tunisia/actions/workflows/ci.yml/badge.svg)](https://github.com/yasminemizouri1/SurvivalOps-Tunisia/actions/workflows/ci.yml)
+
 Assistant décisionnel de gestion de crise pour opérateurs de protection civile, illustré par un scénario fictif d'apocalypse zombie sur une carte de la Tunisie.
 
 > Projet Fédérateur IA & Big Data (M2) — scénario fictif, connaissances et méthodes réelles. Simulation pédagogique : ne remplace pas les services d'urgence.
@@ -229,3 +231,20 @@ Volet de la source citée :
 Interruption avec le bouton Stop pendant la recherche :
 
 ![Bouton Stop](docs/screenshots/bouton_stop.jpg)
+
+## Qualité et CI (séance 6)
+
+```bash
+pip install -r requirements-dev.txt
+pytest -v
+ruff check . && ruff format --check . && mypy
+```
+
+Le workflow `.github/workflows/ci.yml` lance ces contrôles et le build du frontend à chaque push et pull request. Résultats et couverture : [docs/rapport_tests.md](docs/rapport_tests.md).
+
+## Images Docker
+
+```bash
+docker build -f Dockerfile.backend -t survivalops-backend .
+docker build -f Dockerfile.frontend -t survivalops-frontend .
+```

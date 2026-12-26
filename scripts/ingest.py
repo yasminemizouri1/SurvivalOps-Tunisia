@@ -11,6 +11,7 @@ Exemples :
 Le script est rejouable : les identifiants de points sont déterministes (uuid5),
 donc relancer l'ingestion met à jour les points au lieu de les dupliquer.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -44,12 +45,9 @@ NO_TABLE_DOCS = {"ready_gov_are_you_ready_guide.pdf"}
 
 # PDF téléchargés à la main : ils ne sont pas dans les tableaux de SOURCES.md
 MANUAL_URLS = {
-    "emergency-water-supply-planning-guide-2019-508.pdf":
-        "https://www.cdc.gov/water-emergency/media/pdfs/2024/07/emergency-water-supply-planning-guide-2019-508.pdf",
-    "make-water-safe-during-emergency-p.pdf":
-        "https://www.cdc.gov/water-emergency/media/pdfs/make-water-safe-during-emergency-p.pdf",
-    "basic_preparedness.pdf":
-        "https://www.fema.gov/pdf/areyouready/basic_preparedness.pdf",
+    "emergency-water-supply-planning-guide-2019-508.pdf": "https://www.cdc.gov/water-emergency/media/pdfs/2024/07/emergency-water-supply-planning-guide-2019-508.pdf",
+    "make-water-safe-during-emergency-p.pdf": "https://www.cdc.gov/water-emergency/media/pdfs/make-water-safe-during-emergency-p.pdf",
+    "basic_preparedness.pdf": "https://www.fema.gov/pdf/areyouready/basic_preparedness.pdf",
 }
 
 
@@ -186,7 +184,9 @@ def hard_split(text: str, size: int) -> list[str]:
     return pieces
 
 
-def split_children(parent: list[Block], child_size: int, overlap: int) -> list[tuple[str, int, str]]:
+def split_children(
+    parent: list[Block], child_size: int, overlap: int
+) -> list[tuple[str, int, str]]:
     """Découpe un parent en petits chunks sur les limites de phrases.
     Renvoie une liste de (texte, page, type)."""
     if parent[0].kind == "table":
@@ -223,19 +223,23 @@ def build_payloads(pdf: Path, blocks: list[Block], source: str, args) -> list[di
     for p_idx, parent in enumerate(make_parents(blocks, args.parent_size)):
         parent_id = str(uuid.uuid5(uuid.NAMESPACE_URL, f"{doc_id}:parent:{p_idx}"))
         parent_text = "\n".join(b.text for b in parent)
-        for c_idx, (text, page, kind) in enumerate(split_children(parent, args.child_size, args.overlap)):
-            payloads.append({
-                "chunk_id": str(uuid.uuid5(uuid.NAMESPACE_URL, f"{doc_id}:{p_idx}:{c_idx}")),
-                "parent_id": parent_id,
-                "doc_id": doc_id,
-                "source": source,
-                "page": page,
-                "category": category,
-                "date": date,
-                "type": kind,
-                "text": text,
-                "parent_text": parent_text,
-            })
+        for c_idx, (text, page, kind) in enumerate(
+            split_children(parent, args.child_size, args.overlap)
+        ):
+            payloads.append(
+                {
+                    "chunk_id": str(uuid.uuid5(uuid.NAMESPACE_URL, f"{doc_id}:{p_idx}:{c_idx}")),
+                    "parent_id": parent_id,
+                    "doc_id": doc_id,
+                    "source": source,
+                    "page": page,
+                    "category": category,
+                    "date": date,
+                    "type": kind,
+                    "text": text,
+                    "parent_text": parent_text,
+                }
+            )
     return payloads
 
 
@@ -263,8 +267,10 @@ def ensure_collection(client: QdrantClient, name: str, dim: int, recreate: bool)
     else:
         size = client.get_collection(name).config.params.vectors.size
         if size != dim:
-            sys.exit(f"La collection '{name}' a la dimension {size}, le modèle produit {dim}. "
-                     f"Relancez avec --recreate ou changez --collection.")
+            sys.exit(
+                f"La collection '{name}' a la dimension {size}, le modèle produit {dim}. "
+                f"Relancez avec --recreate ou changez --collection."
+            )
 
 
 def passage(text: str, model_name: str) -> str:
@@ -274,14 +280,16 @@ def passage(text: str, model_name: str) -> str:
 
 def upsert_batches(client, model, payloads: list[dict], args, label: str) -> None:
     for start in tqdm(range(0, len(payloads), args.batch), desc=label, unit="lot"):
-        batch = payloads[start:start + args.batch]
+        batch = payloads[start : start + args.batch]
         vectors = model.encode(
             [passage(p["text"], args.model) for p in batch],
-            batch_size=args.batch, normalize_embeddings=True, show_progress_bar=False,
+            batch_size=args.batch,
+            normalize_embeddings=True,
+            show_progress_bar=False,
         )
         points = [
             models.PointStruct(id=p["chunk_id"], vector=v.tolist(), payload=p)
-            for p, v in zip(batch, vectors)
+            for p, v in zip(batch, vectors, strict=True)
         ]
         client.upsert(collection_name=args.collection, points=points)
 
@@ -295,15 +303,22 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--collection", default=DEFAULT_COLLECTION)
     ap.add_argument("--model", default=DEFAULT_MODEL)
     ap.add_argument("--parent-size", type=int, default=3500, help="taille d'un parent (caractères)")
-    ap.add_argument("--child-size", type=int, default=900, help="taille d'un petit chunk (caractères)")
+    ap.add_argument(
+        "--child-size", type=int, default=900, help="taille d'un petit chunk (caractères)"
+    )
     ap.add_argument("--overlap", type=int, default=150, help="chevauchement maximal (caractères)")
     ap.add_argument("--batch", type=int, default=64, help="points par appel à Qdrant")
     ap.add_argument("--only", help="ne traiter que les PDF dont le nom contient ce texte")
     ap.add_argument("--limit", type=int, help="nombre maximal de PDF")
-    ap.add_argument("--no-tables", action="store_true", help="ne pas extraire les tableaux (plus rapide)")
+    ap.add_argument(
+        "--no-tables", action="store_true", help="ne pas extraire les tableaux (plus rapide)"
+    )
     ap.add_argument("--recreate", action="store_true", help="supprimer et recréer la collection")
-    ap.add_argument("--skip-done", action="store_true",
-                    help="ignorer les documents déjà présents dans la collection")
+    ap.add_argument(
+        "--skip-done",
+        action="store_true",
+        help="ignorer les documents déjà présents dans la collection",
+    )
     return ap.parse_args()
 
 
@@ -319,7 +334,9 @@ def main() -> None:
 
     print(f"Modèle d'embeddings : {args.model}")
     model = SentenceTransformer(args.model)
-    get_dim = getattr(model, "get_embedding_dimension", None) or model.get_sentence_embedding_dimension
+    get_dim = (
+        getattr(model, "get_embedding_dimension", None) or model.get_sentence_embedding_dimension
+    )
     dim = get_dim()
     client = QdrantClient(url=args.qdrant_url, check_compatibility=False)
     ensure_collection(client, args.collection, dim, args.recreate)
@@ -330,8 +347,11 @@ def main() -> None:
         if args.skip_done:
             already = client.count(
                 args.collection,
-                count_filter=models.Filter(must=[models.FieldCondition(
-                    key="doc_id", match=models.MatchValue(value=pdf.stem))]),
+                count_filter=models.Filter(
+                    must=[
+                        models.FieldCondition(key="doc_id", match=models.MatchValue(value=pdf.stem))
+                    ]
+                ),
                 exact=True,
             ).count
             if already:

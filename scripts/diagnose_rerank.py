@@ -1,7 +1,8 @@
-﻿"""Diagnostic : compare hybride et reranker sur quelques questions.
+r"""Diagnostic : compare hybride et reranker sur quelques questions.
 
-    python scripts\diagnose_rerank.py 2 8 9 10
+python scripts\diagnose_rerank.py 2 8 9 10
 """
+
 import sys
 from pathlib import Path
 
@@ -12,6 +13,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from benchmark import DEFAULT_QUERIES, load_queries
+
 from app.services.rag_engine import RagEngine
 
 
@@ -27,7 +29,9 @@ def main():
             for rank, p in enumerate(engine.retrieve(q.question, k=5, mode=mode), start=1):
                 ok = "OK " if p["doc_id"] == q.doc_id and p["page"] in q.pages else "   "
                 snippet = p["text"][:80].replace("\n", " ")
-                print(f"  {ok}[{rank}] {p['score']:.4g} | {p['doc_id']} p.{p['page']} | {snippet}...")
+                print(
+                    f"  {ok}[{rank}] {p['score']:.4g} | {p['doc_id']} p.{p['page']} | {snippet}..."
+                )
 
 
 if __name__ == "__main__":

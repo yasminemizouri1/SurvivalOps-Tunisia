@@ -1,0 +1,32 @@
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+# les deux derniers sont des essais locaux, non versionnés
+extend-exclude = ["frontend", "data", "scripts/test_bm25.py", "scripts/test_translate.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# les scripts ajoutent la racine du projet à sys.path avant leurs imports
+# E501 : longues chaînes de rapports (le code est mis en forme par ruff format)
+"scripts/*.py" = ["E402", "E501"]
+
+[tool.ruff.lint.flake8-bugbear]
+# Depends() en valeur par défaut est l'usage normal de FastAPI
+extend-immutable-calls = ["fastapi.Depends"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "backend"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["app", "backend/api"]
+explicit_package_bases = true
+
+# bibliothèques de modèles absentes de la CI ou sans types
+[[tool.mypy.overrides]]
+module = ["qdrant_client.*", "sentence_transformers.*", "transformers.*", "rank_bm25.*"]
+ignore_missing_imports = true
+follow_imports = "skip"

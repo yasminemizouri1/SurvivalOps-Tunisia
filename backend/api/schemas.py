@@ -1,4 +1,5 @@
 """DTOs Pydantic v2 de l'API."""
+
 from datetime import datetime
 from typing import Literal
 from uuid import UUID
@@ -11,8 +12,12 @@ RagMode = Literal["dense", "hybrid", "rerank"]
 class QueryRequest(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
 
-    prompt: str = Field(min_length=3, max_length=1000, description="Question de l'utilisateur",
-                        examples=["Comment rendre l'eau potable en urgence ?"])
+    prompt: str = Field(
+        min_length=3,
+        max_length=1000,
+        description="Question de l'utilisateur",
+        examples=["Comment rendre l'eau potable en urgence ?"],
+    )
     session_id: UUID | None = Field(default=None, description="Conversation à poursuivre")
     top_k: int = Field(default=5, ge=1, le=10, description="Nombre de passages")
     mode: RagMode | None = Field(default=None, description="Mode de recherche (défaut du serveur)")
