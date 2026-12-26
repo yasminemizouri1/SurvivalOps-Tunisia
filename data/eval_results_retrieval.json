@@ -1,0 +1,102 @@
+[
+  {
+    "id": 1,
+    "question": "Comment rendre l'eau potable en urgence ?",
+    "answer": "En situation d'urgence, si vous n'avez pas d'eau en bouteille (qui est à privilégier pour boire, cuisiner et se brosser les dents), vous devez choisir l'une des méthodes suivantes :\n\n* **Faire bouillir :** C'est la meilleure méthode pour tuer les bactéries, les virus et les parasites. Faites bouillir l'eau pendant 1 minute (ou 3 minutes à une altitude supérieure à 6 500 pieds), puis laissez-la refroidir.\n* **Désinfecter :** Cette méthode permet de tuer la plupart des virus et des bactéries. Ajoutez de l'eau de Javel à l'eau, mélangez bien et attendez au moins 30 minutes avant de l'utiliser.\n\n*Note : L'eau contaminée par des produits chimiques nocifs ou des toxines ne peut pas être rendue sûre par l'ébullition, la désinfection ou la filtration.*\n\nSource : ([make-water-safe-during-emergency-p, p. 1], \"Water contaminated with harmful chemicals or toxins cannot be made safe by boiling,disinfecting, or ﬁltering. [...] Use bottled water for drinking, cooking, and brushing teeth if possible. If bottled water is not available, choose one of the following methods to make your water safe. BOIL This method will kill bacteria, viruses, and parasites. Boiling water is the best method. Boil your water for 1 minute. At elevations above 6,500 feet, boil for 3 minutes. Let the water cool. DISINFECT This method will kill most viruses and bacteria. 30 MIN Mix well. Add bleach to water. Wait at least 30 minutes before using.\")",
+    "model": "gemini-3.5-flash-lite",
+    "mode": "retrieve",
+    "retrieval_ms": 29044,
+    "right_doc_in_top5": true,
+    "sources": [
+      "make-water-safe-during-emergency-p p.1",
+      "cdc_stacks_48338 p.25",
+      "emergency-water-supply-planning-guide-2019-508 p.63",
+      "cdc_power_outage_fact_sheet p.1",
+      "cdc_hurricane_flooding_messaging p.20"
+    ],
+    "tokens": 1501,
+    "latency_s": 5.33,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.894
+  },
+  {
+    "id": 2,
+    "question": "Combien de gouttes d'eau de Javel faut-il pour 1 gallon d'eau ?",
+    "answer": "Pour 1 gallon d'eau, la quantité d'eau de Javel dépend de la clarté de l'eau et du document de référence :\n\n* **Pour de l'eau claire :** Il faut ajouter un peu moins de 1/8 de cuillère à café (soit 6 ou 8 gouttes, ou environ 0,5 millilitre) d'eau de Javel.\n  * Source : (cdc_hurricane_flooding_messaging, p. 22) : *\"Add a little less than 1 / 8 teaspoon (6 drops or about 0.5 milliliters) of unscented liquid household chlorine (8.25%) bleach for each gallon of clear water\"*\n  * Source : (cdc_stacks_48338, p. 27) : *\"Add a little less than 1/8 teaspoon (8 drops or about 0.5 milliliters) for each gallon of clear water\"*\n  * Source : (make-water-safe-during-emergency-p, p. 1) : *\"+ Add 8 drops or a little less than 1/8 of a teaspoon of 5%-9% unscented household bleach to 1 gallon water.\"*\n\n* **Pour de l'eau trouble :** Il faut ajouter 12 gouttes, 16 gouttes (ou un peu moins de ¼ de cuillère à café, soit environ 1 millilitre).\n  * Source : (cdc_hurricane_flooding_messaging, p. 22) : *\"add 12 drops (about 1 milliliter) of bleach for each gallon of cloudy water\"*\n  * Source : (cdc_stacks_48338, p. 27) : *\"add a little less than ¼ teaspoon (16 drops, or about 1 milliliter) of bleach for each gallon of cloudy water\"*\n  * Source : (make-water-safe-during-emergency-p, p. 1) : *\"For cloudy tap water, use 16 drops or ¼ teaspoon.\"*",
+    "model": "gemini-3.5-flash-lite",
+    "mode": "retrieve",
+    "retrieval_ms": 16882,
+    "right_doc_in_top5": true,
+    "sources": [
+      "cdc_hurricane_flooding_messaging p.22",
+      "cdc_stacks_48338 p.27",
+      "cdc_stacks_48338 p.27",
+      "make-water-safe-during-emergency-p p.1",
+      "emergency-water-supply-planning-guide-2019-508 p.26"
+    ],
+    "tokens": 1540,
+    "latency_s": 3.62,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.898
+  },
+  {
+    "id": 3,
+    "question": "Combien de temps la nourriture reste-t-elle sûre sans électricité ?",
+    "answer": "La durée pendant laquelle la nourriture reste sûre sans électricité dépend du type de conservation et de la durée de la coupure :\n\n* **Réfrigérateur :** Si la coupure dure moins de 2 heures, la nourriture est sûre à consommer. Un réfrigérateur gardera les aliments au froid pendant environ 4 heures. Après 4 heures sans électricité, il faut placer les aliments périssables dans une glacière avec de la glace ou un autre source de froid, ou jeter les aliments périssables de votre réfrigérateur (viande, poisson, fruits et légumes coupés, œufs, lait et restes).\n* **Congélateur :** \n  * Un congélateur à moitié plein conservera les aliments en toute sécurité jusqu'à 24 heures.\n  * Un congélateur plein conservera une température sûre pendant environ 48 heures.\n\nSources : \n- ([cdc_power_outage_fact_sheet, p. 1], \"If the power is out for less than 2 hours, then the food in your refrigerator and freezer will be safe to consume.\")\n- ([cdc_food_safety_power_outage, p. 1], \"After 4 hours without power, put refrigerated perishable foods in a cooler. Add ice or another cold source to keep them at 40°F or below.\")\n- ([ready_gov_power_outage, p. 2], \"A refrigerator will keep food cold for about 4 hours. A full freezer will stay a safe temperature for about 48 hours.\")\n- ([cdc_power_outage_fact_sheet, p. 1], \"A freezer that is half full will hold food safely for up to 24 hours. A full freezer will hold food safely for 48 hours.\")",
+    "model": "gemini-3.5-flash-lite",
+    "mode": "retrieve",
+    "retrieval_ms": 5759,
+    "right_doc_in_top5": true,
+    "sources": [
+      "cdc_power_outage_fact_sheet p.1",
+      "cdc_food_safety_power_outage p.1",
+      "cdc_food_safety_power_outage p.1",
+      "ready_gov_power_outage p.2",
+      "basic_preparedness p.30"
+    ],
+    "tokens": 1453,
+    "latency_s": 1.37,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.901
+  },
+  {
+    "id": 4,
+    "question": "Quelle quantité minimale d'eau faut-il par personne et par jour ?",
+    "answer": "La quantité minimale d'eau dépend du contexte et de la phase de la réponse :\n\n* Un minimum de 15 litres par personne et par jour est une pratique établie, bien que cela ne convienne pas à tous les contextes (par exemple, ce n'est pas approprié en cas de déplacement de longue durée). \n* Dans la phase aiguë d'une sécheresse, 7,5 litres par personne et par jour peuvent être appropriés pour une courte période.\n* Dans un contexte urbain à revenu intermédiaire, 50 litres par personne et par jour peuvent constituer le montant minimal acceptable pour préserver la santé et la décennie (dignité).\n* En situation extrême, la quantité minimale requise est de 7 litres par personne et par jour (tolérable uniquement pour une courte durée).\n* La directive concernant les besoins d'urgence est de 20 litres par personne et par jour.\n* Il faut stocker au moins un gallon d'eau par personne et par jour (une personne normalement active ayant besoin d'au moins un demi-gallon par jour juste pour boire).\n\nSource : \n- (sphere_handbook_2018, p. 132), \"A minimum of 15 litres per person per day is established practice. It is never a “maximum” and may not suit all contexts or phases of a response. For example, it is not appropriate where people may be displaced for many years. In the acute phase of a drought, 7.5 litres per person per day may be appropriate for a short time. In an urban middle-income context, 50 litres per person per day may be the minimum acceptable amount to maintain health and dignity.\"\n- (who_communicable_disease_emergencies, p. 40), \"The minimum amount of water required in extreme situations is 7 litres per person per day (only tolerable for a short duration).\" et \"The emergency requirement guideline is 20 litres per person per day.\"\n- (basic_preparedness, p. 21), \"Youshouldstoreatleastonegallonof waterperpersonperday Anormallyactive . person needs at least one-half gallon of water daily just for drinking .\"",
+    "model": "gemini-3.5-flash-lite",
+    "mode": "retrieve",
+    "retrieval_ms": 9733,
+    "right_doc_in_top5": true,
+    "sources": [
+      "sphere_handbook_2018 p.132",
+      "sphere_handbook_2018 p.132",
+      "who_communicable_disease_emergencies p.40",
+      "basic_preparedness p.21",
+      "who_emt_blue_book_2021 p.79"
+    ],
+    "tokens": 1486,
+    "latency_s": 2.45,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.939
+  },
+  {
+    "id": 5,
+    "question": "Quelles sont les étapes du contrôle d'une épidémie en situation d'urgence ?",
+    "answer": "D'après les passages fournis, le chapitre consacre à la lutte contre les épidémies (outbreak control) expose les activités clés de manière graduelle, et présente également les étapes pour assurer le contrôle des maladies transmissibles dans les situations d'urgence :\n\n1. **Mener une évaluation sanitaire rapide (Conduct rapid health assessment)** :\n   * Identifier les principales menaces de maladies, y compris les maladies épidémiques potentielles.\n   * Obtenir des données sur le pays hôte, le pays d'origine des personnes déplacées et les zones traversées.\n   * Identifier les interventions prioritaires de santé publique.\n   * Identifier l'agence de santé chef de file.\n   * Établir des mécanismes de coordination de la santé.\n\n2. **Prévenir les maladies transmissibles (Prevent communicable diseases)** :\n   * Sélectionner et planifier les sites.\n   * Assurer des infrastructures adéquates en eau et en assainissement.\n   * Assurer la disponibilité de la nourriture.\n   * Lutter contre les vecteurs.\n   * Mettre en œuvre des campagnes de vaccination (ex. : rougeole).\n   * Fournir des services cliniques essentiels.\n   * Fournir des structures de laboratoire de base.\n\n3. **Mettre en place un système de surveillance/alerte précoce (Set up surveillance/early warning system)** :\n   * Détecter précocement les épidémies.\n   * Signaler immédiatement les maladies à potentiel épidémique.\n   * Surveiller les tendances des maladies.\n\n4. **Contrôler les épidémies (Control outbreaks)** :\n   * Les mesures de contrôle peuvent inclure l'élimination ou la réduction de la source d'infection, l'interruption de la transmission et la protection des personnes àrisques. Des mesures générales peuvent être prises au début pour une cause suspectée, puis des mesures spécifiques (comme la vaccination) une fois la cause confirmée. Les stratégies de contrôle comprennent la prévention de l'exposition (isolement, diagnostic rapide, prise en charge des cas, lutte antivectorielle, éducation à la santé), la prévention de l'infection (vaccination, éducation à la santé) et la prévention de la maladie/du décès (prise en charge efficace des cas, chimioprophylaxie).\n\n5. **Évaluation (Evaluation)** :\n   * Évaluer la pertinence, l'efficacité, la rapidité de détection et de réponse, le coût, les opportunités manquées et les politiques nouvelles/révisées.\n   * Rédiger et diffuser un rapport d'épidémie documentant les conclusions et des recommandations claires.\n\nSources :\n- (who_communicable_disease_emergencies, p. 113) : « This chapter outlines the key activities of outbreak control in an emergency on a step-by-step basis. »\n- (who_communicable_disease_emergencies, p. 10) : « * 3 Steps in ensuring communicable disease control in emergencies Conduct rapid health assessment • Identify main disease threats... Prevent communicable diseases • Select and plan sites... Set up surveillance/early warning system • Detect outbreaks early... Control outbreaks 1. »\n- (who_communicable_disease_emergencies, p. 131) : « An outbreak may be controlled by eliminating or reducing the source of infection, interrupting transmission and protecting persons at risk. »\n- (who_communicable_disease_emergencies, p. 134) : « CONTROL MEASURES May occur at any time during the outbreak Prevent exposure: isolation... Prevent infection: vaccination... Prevent disease/death: effective case management... EVALUATION Figure 4.5 Control strategies for an outbreak 4.5 Evaluation After an outbreak, the outbreak control team must carry out a thorough evaluation... »\n- (who_communicable_disease_emergencies, p. 116) : « 4. EVALUATION • Assess appropriateness and effectiveness of containment measures... • Write and disseminate outbreak report. »",
+    "model": "gemini-3.5-flash-lite",
+    "mode": "retrieve",
+    "retrieval_ms": 9449,
+    "right_doc_in_top5": true,
+    "sources": [
+      "who_communicable_disease_emergencies p.113",
+      "who_communicable_disease_emergencies p.131",
+      "who_communicable_disease_emergencies p.10",
+      "who_communicable_disease_emergencies p.116",
+      "who_communicable_disease_emergencies p.134"
+    ],
+    "tokens": 1796,
+    "latency_s": 2.51,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.898
+  }
+]
