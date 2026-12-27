@@ -8,6 +8,9 @@ from openai import AsyncOpenAI
 
 from backend.api.config import settings
 
+# rythme des faux tokens, pour voir le streaming sans LLM
+MOCK_DELAY_S = 0.05
+
 
 def build_prompt(question: str, passages: list[dict[str, Any]]) -> str:
     blocks = "\n\n".join(
@@ -30,7 +33,7 @@ async def stream_answer(question: str, passages: list[dict[str, Any]]) -> AsyncI
         )
         fake = f"Réponse factice, sans LLM. {cited}"
         for word in fake.split():
-            await asyncio.sleep(0.05)
+            await asyncio.sleep(MOCK_DELAY_S)
             yield word + " "
         return
 

@@ -1,0 +1,81 @@
+# Pile complète. Voir README, section « Production locale ».
+#   docker compose -f docker-compose.prod.yml up -d --build --wait
+name: survivalops-prod
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.12.4
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${QDRANT_PROD_PORT:-6335}:6333" # pour restaurer le snapshot
+    volumes:
+      - qdrant_data:/qdrant/storage
+    healthcheck:
+      test: ["CMD", "bash", "-c", ":> /dev/tcp/127.0.0.1/6333"]
+      interval: 5s
+      retries: 20
+
+  postgres:
+    image: postgis/postgis:16-3.4
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?à définir dans .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?à définir dans .env}
+      POSTGRES_DB: ${POSTGRES_DB:?à définir dans .env}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      # -h : attend le vrai serveur, pas celui de l'initialisation
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      retries: 30
+
+  retriever:
+    build: { context: ., dockerfile: Dockerfile.retriever }
+    image: survivalops-retriever
+    restart: unless-stopped
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      QDRANT_COLLECTION: guides_bge
+      EMBED_MODEL: BAAI/bge-m3
+    volumes:
+      # HF_CACHE_DIR : réutiliser le cache de modèles de la machine
+      - ${HF_CACHE_DIR:-hf_models}:/models
+    depends_on:
+      qdrant: { condition: service_healthy }
+
+  api:
+    build: { context: ., dockerfile: Dockerfile.backend }
+    image: survivalops-api
+    restart: unless-stopped
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      RETRIEVER_URL: http://retriever:8100
+      RAG_MODE: hybrid
+      LLM_MODE: ${LLM_MODE:-mock}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      retriever: { condition: service_healthy }
+
+  frontend:
+    build: { context: ., dockerfile: Dockerfile.frontend }
+    image: survivalops-frontend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${FRONT_PORT:-8080}:8080"
+    security_opt: ["no-new-privileges:true"]
+    depends_on:
+      api: { condition: service_healthy }
+
+volumes:
+  qdrant_data:
+  pg_data:
+  hf_models:

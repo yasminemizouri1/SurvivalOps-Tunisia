@@ -1,6 +1,7 @@
 # Tout est exclu, puis on ajoute ce qui est nécessaire (aucun secret dans les images).
 *
-!requirements.txt
+!requirements-api.txt
+!requirements-retriever.txt
 !app
 !backend
 !frontend

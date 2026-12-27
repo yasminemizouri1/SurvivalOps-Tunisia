@@ -32,6 +32,8 @@ class Settings:
     rag_mode: str = os.getenv("RAG_MODE", "hybrid")
     # distinct de EMBED_MODEL, qui désigne les embeddings de Ragas dans .env
     embed_model: str = os.getenv("RAG_EMBED_MODEL", "BAAI/bge-m3")
+    # vide : le moteur tourne dans le processus de l'API (développement)
+    retriever_url: str = os.getenv("RETRIEVER_URL", "")
     database_url: URL = field(default_factory=_database_url)
 
 

@@ -1,20 +1,21 @@
-# docker build -f Dockerfile.backend -t survivalops-backend .
+# API FastAPI, sans modèles. docker build -f Dockerfile.backend -t survivalops-api .
+FROM python:3.11-slim AS build
+RUN python -m venv /venv
+COPY requirements-api.txt .
+RUN /venv/bin/pip install --no-cache-dir -r requirements-api.txt \
+ && /venv/bin/pip uninstall -y pip \
+ && find /venv -name __pycache__ -type d -prune -exec rm -rf {} + \
+ && find /venv -type d -name tests -prune -exec rm -rf {} +
+
 FROM python:3.11-slim
-
+ENV PYTHONUNBUFFERED=1 PATH=/venv/bin:$PATH
 WORKDIR /srv
-ENV PYTHONUNBUFFERED=1 HF_HOME=/models
-
-# torch CPU d'abord : la version par défaut embarque CUDA (plusieurs Go inutiles ici)
-RUN pip install --no-cache-dir torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-
+COPY --from=build /venv /venv
 COPY app app
 COPY backend backend
-
-# les modèles sont téléchargés au premier démarrage et gardés dans le volume /models
-RUN useradd --create-home api && mkdir /models && chown api /models
-USER api
-
+RUN useradd --uid 10001 --create-home api
+# utilisateur non root
+USER 10001
 EXPOSE 8000
+HEALTHCHECK --interval=10s --timeout=8s --start-period=20s CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=7)"]
 CMD ["uvicorn", "backend.api.main:app", "--host", "0.0.0.0", "--port", "8000"]

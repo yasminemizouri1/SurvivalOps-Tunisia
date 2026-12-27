@@ -146,6 +146,10 @@ class RagEngine:
         self.bm25 = BM25Okapi([tokenize(self.payloads[i]["text"]) for i in self.ids])
         self.last_timings: dict[str, float] = {}
 
+    def ping(self) -> None:
+        """Lève une exception si Qdrant ne répond plus."""
+        self.client.count(self.collection)
+
     # --- étapes ---------------------------------------------------------------
     def _dense(self, question: str, n: int) -> list[tuple[str, float]]:
         vector = self.embedder.encode(

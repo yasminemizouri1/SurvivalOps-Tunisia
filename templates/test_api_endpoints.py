@@ -11,6 +11,7 @@ from conftest import sse_events
 
 from backend.api import main
 from backend.api.schemas import StreamChunkDTO
+from backend.retriever import main as retriever
 
 QUESTION = {"prompt": "Comment traiter l'eau ?"}
 
@@ -84,7 +85,7 @@ async def test_health_ok(client: httpx.AsyncClient) -> None:
 async def test_health_degrade(
     client: httpx.AsyncClient, search_engine: MagicMock, store: AsyncMock
 ) -> None:
-    search_engine.client.count.side_effect = ConnectionError
+    search_engine.ping.side_effect = ConnectionError
     store.ping.side_effect = ConnectionError
     response = await client.get("/health")
     assert response.status_code == 503
@@ -103,3 +104,31 @@ async def test_lifespan_ouvre_et_ferme(monkeypatch: pytest.MonkeyPatch) -> None:
     store.create_tables.assert_awaited_once()
     database.dispose.assert_awaited_once()
     del main.app.state.engine
+
+
+async def test_lifespan_avec_service_de_recherche(monkeypatch: pytest.MonkeyPatch) -> None:
+    remote = MagicMock()
+    monkeypatch.setattr(main, "RemoteEngine", remote)
+    monkeypatch.setattr(main.settings, "retriever_url", "http://retriever:8100")
+    monkeypatch.setattr(main, "create_async_engine", MagicMock(return_value=AsyncMock()))
+    monkeypatch.setattr(main, "Store", MagicMock(return_value=AsyncMock()))
+    async with main.lifespan(main.app):
+        assert main.app.state.engine is remote.return_value
+    remote.assert_called_once_with("http://retriever:8100")
+    del main.app.state.engine
+
+
+async def test_service_de_recherche(monkeypatch: pytest.MonkeyPatch) -> None:
+    engine = MagicMock()
+    engine.retrieve.return_value = [{"doc_id": "d"}]
+    monkeypatch.setattr(retriever, "RagEngine", MagicMock(return_value=engine))
+    transport = httpx.ASGITransport(app=retriever.app)
+    async with (
+        retriever.lifespan(retriever.app),
+        httpx.AsyncClient(transport=transport, base_url="http://test") as http,
+    ):
+        response = await http.post("/retrieve", json={"question": "eau potable", "k": 2})
+        assert response.json() == [{"doc_id": "d"}]
+        assert (await http.get("/health")).json() == {"status": "ok"}
+    engine.retrieve.assert_called_once_with("eau potable", 2, "rerank")
+    engine.ping.assert_called_once()

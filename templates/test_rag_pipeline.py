@@ -6,6 +6,7 @@ from typing import Any
 from unittest.mock import AsyncMock, MagicMock
 from uuid import uuid4
 
+import httpx
 import pytest
 from pydantic import ValidationError
 
@@ -14,6 +15,7 @@ from app.services.rag_engine import RRF_K, RagEngine, rrf_fuse
 from backend.api import llm
 from backend.api.config import settings
 from backend.api.database import Store
+from backend.api.retrieval import RemoteEngine
 from backend.api.schemas import QueryRequest
 
 # --- validation des entrées -------------------------------------------------
@@ -188,3 +190,35 @@ async def test_creation_des_tables() -> None:
     engine.begin.return_value.__aexit__ = AsyncMock(return_value=False)
     await Store(engine).create_tables()
     connection.run_sync.assert_awaited_once()
+
+
+# --- client du service de recherche ------------------------------------------
+
+
+def remote_with(status: int) -> RemoteEngine:
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(status, json=[{"doc_id": "d"}])
+
+    transport = httpx.MockTransport(handler)
+    return RemoteEngine("http://retriever", httpx.Client(transport=transport, base_url="http://r"))
+
+
+def test_moteur_distant() -> None:
+    engine = remote_with(200)
+    assert engine.retrieve("eau", 1, "hybrid") == [{"doc_id": "d"}]
+    engine.ping()
+
+
+def test_moteur_distant_en_panne(monkeypatch: pytest.MonkeyPatch) -> None:
+    with pytest.raises(httpx.HTTPStatusError):
+        remote_with(503).retrieve("eau")
+
+    factory = MagicMock()
+    monkeypatch.setattr(httpx, "Client", factory)
+    RemoteEngine("http://retriever")
+    assert factory.call_args.kwargs["base_url"] == "http://retriever"
+
+
+def test_ping_du_moteur_local(fake_models: types.SimpleNamespace) -> None:
+    engine_with().ping()
+    fake_models.qdrant.count.assert_called_once()
