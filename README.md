@@ -242,9 +242,34 @@ ruff check . && ruff format --check . && mypy
 
 Le workflow `.github/workflows/ci.yml` lance ces contrôles et le build du frontend à chaque push et pull request. Résultats et couverture : [docs/rapport_tests.md](docs/rapport_tests.md).
 
-## Images Docker
+## Production locale (séance 7)
+
+Cinq conteneurs : `frontend` (nginx), `api`, `retriever` (modèles), `qdrant`, `postgres`. Les trois premiers tournent sans root. Prévoir environ 8 Go de mémoire pour Docker.
+
+La pile a ses propres volumes : au premier lancement, restaurer le snapshot Qdrant (PowerShell, depuis la racine) :
+
+```powershell
+$env:HF_CACHE_DIR="D:/hf_cache"   # optionnel : réutiliser un cache de modèles existant
+docker compose -f docker-compose.prod.yml up -d --wait qdrant
+curl.exe -X POST "http://127.0.0.1:6335/collections/guides_bge/snapshots/upload?priority=snapshot" -F "snapshot=@D:/snapshots/guides_bge.snapshot"
+docker compose -f docker-compose.prod.yml up -d --build --wait
+```
+
+Application : http://localhost:8080. Les réponses sont factices par défaut ; `$env:LLM_MODE="gemini"` avant le `up` active le LLM. Arrêt : `docker compose -f docker-compose.prod.yml down` (sans `-v`, qui effacerait les données).
+
+## Kubernetes (optionnel)
+
+Manifests dans `k8s/`, non testés sur un cluster. Il faut un Ingress Nginx, metrics-server pour le HPA, les images construites, et le snapshot à restaurer dans le Qdrant du cluster.
 
 ```bash
-docker build -f Dockerfile.backend -t survivalops-backend .
-docker build -f Dockerfile.frontend -t survivalops-frontend .
+kubectl apply -f k8s/00-namespace-config.yaml
+kubectl -n survivalops create secret generic survivalops-secrets --from-env-file=.env
+kubectl apply -f k8s/
 ```
+
+## Livrables
+
+- Rapport : [docs/Rapport_Projet_AI_BD_BI.pdf](docs/Rapport_Projet_AI_BD_BI.pdf)
+- Présentation : [docs/presentation_soutenance.pptx](docs/presentation_soutenance.pptx)
+
+**État réel** : le routeur agentique, le graphe Neo4j, la carte et le multimodal décrits plus haut sont la vision du produit et ne sont pas réalisés.

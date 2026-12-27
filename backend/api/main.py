@@ -20,6 +20,7 @@ from app.services.rag_engine import RagEngine
 from backend.api.config import settings
 from backend.api.database import Message, Store
 from backend.api.llm import stream_answer
+from backend.api.retrieval import RemoteEngine
 from backend.api.schemas import (
     CitationDTO,
     HealthResponse,
@@ -38,7 +39,11 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     try:
         app.state.store = Store(db_engine)
         await app.state.store.create_tables()
-        app.state.engine = await asyncio.to_thread(RagEngine, embed_model=settings.embed_model)
+        app.state.engine = (
+            RemoteEngine(settings.retriever_url)
+            if settings.retriever_url
+            else await asyncio.to_thread(RagEngine, embed_model=settings.embed_model)
+        )
         # une seule recherche à la fois : les modèles saturent déjà le CPU (backpressure)
         app.state.lock = asyncio.Semaphore(1)
         yield
@@ -175,7 +180,7 @@ async def health(
     qdrant = postgres = False
     try:
         if engine:
-            await asyncio.wait_for(asyncio.to_thread(engine.client.count, engine.collection), 5)
+            await asyncio.wait_for(asyncio.to_thread(engine.ping), 5)
             qdrant = True
     except Exception:
         log.exception("Qdrant injoignable")

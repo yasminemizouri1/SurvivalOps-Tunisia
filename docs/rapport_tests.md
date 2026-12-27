@@ -5,7 +5,7 @@
 ```bash
 pip install -r requirements-dev.txt
 pytest -v
-pytest --cov=backend/api --cov=app --cov-report=term-missing
+pytest --cov=backend --cov=app --cov-report=term-missing
 ruff check .
 ruff format --check .
 mypy
@@ -13,7 +13,7 @@ mypy
 
 ## Résultat
 
-41 tests réussis, environ 3 secondes, sans Qdrant, PostgreSQL, LLM ni modèle à télécharger.
+46 tests réussis, environ 3 secondes, sans Qdrant, PostgreSQL, LLM ni modèle à télécharger.
 
 ## Couverture
 
@@ -31,7 +31,7 @@ backend/api/schemas.py          50      0   100%
 TOTAL                          341      0   100%
 ```
 
-Périmètre mesuré : `backend/api` et `app`. Les scripts ponctuels de `scripts/` (ingestion, benchmarks, Ragas) ne sont pas couverts, et le frontend n'a pas de tests : la CI vérifie ses types et son build.
+Périmètre mesuré : `backend` et `app`. Les scripts ponctuels de `scripts/` (ingestion, benchmarks, Ragas) ne sont pas couverts, et le frontend n'a pas de tests : la CI vérifie ses types et son build.
 
 ## Ce qui est mocké
 

@@ -21,7 +21,7 @@ jobs:
       - run: ruff check .
       - run: ruff format --check .
       - run: mypy
-      - run: pytest -v --cov=backend/api --cov=app --cov-report=term-missing --cov-fail-under=80
+      - run: pytest -v --cov=backend --cov=app --cov-report=term-missing --cov-fail-under=80
 
   frontend:
     runs-on: ubuntu-latest

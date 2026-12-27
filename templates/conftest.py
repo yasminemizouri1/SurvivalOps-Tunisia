@@ -11,6 +11,7 @@ from unittest.mock import AsyncMock, MagicMock
 import httpx
 import pytest
 
+from backend.api import llm
 from backend.api.config import settings
 from backend.api.main import app, get_store
 
@@ -32,6 +33,7 @@ def mock_llm_settings(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(settings, "llm_mode", "mock")
     monkeypatch.setattr(settings, "rag_mode", "hybrid")
     monkeypatch.setattr(settings, "llm_api_key", "cle-factice")
+    monkeypatch.setattr(llm, "MOCK_DELAY_S", 0)
 
 
 @pytest.fixture
@@ -39,7 +41,6 @@ def search_engine() -> MagicMock:
     """Recherche vectorielle (retrieve est synchrone, donc MagicMock)."""
     engine = MagicMock()
     engine.retrieve.return_value = PASSAGES
-    engine.collection = "guides_test"
     return engine
 
 

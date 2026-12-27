@@ -22,7 +22,7 @@ known-first-party = ["app", "backend"]
 [tool.mypy]
 python_version = "3.11"
 strict = true
-files = ["app", "backend/api"]
+files = ["app", "backend/api", "backend/retriever"]
 explicit_package_bases = true
 
 # bibliothèques de modèles absentes de la CI ou sans types

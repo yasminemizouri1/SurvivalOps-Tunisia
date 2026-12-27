@@ -8,6 +8,7 @@ import unittest
 
 import httpx
 
+from backend.api import llm
 from backend.api.config import settings
 from backend.api.main import app, get_store
 
@@ -32,6 +33,7 @@ class TestApi(unittest.IsolatedAsyncioTestCase):
         import asyncio
 
         settings.llm_mode = "mock"
+        llm.MOCK_DELAY_S = 0
         settings.rag_mode = "hybrid"
         self.store = FakeStore()
         app.state.engine = FakeEngine()
