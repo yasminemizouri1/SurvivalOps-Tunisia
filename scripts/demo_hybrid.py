@@ -1,9 +1,8 @@
-r"""Compare le Top-5 : vecteurs seuls, hybride, hybride + reranker.
+﻿"""Compare le Top-5 : vecteurs seuls, hybride, hybride + reranker.
 
-python scripts\demo_hybrid.py
-python scripts\demo_hybrid.py "Comment gérer une épidémie de choléra ?"
+    python scripts\demo_hybrid.py
+    python scripts\demo_hybrid.py "Comment gérer une épidémie de choléra ?"
 """
-
 import sys
 from pathlib import Path
 
@@ -30,11 +29,9 @@ def main():
     engine = RagEngine()
     engine.retrieve(question, mode="rerank")  # chauffage
     print("\nQuestion :", question)
-    for mode, title in (
-        ("dense", "1. Vecteurs seuls (avant)"),
-        ("hybrid", "2. Hybride : vecteurs + BM25 + RRF"),
-        ("rerank", "3. Hybride + reranker (après)"),
-    ):
+    for mode, title in (("dense", "1. Vecteurs seuls (avant)"),
+                        ("hybrid", "2. Hybride : vecteurs + BM25 + RRF"),
+                        ("rerank", "3. Hybride + reranker (après)")):
         results = engine.retrieve(question, k=5, mode=mode)
         show(title, results, engine.last_timings)
 

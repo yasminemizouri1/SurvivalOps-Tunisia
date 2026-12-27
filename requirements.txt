@@ -1,4 +1,4 @@
-ragas
+﻿ragas
 datasets
 annotated-doc==0.0.7
 annotated-types==0.8.0
@@ -67,8 +67,4 @@ openai
 python-dotenv
 rank_bm25==0.2.2
 sentencepiece==0.2.3
-fastapi
-uvicorn[standard]
-sse-starlette
-sqlalchemy[asyncio]
-asyncpg
+sentencepiece==0.2.3
