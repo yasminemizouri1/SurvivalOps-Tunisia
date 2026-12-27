@@ -8,7 +8,6 @@ Exemples :
 
 Utilisez le MÊME modèle que pour l'ingestion (variable EMBED_MODEL ou --model).
 """
-
 from __future__ import annotations
 
 import argparse
@@ -33,24 +32,14 @@ DEMO_CATEGORY = "oms"
 def build_filter(category: str | None, doc_id: str | None) -> models.Filter | None:
     conditions = []
     if category:
-        conditions.append(
-            models.FieldCondition(key="category", match=models.MatchValue(value=category))
-        )
+        conditions.append(models.FieldCondition(key="category", match=models.MatchValue(value=category)))
     if doc_id:
-        conditions.append(
-            models.FieldCondition(key="doc_id", match=models.MatchValue(value=doc_id))
-        )
+        conditions.append(models.FieldCondition(key="doc_id", match=models.MatchValue(value=doc_id)))
     return models.Filter(must=conditions) if conditions else None
 
 
-def search(
-    client: QdrantClient,
-    model: SentenceTransformer,
-    args,
-    query: str,
-    category: str | None,
-    doc_id: str | None,
-) -> None:
+def search(client: QdrantClient, model: SentenceTransformer, args, query: str,
+           category: str | None, doc_id: str | None) -> None:
     label = f'"{query}"'
     if category:
         label += f"  [category={category}]"
@@ -76,9 +65,7 @@ def search(
     for rank, point in enumerate(result.points, start=1):
         p = point.payload
         snippet = p["text"][: args.snippet].replace("\n", " ")
-        print(
-            f"[{rank}] score={point.score:.4f} | {p['category']} | {p['doc_id']} | page {p['page']} | {p['type']}"
-        )
+        print(f"[{rank}] score={point.score:.4f} | {p['category']} | {p['doc_id']} | page {p['page']} | {p['type']}")
         print(f"    {snippet}...")
     print(f"({len(result.points)} résultats en {elapsed:.0f} ms)")
 
@@ -97,12 +84,8 @@ def main() -> None:
 
     client = QdrantClient(url=args.qdrant_url, check_compatibility=False)
     if not client.collection_exists(args.collection):
-        sys.exit(
-            f"La collection '{args.collection}' n'existe pas. Lancez d'abord scripts/ingest.py."
-        )
-    print(
-        f"Collection '{args.collection}' : {client.count(args.collection, exact=True).count} points | modèle : {args.model}"
-    )
+        sys.exit(f"La collection '{args.collection}' n'existe pas. Lancez d'abord scripts/ingest.py.")
+    print(f"Collection '{args.collection}' : {client.count(args.collection, exact=True).count} points | modèle : {args.model}")
 
     model = SentenceTransformer(args.model)
     if args.query:

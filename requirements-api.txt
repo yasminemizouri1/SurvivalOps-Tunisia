@@ -1,9 +1,0 @@
-# Image de l'API : sans torch ni modèles
-fastapi
-uvicorn
-sse-starlette
-sqlalchemy[asyncio]
-asyncpg
-openai
-python-dotenv
-httpx

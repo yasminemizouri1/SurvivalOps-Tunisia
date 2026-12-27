@@ -14,7 +14,6 @@ Chaque exécution (--run) est de la forme  collection=modèle  :
 
 Option --filter : applique la catégorie attendue comme filtre de métadonnées.
 """
-
 from __future__ import annotations
 
 import argparse
@@ -75,9 +74,7 @@ def evaluate(collection: str, model_name: str, queries: list[Query], args) -> li
     client = QdrantClient(url=args.qdrant_url, check_compatibility=False)
     if not client.collection_exists(collection):
         sys.exit(f"La collection '{collection}' n'existe pas.")
-    print(
-        f"\n>>> {collection}  ({client.count(collection, exact=True).count} points) | modèle : {model_name}"
-    )
+    print(f"\n>>> {collection}  ({client.count(collection, exact=True).count} points) | modèle : {model_name}")
 
     model = SentenceTransformer(model_name)
     prefix = "query: " if "e5" in model_name.lower() else ""
@@ -86,17 +83,11 @@ def evaluate(collection: str, model_name: str, queries: list[Query], args) -> li
         vector = model.encode(prefix + q.question, normalize_embeddings=True).tolist()
         flt = None
         if args.filter:
-            flt = models.Filter(
-                must=[
-                    models.FieldCondition(key="category", match=models.MatchValue(value=q.category))
-                ]
-            )
+            flt = models.Filter(must=[models.FieldCondition(
+                key="category", match=models.MatchValue(value=q.category))])
         points = client.query_points(
-            collection_name=collection,
-            query=vector,
-            limit=args.k,
-            query_filter=flt,
-            with_payload=True,
+            collection_name=collection, query=vector, limit=args.k,
+            query_filter=flt, with_payload=True,
         ).points
 
         rank_exact = rank_doc = None
@@ -106,16 +97,8 @@ def evaluate(collection: str, model_name: str, queries: list[Query], args) -> li
                 rank_doc = rank
             if same_doc and p.payload["page"] in q.pages and rank_exact is None:
                 rank_exact = rank
-        rows.append(
-            {
-                "q": q,
-                "rank_exact": rank_exact,
-                "rank_doc": rank_doc,
-                "top1": f"{points[0].payload['doc_id']} p.{points[0].payload['page']}"
-                if points
-                else "-",
-            }
-        )
+        rows.append({"q": q, "rank_exact": rank_exact, "rank_doc": rank_doc,
+                     "top1": f"{points[0].payload['doc_id']} p.{points[0].payload['page']}" if points else "-"})
         status = f"OK (rang {rank_exact})" if rank_exact else ("doc seul" if rank_doc else "raté")
         print(f"  Q{q.num:<2} {status:<14} {q.question[:70]}")
 
@@ -142,9 +125,7 @@ def main() -> None:
     args = ap.parse_args()
 
     queries = load_queries(args.queries)
-    print(
-        f"{len(queries)} requêtes lues dans {args.queries.name} | k = {args.k} | filtre catégorie : {args.filter}"
-    )
+    print(f"{len(queries)} requêtes lues dans {args.queries.name} | k = {args.k} | filtre catégorie : {args.filter}")
 
     results = {}
     for spec in args.run:
@@ -154,37 +135,23 @@ def main() -> None:
         results[spec] = evaluate(collection, model_name, queries, args)
 
     # --- tableau récapitulatif ---
-    lines = [
-        f"# Benchmark Recall@{args.k}",
-        "",
-        f"{len(queries)} requêtes ({args.queries.name}), filtre de catégorie : {'oui' if args.filter else 'non'}.",
-        "",
-        f"| Exécution (collection=modèle) | Recall@{args.k} (doc + page) | Recall@{args.k} (doc seul) |",
-        "|---|---|---|",
-    ]
+    lines = [f"# Benchmark Recall@{args.k}", "",
+             f"{len(queries)} requêtes ({args.queries.name}), filtre de catégorie : {'oui' if args.filter else 'non'}.", "",
+             f"| Exécution (collection=modèle) | Recall@{args.k} (doc + page) | Recall@{args.k} (doc seul) |",
+             "|---|---|---|"]
     for spec, rows in results.items():
         exact, doc = summarize(rows)
-        lines.append(
-            f"| `{spec}` | {exact:.2f} ({round(exact * len(rows))}/{len(rows)}) | "
-            f"{doc:.2f} ({round(doc * len(rows))}/{len(rows)}) |"
-        )
+        lines.append(f"| `{spec}` | {exact:.2f} ({round(exact * len(rows))}/{len(rows)}) | "
+                     f"{doc:.2f} ({round(doc * len(rows))}/{len(rows)}) |")
 
-    lines += [
-        "",
-        "## Détail par requête (rang du premier bon résultat, « - » = absent du Top-k)",
-        "",
-        "| # | Question | " + " | ".join(f"`{s.split('=')[0]}`" for s in results) + " |",
-        "|---|---|" + "---|" * len(results),
-    ]
+    lines += ["", "## Détail par requête (rang du premier bon résultat, « - » = absent du Top-k)", "",
+              "| # | Question | " + " | ".join(f"`{s.split('=')[0]}`" for s in results) + " |",
+              "|---|---|" + "---|" * len(results)]
     for i, q in enumerate(queries):
         cells = []
         for rows in results.values():
             r = rows[i]
-            cells.append(
-                str(r["rank_exact"])
-                if r["rank_exact"]
-                else ("doc " + str(r["rank_doc"]) if r["rank_doc"] else "-")
-            )
+            cells.append(str(r["rank_exact"]) if r["rank_exact"] else ("doc " + str(r["rank_doc"]) if r["rank_doc"] else "-"))
         lines.append(f"| {q.num} | {q.question} | " + " | ".join(cells) + " |")
     report = "\n".join(lines) + "\n"
 

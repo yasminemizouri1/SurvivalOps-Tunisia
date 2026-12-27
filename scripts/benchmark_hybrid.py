@@ -1,8 +1,7 @@
-"""Benchmark Recall@5 : vecteurs seuls, hybride, hybride + reranker.
+﻿"""Benchmark Recall@5 : vecteurs seuls, hybride, hybride + reranker.
 
-python scripts\benchmark_hybrid.py
+    python scripts\benchmark_hybrid.py
 """
-
 import sys
 from pathlib import Path
 
@@ -13,15 +12,11 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from benchmark import DEFAULT_QUERIES, load_queries
-
 from app.services.rag_engine import RagEngine
 
 MODES = ("dense", "hybrid", "rerank")
-LABELS = {
-    "dense": "Vecteurs seuls",
-    "hybrid": "Hybride (vecteurs + BM25 + RRF)",
-    "rerank": "Hybride + reranker",
-}
+LABELS = {"dense": "Vecteurs seuls", "hybrid": "Hybride (vecteurs + BM25 + RRF)",
+          "rerank": "Hybride + reranker"}
 
 
 def ranks(points, q):
@@ -53,40 +48,25 @@ def main():
             points = engine.retrieve(q.question, k=5, mode=mode)
             results[mode].append(ranks(points, q))
             times[mode].append(engine.last_timings["total_ms"])
-        print(
-            f"Q{q.num:<2} "
-            + " | ".join(f"{m}: {fmt(results[m][-1]):<6}" for m in MODES)
-            + f"  {q.question[:50]}"
-        )
+        print(f"Q{q.num:<2} " + " | ".join(f"{m}: {fmt(results[m][-1]):<6}" for m in MODES)
+              + f"  {q.question[:50]}")
 
     n = len(queries)
-    lines = [
-        "# Benchmark Recall@5 : séance 3 (hybride + reranker)",
-        "",
-        f"{n} requêtes (docs/benchmark_queries.md), collection guides_bge, modèle BAAI/bge-m3, "
-        "reranker BAAI/bge-reranker-base (10 candidats), traduction fr→en par opus-mt pour BM25.",
-        "",
-        "| Mode | Recall@5 (doc + page) | Recall@5 (doc seul) | Temps moyen par requête |",
-        "|---|---|---|---|",
-    ]
+    lines = ["# Benchmark Recall@5 : séance 3 (hybride + reranker)", "",
+             f"{n} requêtes (docs/benchmark_queries.md), collection guides_bge, modèle BAAI/bge-m3, "
+             "reranker BAAI/bge-reranker-base (10 candidats), traduction fr→en par opus-mt pour BM25.", "",
+             "| Mode | Recall@5 (doc + page) | Recall@5 (doc seul) | Temps moyen par requête |",
+             "|---|---|---|---|"]
     for m in MODES:
         exact = sum(1 for e, _ in results[m] if e)
         doc = sum(1 for _, d in results[m] if d)
-        lines.append(
-            f"| {LABELS[m]} | {exact / n:.2f} ({exact}/{n}) | {doc / n:.2f} ({doc}/{n}) | "
-            f"{sum(times[m]) / n:.0f} ms |"
-        )
-    lines += [
-        "",
-        "## Détail (rang du premier bon résultat, « doc N » = bon document mais mauvaise page, « - » = absent)",
-        "",
-        "| # | Question | " + " | ".join(LABELS[m] for m in MODES) + " |",
-        "|---|---|" + "---|" * len(MODES),
-    ]
+        lines.append(f"| {LABELS[m]} | {exact / n:.2f} ({exact}/{n}) | {doc / n:.2f} ({doc}/{n}) | "
+                     f"{sum(times[m]) / n:.0f} ms |")
+    lines += ["", "## Détail (rang du premier bon résultat, « doc N » = bon document mais mauvaise page, « - » = absent)", "",
+              "| # | Question | " + " | ".join(LABELS[m] for m in MODES) + " |",
+              "|---|---|" + "---|" * len(MODES)]
     for i, q in enumerate(queries):
-        lines.append(
-            f"| {q.num} | {q.question} | " + " | ".join(fmt(results[m][i]) for m in MODES) + " |"
-        )
+        lines.append(f"| {q.num} | {q.question} | " + " | ".join(fmt(results[m][i]) for m in MODES) + " |")
     report = "\n".join(lines) + "\n"
     print("\n" + report)
     (ROOT / "docs" / "benchmark_s3.md").write_text(report, encoding="utf-8")
