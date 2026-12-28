@@ -99,6 +99,10 @@ async def test_lifespan_ouvre_et_ferme(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(main, "create_async_engine", MagicMock(return_value=database))
     monkeypatch.setattr(main, "Store", MagicMock(return_value=store))
     monkeypatch.setattr(main, "RagEngine", MagicMock())
+    monkeypatch.setattr(main, "Inventory", MagicMock(return_value=AsyncMock()))
+    graph = AsyncMock()
+    graph.setup.side_effect = ConnectionError  # Neo4j absent : l'API démarre quand même
+    monkeypatch.setattr(main.SafeRouteGraph, "connect", MagicMock(return_value=graph))
     async with main.lifespan(main.app):
         assert main.get_store(MagicMock(app=main.app)) is store
     store.create_tables.assert_awaited_once()
@@ -112,6 +116,10 @@ async def test_lifespan_avec_service_de_recherche(monkeypatch: pytest.MonkeyPatc
     monkeypatch.setattr(main.settings, "retriever_url", "http://retriever:8100")
     monkeypatch.setattr(main, "create_async_engine", MagicMock(return_value=AsyncMock()))
     monkeypatch.setattr(main, "Store", MagicMock(return_value=AsyncMock()))
+    monkeypatch.setattr(main, "Inventory", MagicMock(return_value=AsyncMock()))
+    graph = AsyncMock()
+    graph.setup.side_effect = ConnectionError  # Neo4j absent : l'API démarre quand même
+    monkeypatch.setattr(main.SafeRouteGraph, "connect", MagicMock(return_value=graph))
     async with main.lifespan(main.app):
         assert main.app.state.engine is remote.return_value
     remote.assert_called_once_with("http://retriever:8100")

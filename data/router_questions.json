@@ -1,0 +1,202 @@
+[
+ {
+  "question": "Comment rendre l'eau potable en urgence ?",
+  "tool": "rag"
+ },
+ {
+  "question": "Combien de gouttes d'eau de Javel pour 1 gallon ?",
+  "tool": "rag"
+ },
+ {
+  "question": "Combien de temps la nourriture reste-t-elle sûre dans un frigo sans électricité ?",
+  "tool": "rag"
+ },
+ {
+  "question": "Quelle quantité minimale d'eau par personne et par jour ?",
+  "tool": "rag"
+ },
+ {
+  "question": "Que mettre dans un kit d'urgence ?",
+  "tool": "rag"
+ },
+ {
+  "question": "Comment nettoyer sa maison après une inondation ?",
+  "tool": "rag"
+ },
+ {
+  "question": "Quelles sont les étapes du contrôle d'une épidémie ?",
+  "tool": "rag"
+ },
+ {
+  "question": "Qu'est-ce qu'une équipe médicale d'urgence de type 1 ?",
+  "tool": "rag"
+ },
+ {
+  "question": "Comment préparer un plan d'urgence pour une personne âgée ?",
+  "tool": "rag"
+ },
+ {
+  "question": "Comment éviter l'intoxication au monoxyde de carbone ?",
+  "tool": "rag"
+ },
+ {
+  "question": "Comment désinfecter l'eau d'un puits ?",
+  "tool": "rag"
+ },
+ {
+  "question": "Quels aliments faut-il jeter après une coupure de courant ?",
+  "tool": "rag"
+ },
+ {
+  "question": "Comment faire bouillir l'eau en altitude ?",
+  "tool": "rag"
+ },
+ {
+  "question": "Que faire en cas d'ouragan ?",
+  "tool": "rag"
+ },
+ {
+  "question": "Comment protéger les enfants pendant une évacuation ?",
+  "tool": "rag"
+ },
+ {
+  "question": "Comment prévenir le choléra ?",
+  "tool": "rag"
+ },
+ {
+  "question": "Quels médicaments mettre dans une trousse de secours ?",
+  "tool": "rag"
+ },
+ {
+  "question": "Comment stocker l'eau à long terme ?",
+  "tool": "rag"
+ },
+ {
+  "question": "Que faire si l'eau du robinet est trouble ?",
+  "tool": "rag"
+ },
+ {
+  "question": "Quelles sont les règles d'hygiène dans un centre d'hébergement ?",
+  "tool": "rag"
+ },
+ {
+  "question": "Nous sommes 150 survivants, combien d'eau pour 30 jours ?",
+  "tool": "sql"
+ },
+ {
+  "question": "Quels sont les besoins en nourriture pour 200 personnes pendant 10 jours ?",
+  "tool": "sql"
+ },
+ {
+  "question": "Combien de jours pouvons-nous tenir avec 150 survivants ?",
+  "tool": "sql"
+ },
+ {
+  "question": "Quel est l'état des stocks ?",
+  "tool": "sql"
+ },
+ {
+  "question": "Montre-moi l'inventaire",
+  "tool": "sql"
+ },
+ {
+  "question": "Reste-t-il assez d'eau ?",
+  "tool": "sql"
+ },
+ {
+  "question": "Avons-nous assez de nourriture pour une semaine ?",
+  "tool": "sql"
+ },
+ {
+  "question": "Quelle est notre autonomie ?",
+  "tool": "sql"
+ },
+ {
+  "question": "De combien d'eau ont besoin 80 réfugiés par jour ?",
+  "tool": "sql"
+ },
+ {
+  "question": "Nos réserves d'eau sont-elles suffisantes ?",
+  "tool": "sql"
+ },
+ {
+  "question": "Calcule les rations pour 45 personnes sur 7 jours",
+  "tool": "sql"
+ },
+ {
+  "question": "Quel est le stock de médicaments ?",
+  "tool": "sql"
+ },
+ {
+  "question": "Combien de jours notre nourriture va-t-elle durer ?",
+  "tool": "sql"
+ },
+ {
+  "question": "Besoin en eau pour 500 personnes",
+  "tool": "sql"
+ },
+ {
+  "question": "Nos survivants ont-ils de quoi boire pendant 5 jours ?",
+  "tool": "sql"
+ },
+ {
+  "question": "Quel est le chemin sûr de l'abri Alpha à l'hôpital B ?",
+  "tool": "graph"
+ },
+ {
+  "question": "Comment aller de l'abri A à l'hôpital B en évitant la zone infectée ?",
+  "tool": "graph"
+ },
+ {
+  "question": "Itinéraire de l'abri Bravo à l'hôpital C",
+  "tool": "graph"
+ },
+ {
+  "question": "Quel est l'hôpital le plus proche de l'abri Charlie ?",
+  "tool": "graph"
+ },
+ {
+  "question": "Évacuer l'abri Delta vers un hôpital",
+  "tool": "graph"
+ },
+ {
+  "question": "Trajet entre l'abri Echo et l'abri Foxtrot",
+  "tool": "graph"
+ },
+ {
+  "question": "Peut-on rejoindre l'hôpital D depuis l'abri Golf ?",
+  "tool": "graph"
+ },
+ {
+  "question": "Quelle route prendre de l'abri India à l'hôpital A ?",
+  "tool": "graph"
+ },
+ {
+  "question": "Distance entre l'abri Juliette et l'hôpital C",
+  "tool": "graph"
+ },
+ {
+  "question": "Transférer des blessés de l'abri Kilo à l'hôpital A",
+  "tool": "graph"
+ },
+ {
+  "question": "Comment se rendre à l'hôpital B depuis l'abri Foxtrot ?",
+  "tool": "graph"
+ },
+ {
+  "question": "Emmener un malade de l'abri Alpha à l'hôpital le plus proche",
+  "tool": "graph"
+ },
+ {
+  "question": "Chemin de l'abri Golf à l'hôpital B en évitant Tunis",
+  "tool": "graph"
+ },
+ {
+  "question": "De l'abri Alpha, comment accéder à l'hôpital C ?",
+  "tool": "graph"
+ },
+ {
+  "question": "Conduire les personnes âgées de l'abri Bravo à l'hôpital D",
+  "tool": "graph"
+ }
+]

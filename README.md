@@ -71,9 +71,8 @@ flowchart TD
 backend/
   api/               FastAPI async, streaming SSE
   agents/            routeur et outils (RAG, SQL, graphe, géospatial)
-  sim/               générateur d'événements simulés
   tests/             pytest
-ingestion/           extraction, chunking, embeddings, chargement Qdrant
+scripts/             ingestion du corpus, benchmarks, évaluation
 frontend/            React + Leaflet
 data/
   raw/               corpus brut (guides PDF, FEMA, GeoJSON)
@@ -164,8 +163,6 @@ Revue croisée obligatoire : chaque Pull Request est relue par l'autre membre.
 - [Backlog MoSCoW](docs/matrice_moscow_backlog.md)
 - [Architecture détaillée](docs/architecture.md)
 - [Choix de la base vectorielle](docs/choix_base_vectorielle.md)
-- [Pitch S1](docs/pitch_s1.md)
-- [Guide de travail](docs/guide_de_travail.md)
 
 ## API (séance 4)
 
@@ -218,20 +215,6 @@ npm run build                      # vérification des types + build
 
 La jauge est la moyenne des scores Cross-Encoder des passages : ce n'est pas la probabilité que la réponse soit juste. En mode `hybrid` (score RRF), elle affiche « n/a ».
 
-### Captures d'écran
-
-Réponse avec citations et indicateurs (mode reranker, première requête après démarrage, CPU sans GPU) :
-
-![Chat et indicateurs](docs/screenshots/chat_metriques.jpg)
-
-Volet de la source citée :
-
-![Volet des sources](docs/screenshots/source_drawer.jpg)
-
-Interruption avec le bouton Stop pendant la recherche :
-
-![Bouton Stop](docs/screenshots/bouton_stop.jpg)
-
 ## Qualité et CI (séance 6)
 
 ```bash
@@ -244,7 +227,7 @@ Le workflow `.github/workflows/ci.yml` lance ces contrôles et le build du front
 
 ## Production locale (séance 7)
 
-Cinq conteneurs : `frontend` (nginx), `api`, `retriever` (modèles), `qdrant`, `postgres`. Les trois premiers tournent sans root. Prévoir environ 8 Go de mémoire pour Docker.
+Six conteneurs : `frontend` (nginx), `api`, `retriever` (modèles), `qdrant`, `postgres`, `neo4j`. Les trois premiers tournent sans root. Prévoir environ 8 Go de mémoire pour Docker.
 
 La pile a ses propres volumes : au premier lancement, restaurer le snapshot Qdrant (PowerShell, depuis la racine) :
 
@@ -272,4 +255,25 @@ kubectl apply -f k8s/
 - Rapport : [docs/Rapport_Projet_AI_BD_BI.pdf](docs/Rapport_Projet_AI_BD_BI.pdf)
 - Présentation : [docs/presentation_soutenance.pptx](docs/presentation_soutenance.pptx)
 
-**État réel** : le routeur agentique, le graphe Neo4j, la carte et le multimodal décrits plus haut sont la vision du produit et ne sont pas réalisés.
+## Outils : routeur, calculs, graphe, carte
+
+| Question | Outil | Exemple |
+|---|---|---|
+| Procédure, santé, eau potable | documents (RAG) | « Comment rendre l'eau potable ? » |
+| Stocks et besoins | SQL | « Eau pour 150 survivants pendant 30 jours » |
+| Déplacement | graphe Neo4j | « Chemin de l'abri Alpha à l'hôpital B » |
+
+La carte et la page ressources sont dans l'interface (onglets). Données fictives : `data/sim/scenario.json`. En développement, lancer aussi Neo4j : `docker compose up -d neo4j`.
+
+**État réel** : le RAG multimodal, PostGIS, Langfuse et le générateur d'événements du cadrage ne sont pas réalisés. Le routeur est à règles.
+
+### Position et gestion des stocks
+
+- Onglet **Carte** : « Utiliser ma position » (ou clic sur la carte) classe les abris et détaille
+  l'itinéraire sûr vers chacun (`POST /api/v1/routes`, position non enregistrée). L'approche jusqu'au
+  réseau est à vol d'oiseau et les routes sont celles du scénario fictif, pas un guidage GPS.
+- Onglet **Ressources** : ajouter, modifier, supprimer des stocks
+  (`GET/POST /api/v1/resources`, `PUT/DELETE /api/v1/resources/{id}`).
+- Le nombre de survivants par abri est modifiable (`PUT /api/v1/shelters/{id}/survivors`) ; les
+  calculs d'autonomie l'utilisent.
+- Ces routes d'écriture n'ont pas d'authentification : l'application doit rester sur `127.0.0.1`.

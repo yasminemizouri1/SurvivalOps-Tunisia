@@ -78,3 +78,64 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
   .drawer { transition: none; }
   .cursor, .spinner { animation: none; }
 }
+
+.app { max-width: 960px; }
+.tabs { display: flex; gap: 0.5rem; }
+.tabs button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+.chat { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 0.75rem; }
+.chat[hidden] { display: none; }
+.map-view { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.map-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.map { flex: 1; min-height: 320px; border-radius: 12px; isolation: isolate; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.8rem; color: var(--muted); }
+.legend i { display: inline-block; width: 0.7rem; height: 0.7rem; margin-right: 0.3rem; border-radius: 50%; }
+.resources { flex: 1; overflow: auto; }
+.resources table { width: 100%; border-collapse: collapse; }
+.resources th, .resources td { border-bottom: 1px solid var(--line); padding: 0.4rem 0.6rem; text-align: left; }
+.fiction { margin: 0; color: var(--warn); font-size: 0.8rem; }
+.tool { margin: 0 0 0.4rem; color: var(--muted); font-size: 0.8rem; }
+.tool button { margin-left: 0.5rem; padding: 0.2rem 0.6rem; }
+
+/* --- présentation --- */
+.app { max-width: 1180px; }
+.title { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.9rem 1.1rem; background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--accent); border-radius: 14px; }
+.title h1 { font-size: 1.45rem; letter-spacing: -0.01em; }
+.emergency { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+.emergency a { display: flex; flex-direction: column; align-items: center; padding: 0.25rem 0.7rem; border: 1px solid var(--line); border-radius: 10px; color: var(--danger); text-decoration: none; }
+.emergency span { color: var(--muted); font-size: 0.68rem; }
+.tabs { gap: 0.25rem; align-self: flex-start; padding: 0.25rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.tabs button { border: 0; padding: 0.45rem 1.4rem; font-weight: 600; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600; }
+button:hover:not(:disabled) { filter: brightness(0.96); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.map-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 300px; grid-template-rows: minmax(0, 1fr); gap: 0.75rem; }
+.shelter-list { overflow-y: auto; }
+.shelter-list ul { display: flex; flex-direction: column; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+.shelter-list ul button { display: grid; grid-template-columns: 1fr auto; width: 100%; text-align: left; border-radius: 10px; }
+.shelter-list button[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.shelter-list small { grid-column: 1 / -1; color: var(--muted); }
+.shelter-name i { display: inline-block; width: 0.6rem; height: 0.6rem; margin-right: 0.4rem; border-radius: 50%; }
+.shelter-list ol { margin: 0.4rem 0 0.2rem; padding-left: 1.4rem; font-size: 0.85rem; line-height: 1.6; }
+.hint { margin: 0 0 0.5rem; color: var(--muted); font-size: 0.85rem; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; }
+.card { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.9rem 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.card span { color: var(--muted); font-size: 0.8rem; text-transform: capitalize; }
+.card strong { font-size: 1.5rem; }
+.danger { color: var(--danger); }
+.resources h2 { margin: 1.2rem 0 0.5rem; font-size: 1.05rem; }
+.resources input { min-width: 0; width: 100%; padding: 0.4rem 0.6rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+.resources input[readonly] { opacity: 0.6; }
+.add-form { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 0.5rem; margin-bottom: 0.5rem; }
+.actions button { margin: 0 0.4rem 0 0; }
+
+@media (max-width: 720px) {
+  .app { height: auto; min-height: 100dvh; }
+  .chat { min-height: 70dvh; }
+  .map-body { grid-template-columns: 1fr; grid-template-rows: auto; }
+  .map { height: 55dvh; }
+  .add-form { grid-template-columns: 1fr 1fr; }
+}
+.count-form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.resources .count-form input { width: 6rem; }

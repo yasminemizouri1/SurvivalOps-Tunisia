@@ -13,7 +13,7 @@ mypy
 
 ## Résultat
 
-46 tests réussis, environ 3 secondes, sans Qdrant, PostgreSQL, LLM ni modèle à télécharger.
+57 tests réussis, environ 3 secondes, sans Qdrant, PostgreSQL, LLM ni modèle à télécharger.
 
 ## Couverture
 
@@ -38,7 +38,8 @@ Périmètre mesuré : `backend` et `app`. Les scripts ponctuels de `scripts/` (i
 | Dépendance | Remplacement |
 |---|---|
 | Qdrant, embeddings, reranker | `MagicMock` (appels synchrones) |
-| PostgreSQL (session SQL) | `AsyncMock` |
+| PostgreSQL | `AsyncMock` pour l'historique, SQLite en mémoire pour les calculs |
+| Neo4j | `AsyncMock` |
 | LLM (Gemini) | mode `mock` ou `AsyncMock` |
 | Réseau HTTP | `httpx.ASGITransport`, en mémoire |
 

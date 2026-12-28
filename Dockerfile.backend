@@ -13,6 +13,7 @@ WORKDIR /srv
 COPY --from=build /venv /venv
 COPY app app
 COPY backend backend
+COPY data/sim data/sim
 RUN useradd --uid 10001 --create-home api
 # utilisateur non root
 USER 10001

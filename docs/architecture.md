@@ -41,7 +41,7 @@ flowchart TD
 | API | `backend/api/` | Endpoints, streaming SSE, validation | FastAPI async, Pydantic v2 |
 | Orchestration | `backend/agents/` | Routeur RAG / SQL / graphe, combinaison des résultats, journal des décisions | Python, LLM |
 | Outils | `backend/agents/` | Un module par outil, interface stable | voir ci-dessous |
-| Ingestion | `ingestion/` | PDF/HTML → chunks parent-document → embeddings → bases | bge-m3, Qdrant |
+| Ingestion | `scripts/ingest.py` | PDF/HTML → chunks parent-document → embeddings → bases | bge-m3, Qdrant |
 | Simulation | `backend/sim/` | Événements d'épidémie et états d'abris fictifs, seed fixe | Python |
 | Données | `data/raw/` | Guides, FEMA, GeoJSON | fichiers |
 | Évaluation | `docs/evaluation.md` | Recall@5, Faithfulness, routage | Ragas, Langfuse |

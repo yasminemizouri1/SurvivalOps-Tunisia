@@ -4,6 +4,7 @@ import type { ChatMessage, Citation } from "../types";
 interface Props {
   message: ChatMessage;
   onCite: (citation: Citation, index: number) => void;
+  onShowRoute: (path: string[]) => void;
 }
 
 /** Transforme les repères [1] ou [1, 2] du texte en pastilles cliquables. */
@@ -30,7 +31,7 @@ function withCitations(text: string, citations: Citation[], onCite: Props["onCit
 }
 
 /** memo : pendant le streaming, seule la bulle en cours est redessinée. */
-export const MessageBubble = memo(function MessageBubble({ message, onCite }: Props) {
+export const MessageBubble = memo(function MessageBubble({ message, onCite, onShowRoute }: Props) {
   if (message.role === "user") {
     return <article className="bubble user">{message.content}</article>;
   }
@@ -40,6 +41,16 @@ export const MessageBubble = memo(function MessageBubble({ message, onCite }: Pr
         <p className="step">
           <span className="spinner" aria-hidden="true" />
           {message.step}
+        </p>
+      )}
+      {message.tool && (
+        <p className="tool">
+          {message.tool === "sql" ? "Calcul SQL, sans LLM" : "Graphe Neo4j, sans LLM"}
+          {message.path.length > 1 && (
+            <button type="button" onClick={() => onShowRoute(message.path)}>
+              Voir sur la carte
+            </button>
+          )}
         </p>
       )}
       <div className="answer">

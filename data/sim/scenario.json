@@ -1,0 +1,315 @@
+{
+ "notice": "Scénario fictif : abris, hôpitaux, routes, stocks et zones infectées sont inventés.",
+ "infected_zones": [
+  "Le Bardo"
+ ],
+ "places": [
+  {
+   "id": "alpha",
+   "name": "Abri Alpha",
+   "kind": "abri",
+   "governorate": "Ariana",
+   "zone": "Raoued",
+   "lat": 36.935,
+   "lon": 10.18,
+   "capacity": 80,
+   "survivors": 40,
+   "risk_level": "eleve"
+  },
+  {
+   "id": "bravo",
+   "name": "Abri Bravo",
+   "kind": "abri",
+   "governorate": "Ariana",
+   "zone": "Ariana Ville",
+   "lat": 36.866,
+   "lon": 10.195,
+   "capacity": 60,
+   "survivors": 25,
+   "risk_level": "moyen"
+  },
+  {
+   "id": "charlie",
+   "name": "Abri Charlie",
+   "kind": "abri",
+   "governorate": "Tunis",
+   "zone": "La Marsa",
+   "lat": 36.878,
+   "lon": 10.325,
+   "capacity": 50,
+   "survivors": 20,
+   "risk_level": "faible"
+  },
+  {
+   "id": "delta",
+   "name": "Abri Delta",
+   "kind": "abri",
+   "governorate": "Tunis",
+   "zone": "El Menzah",
+   "lat": 36.84,
+   "lon": 10.17,
+   "capacity": 40,
+   "survivors": 15,
+   "risk_level": "moyen"
+  },
+  {
+   "id": "echo",
+   "name": "Abri Echo",
+   "kind": "abri",
+   "governorate": "Tunis",
+   "zone": "Médina",
+   "lat": 36.798,
+   "lon": 10.17,
+   "capacity": 70,
+   "survivors": 30,
+   "risk_level": "moyen"
+  },
+  {
+   "id": "foxtrot",
+   "name": "Abri Foxtrot",
+   "kind": "abri",
+   "governorate": "Manouba",
+   "zone": "Manouba Ville",
+   "lat": 36.81,
+   "lon": 10.098,
+   "capacity": 60,
+   "survivors": 20,
+   "risk_level": "faible"
+  },
+  {
+   "id": "golf",
+   "name": "Abri Golf",
+   "kind": "abri",
+   "governorate": "Manouba",
+   "zone": "Douar Hicher",
+   "lat": 36.835,
+   "lon": 10.08,
+   "capacity": 45,
+   "survivors": 10,
+   "risk_level": "moyen"
+  },
+  {
+   "id": "india",
+   "name": "Abri India",
+   "kind": "abri",
+   "governorate": "Ben Arous",
+   "zone": "Ben Arous Ville",
+   "lat": 36.753,
+   "lon": 10.23,
+   "capacity": 90,
+   "survivors": 35,
+   "risk_level": "faible"
+  },
+  {
+   "id": "juliette",
+   "name": "Abri Juliette",
+   "kind": "abri",
+   "governorate": "Ben Arous",
+   "zone": "Ezzahra",
+   "lat": 36.743,
+   "lon": 10.308,
+   "capacity": 50,
+   "survivors": 15,
+   "risk_level": "faible"
+  },
+  {
+   "id": "kilo",
+   "name": "Abri Kilo",
+   "kind": "abri",
+   "governorate": "Tunis",
+   "zone": "Le Bardo",
+   "lat": 36.809,
+   "lon": 10.135,
+   "capacity": 40,
+   "survivors": 0,
+   "risk_level": "eleve"
+  },
+  {
+   "id": "hopital-a",
+   "name": "Hôpital A",
+   "kind": "hopital",
+   "governorate": "Ariana",
+   "zone": "Ariana Ville",
+   "lat": 36.885,
+   "lon": 10.17,
+   "capacity": 200,
+   "survivors": 0,
+   "risk_level": "moyen"
+  },
+  {
+   "id": "hopital-b",
+   "name": "Hôpital B",
+   "kind": "hopital",
+   "governorate": "Tunis",
+   "zone": "Bab Saadoun",
+   "lat": 36.808,
+   "lon": 10.155,
+   "capacity": 300,
+   "survivors": 0,
+   "risk_level": "moyen"
+  },
+  {
+   "id": "hopital-c",
+   "name": "Hôpital C",
+   "kind": "hopital",
+   "governorate": "Tunis",
+   "zone": "La Goulette",
+   "lat": 36.818,
+   "lon": 10.305,
+   "capacity": 150,
+   "survivors": 0,
+   "risk_level": "faible"
+  },
+  {
+   "id": "hopital-d",
+   "name": "Hôpital D",
+   "kind": "hopital",
+   "governorate": "Ben Arous",
+   "zone": "Ben Arous Ville",
+   "lat": 36.765,
+   "lon": 10.215,
+   "capacity": 180,
+   "survivors": 0,
+   "risk_level": "faible"
+  }
+ ],
+ "roads": [
+  {
+   "source": "alpha",
+   "target": "hopital-a",
+   "km": 7
+  },
+  {
+   "source": "alpha",
+   "target": "bravo",
+   "km": 9
+  },
+  {
+   "source": "alpha",
+   "target": "charlie",
+   "km": 15
+  },
+  {
+   "source": "alpha",
+   "target": "golf",
+   "km": 17
+  },
+  {
+   "source": "bravo",
+   "target": "hopital-a",
+   "km": 3
+  },
+  {
+   "source": "bravo",
+   "target": "delta",
+   "km": 4
+  },
+  {
+   "source": "bravo",
+   "target": "charlie",
+   "km": 13
+  },
+  {
+   "source": "hopital-a",
+   "target": "delta",
+   "km": 6
+  },
+  {
+   "source": "charlie",
+   "target": "hopital-c",
+   "km": 8
+  },
+  {
+   "source": "delta",
+   "target": "kilo",
+   "km": 5
+  },
+  {
+   "source": "delta",
+   "target": "hopital-b",
+   "km": 5
+  },
+  {
+   "source": "delta",
+   "target": "echo",
+   "km": 6
+  },
+  {
+   "source": "echo",
+   "target": "hopital-b",
+   "km": 2
+  },
+  {
+   "source": "echo",
+   "target": "hopital-c",
+   "km": 13
+  },
+  {
+   "source": "echo",
+   "target": "hopital-d",
+   "km": 6
+  },
+  {
+   "source": "hopital-b",
+   "target": "kilo",
+   "km": 2
+  },
+  {
+   "source": "kilo",
+   "target": "foxtrot",
+   "km": 4
+  },
+  {
+   "source": "foxtrot",
+   "target": "golf",
+   "km": 4
+  },
+  {
+   "source": "golf",
+   "target": "delta",
+   "km": 10
+  },
+  {
+   "source": "foxtrot",
+   "target": "hopital-b",
+   "km": 7
+  },
+  {
+   "source": "hopital-d",
+   "target": "india",
+   "km": 3
+  },
+  {
+   "source": "india",
+   "target": "juliette",
+   "km": 8
+  },
+  {
+   "source": "juliette",
+   "target": "hopital-c",
+   "km": 12
+  },
+  {
+   "source": "hopital-c",
+   "target": "india",
+   "km": 11
+  }
+ ],
+ "resources": [
+  {
+   "type": "eau",
+   "quantity": 6000,
+   "unit": "L"
+  },
+  {
+   "type": "nourriture",
+   "quantity": 1700,
+   "unit": "rations"
+  },
+  {
+   "type": "medicaments",
+   "quantity": 120,
+   "unit": "kits"
+  }
+ ]
+}
