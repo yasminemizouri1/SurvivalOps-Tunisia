@@ -1,5 +1,7 @@
 # SurvivalOps Tunisia
 
+[![CI](https://github.com/yasminemizouri1/SurvivalOps-Tunisia/actions/workflows/ci.yml/badge.svg)](https://github.com/yasminemizouri1/SurvivalOps-Tunisia/actions/workflows/ci.yml)
+
 Assistant décisionnel de gestion de crise pour opérateurs de protection civile, illustré par un scénario fictif d'apocalypse zombie sur une carte de la Tunisie.
 
 > Projet Fédérateur IA & Big Data (M2) — scénario fictif, connaissances et méthodes réelles. Simulation pédagogique : ne remplace pas les services d'urgence.
@@ -164,3 +166,110 @@ Revue croisée obligatoire : chaque Pull Request est relue par l'autre membre.
 - [Choix de la base vectorielle](docs/choix_base_vectorielle.md)
 - [Pitch S1](docs/pitch_s1.md)
 - [Guide de travail](docs/guide_de_travail.md)
+
+## API (séance 4)
+
+```powershell
+pip install -r requirements.txt
+docker compose up -d qdrant postgres
+uvicorn backend.api.main:app --port 8000
+```
+
+Documentation interactive : http://localhost:8000/docs
+
+| Endpoint | Rôle |
+|---|---|
+| `POST /api/v1/chat/stream` | Question (`prompt`, `session_id`, `top_k`, `mode`), réponse en SSE |
+| `GET /api/v1/sessions/{id}/messages` | Historique et citations |
+| `GET /health` | Qdrant, PostgreSQL et moteur ; 503 si l'un manque |
+
+Format des événements (`data: {...}` suivi d'une ligne vide) :
+
+| `type` | Champs |
+|---|---|
+| `status` | `message`, `session_id` (premier événement) |
+| `sources` | `citations` (texte du chunk, score, `score_type`), envoyé avant les tokens |
+| `token` | `content` |
+| `done` | `session_id`, `sources`, `retrieval_ms`, `ttft_ms`, `latency_ms`, `total_latency_ms` |
+| `error` | `message` |
+
+Variables `.env` : `LLM_MODE` (`mock` par défaut, `gemini` pour le vrai LLM), `LLM_API_KEY`, `LLM_MODEL`, `RAG_MODE` (`hybrid` par défaut).
+
+Exemple : `curl.exe -N -X POST http://localhost:8000/api/v1/chat/stream -H "Content-Type: application/json" --data-binary "@backend/examples/question.json"`
+
+## Interface web (séance 5)
+
+React + TypeScript (Vite), dans `frontend/`. L'API doit tourner sur le port 8000.
+
+```bash
+cd frontend
+npm install
+cp .env.local.example .env.local   # optionnel
+npm run dev                        # http://localhost:5173
+npm run build                      # vérification des types + build
+```
+
+| Élément | Fichier |
+|---|---|
+| Flux SSE, bouton Stop (`AbortController`), tampon de 50 ms | `src/hooks/useChatStream.ts` |
+| Bulles, curseur, pastilles de citation | `src/components/MessageBubble.tsx` |
+| Volet de la source (texte du passage et score) | `src/components/SourceDrawer.tsx` |
+| TTFT, latence, pertinence moyenne | `src/components/AnalyticsBar.tsx` |
+
+La jauge est la moyenne des scores Cross-Encoder des passages : ce n'est pas la probabilité que la réponse soit juste. En mode `hybrid` (score RRF), elle affiche « n/a ».
+
+### Captures d'écran
+
+Réponse avec citations et indicateurs (mode reranker, première requête après démarrage, CPU sans GPU) :
+
+![Chat et indicateurs](docs/screenshots/chat_metriques.jpg)
+
+Volet de la source citée :
+
+![Volet des sources](docs/screenshots/source_drawer.jpg)
+
+Interruption avec le bouton Stop pendant la recherche :
+
+![Bouton Stop](docs/screenshots/bouton_stop.jpg)
+
+## Qualité et CI (séance 6)
+
+```bash
+pip install -r requirements-dev.txt
+pytest -v
+ruff check . && ruff format --check . && mypy
+```
+
+Le workflow `.github/workflows/ci.yml` lance ces contrôles et le build du frontend à chaque push et pull request. Résultats et couverture : [docs/rapport_tests.md](docs/rapport_tests.md).
+
+## Production locale (séance 7)
+
+Cinq conteneurs : `frontend` (nginx), `api`, `retriever` (modèles), `qdrant`, `postgres`. Les trois premiers tournent sans root. Prévoir environ 8 Go de mémoire pour Docker.
+
+La pile a ses propres volumes : au premier lancement, restaurer le snapshot Qdrant (PowerShell, depuis la racine) :
+
+```powershell
+$env:HF_CACHE_DIR="D:/hf_cache"   # optionnel : réutiliser un cache de modèles existant
+docker compose -f docker-compose.prod.yml up -d --wait qdrant
+curl.exe -X POST "http://127.0.0.1:6335/collections/guides_bge/snapshots/upload?priority=snapshot" -F "snapshot=@D:/snapshots/guides_bge.snapshot"
+docker compose -f docker-compose.prod.yml up -d --build --wait
+```
+
+Application : http://localhost:8080. Les réponses sont factices par défaut ; `$env:LLM_MODE="gemini"` avant le `up` active le LLM. Arrêt : `docker compose -f docker-compose.prod.yml down` (sans `-v`, qui effacerait les données).
+
+## Kubernetes (optionnel)
+
+Manifests dans `k8s/`, non testés sur un cluster. Il faut un Ingress Nginx, metrics-server pour le HPA, les images construites, et le snapshot à restaurer dans le Qdrant du cluster.
+
+```bash
+kubectl apply -f k8s/00-namespace-config.yaml
+kubectl -n survivalops create secret generic survivalops-secrets --from-env-file=.env
+kubectl apply -f k8s/
+```
+
+## Livrables
+
+- Rapport : [docs/Rapport_Projet_AI_BD_BI.pdf](docs/Rapport_Projet_AI_BD_BI.pdf)
+- Présentation : [docs/presentation_soutenance.pptx](docs/presentation_soutenance.pptx)
+
+**État réel** : le routeur agentique, le graphe Neo4j, la carte et le multimodal décrits plus haut sont la vision du produit et ne sont pas réalisés.

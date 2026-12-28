@@ -1,9 +1,14 @@
-import os, sys, json, time, asyncio
+import asyncio
+import json
+import os
+import sys
+import time
+
 from dotenv import load_dotenv
-from openai import OpenAI, AsyncOpenAI
-from ragas.llms import llm_factory
+from openai import AsyncOpenAI, OpenAI
 from ragas.embeddings import OpenAIEmbeddings
-from ragas.metrics.collections import Faithfulness, AnswerRelevancy
+from ragas.llms import llm_factory
+from ragas.metrics.collections import AnswerRelevancy, Faithfulness
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -20,8 +25,7 @@ EMBED_MODEL = os.environ.get("EMBED_MODEL", "")
 ARGS = sys.argv[1:]
 USE_RETRIEVE = "retrieve" in ARGS
 ARGS = [a for a in ARGS if a != "retrieve"]
-RESULTS = ("data/eval_results_retrieval.json" if USE_RETRIEVE
-           else "data/eval_results.json")
+RESULTS = "data/eval_results_retrieval.json" if USE_RETRIEVE else "data/eval_results.json"
 
 sync_client = OpenAI(api_key=API_KEY, base_url=BASE_URL, timeout=120, max_retries=4)
 async_client = AsyncOpenAI(api_key=API_KEY, base_url=BASE_URL, timeout=120, max_retries=4)
@@ -38,6 +42,7 @@ else:
 engine = None
 if USE_RETRIEVE:
     from app.services.rag_engine import RagEngine
+
     engine = RagEngine(embed_model="BAAI/bge-m3")
     engine.retrieve("eau potable", k=5)  # appel de chauffe, non mesuré
 
@@ -92,7 +97,7 @@ async def main():
             res = engine.retrieve(it["question"], k=5)
             retrieval_ms = round((time.time() - t) * 1000)
             passages = [(r["text"], r.get("doc_id"), r.get("page")) for r in res]
-            sources = [f'{r.get("doc_id")} p.{r.get("page")}' for r in res]
+            sources = [f"{r.get('doc_id')} p.{r.get('page')}" for r in res]
             hit = any(r.get("doc_id") == it["doc_id"] for r in res)
         else:
             passages = [(it["context"], it["doc_id"], it["page"])]
@@ -106,14 +111,24 @@ async def main():
             continue
         latency = round(time.time() - t0, 2)
 
-        row = {"id": it["id"], "question": it["question"], "answer": answer,
-               "model": MODEL, "mode": "retrieve" if USE_RETRIEVE else "golden",
-               "retrieval_ms": retrieval_ms, "right_doc_in_top5": hit,
-               "sources": sources, "tokens": tokens, "latency_s": latency,
-               "faithfulness": None, "answer_relevancy": None}
+        row = {
+            "id": it["id"],
+            "question": it["question"],
+            "answer": answer,
+            "model": MODEL,
+            "mode": "retrieve" if USE_RETRIEVE else "golden",
+            "retrieval_ms": retrieval_ms,
+            "right_doc_in_top5": hit,
+            "sources": sources,
+            "tokens": tokens,
+            "latency_s": latency,
+            "faithfulness": None,
+            "answer_relevancy": None,
+        }
         try:
-            r = await faith.ascore(user_input=it["question"], response=answer,
-                                   retrieved_contexts=contexts)
+            r = await faith.ascore(
+                user_input=it["question"], response=answer, retrieved_contexts=contexts
+            )
             row["faithfulness"] = round(value(r), 3)
             if relevancy:
                 r = await relevancy.ascore(user_input=it["question"], response=answer)
@@ -121,23 +136,24 @@ async def main():
         except Exception as e:
             print(f"Question {it['id']} : erreur Ragas -> {e}")
         rows.append(row)
-        print(f"[{it['id']}] faith={row['faithfulness']} "
-              f"rel={row['answer_relevancy']} tokens={tokens} "
-              f"retrieval_ms={retrieval_ms} bon_doc={hit}")
+        print(
+            f"[{it['id']}] faith={row['faithfulness']} "
+            f"rel={row['answer_relevancy']} tokens={tokens} "
+            f"retrieval_ms={retrieval_ms} bon_doc={hit}"
+        )
         time.sleep(5)  # pause pour éviter l'erreur 429
 
     good = [r for r in rows if r["faithfulness"] is not None]
     new_ids = {r["id"] for r in good}
-    merged = sorted([r for r in load_old() if r["id"] not in new_ids] + good,
-                    key=lambda r: r["id"])
+    merged = sorted([r for r in load_old() if r["id"] not in new_ids] + good, key=lambda r: r["id"])
     with open(RESULTS, "w", encoding="utf-8") as f:
         json.dump(merged, f, ensure_ascii=False, indent=2)
 
     for key in ("faithfulness", "answer_relevancy"):
         vals = [r[key] for r in merged if r[key] is not None]
         if vals:
-            print(f"Moyenne {key} ({len(vals)} questions) : "
-                  f"{sum(vals) / len(vals):.3f}")
+            print(f"Moyenne {key} ({len(vals)} questions) : {sum(vals) / len(vals):.3f}")
     print("Tokens total :", sum(r["tokens"] for r in merged))
+
 
 asyncio.run(main())

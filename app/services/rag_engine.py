@@ -1,4 +1,4 @@
-﻿"""Moteur de recherche hybride : vecteurs (Qdrant) + BM25 + fusion RRF + reranker cross-encoder.
+"""Moteur de recherche hybride : vecteurs (Qdrant) + BM25 + fusion RRF + reranker cross-encoder.
 
     from app.services.rag_engine import RagEngine
     engine = RagEngine()
@@ -8,17 +8,58 @@
 Modes : "dense" (vecteurs seuls), "hybrid" (vecteurs + BM25 + RRF), "rerank" (hybride + reranker).
 Variables d'environnement : QDRANT_URL, QDRANT_COLLECTION, EMBED_MODEL, RERANK_MODEL.
 """
+
 from __future__ import annotations
 
 import os
 import re
 import time
-from typing import Callable
+from collections.abc import Callable
+from typing import Any
 
 RRF_K = 60  # constante de lissage de la formule RRF
 
 # mots vides anglais, ignores par BM25 (ils sont presents dans presque tous les morceaux)
-STOPWORDS = set("a an and are as at be by can do does for from how i in is it of on or should the to was we what when where which who why will with you your".split())
+STOPWORDS = set(
+    [
+        "a",
+        "an",
+        "and",
+        "are",
+        "as",
+        "at",
+        "be",
+        "by",
+        "can",
+        "do",
+        "does",
+        "for",
+        "from",
+        "how",
+        "i",
+        "in",
+        "is",
+        "it",
+        "of",
+        "on",
+        "or",
+        "should",
+        "the",
+        "to",
+        "was",
+        "we",
+        "what",
+        "when",
+        "where",
+        "which",
+        "who",
+        "why",
+        "will",
+        "with",
+        "you",
+        "your",
+    ]
+)
 
 DEFAULT_QDRANT_URL = os.getenv("QDRANT_URL", "http://localhost:6333")
 DEFAULT_COLLECTION = os.getenv("QDRANT_COLLECTION", "guides_bge")
@@ -56,7 +97,7 @@ def make_local_translator(name: str = DEFAULT_TRANSLATE_MODEL) -> Callable[[str]
     def translate(text: str) -> str:
         batch = tokenizer([text], return_tensors="pt")
         out = model.generate(**batch, max_new_tokens=64)
-        return tokenizer.decode(out[0], skip_special_tokens=True)
+        return str(tokenizer.decode(out[0], skip_special_tokens=True))
 
     translate("test")  # chauffage
     return translate
@@ -69,7 +110,7 @@ class RagEngine:
         collection: str = DEFAULT_COLLECTION,
         embed_model: str = DEFAULT_EMBED_MODEL,
         rerank_model: str = DEFAULT_RERANK_MODEL,
-        translate="local",
+        translate: Callable[[str], str] | str | None = "local",
     ) -> None:
         """translate : "local" (modèle opus-mt), None (pas de traduction) ou une fonction
         question -> question en anglais. La traduction sert à BM25 : le corpus est en anglais
@@ -86,14 +127,17 @@ class RagEngine:
         self.embedder = SentenceTransformer(embed_model)
         self.query_prefix = "query: " if "e5" in embed_model.lower() else ""
         self.reranker = CrossEncoder(rerank_model)
-        self.translate = make_local_translator() if translate == "local" else translate
+        self.translate: Callable[[str], str] | None = (
+            make_local_translator() if translate == "local" else translate  # type: ignore[assignment]
+        )
 
         # Tous les chunks sont lus une fois depuis Qdrant pour construire l'index BM25.
-        self.payloads: dict[str, dict] = {}
+        self.payloads: dict[str, dict[str, Any]] = {}
         offset = None
         while True:
             points, offset = self.client.scroll(
-                collection, limit=512, offset=offset, with_payload=True, with_vectors=False)
+                collection, limit=512, offset=offset, with_payload=True, with_vectors=False
+            )
             for p in points:
                 self.payloads[str(p.id)] = p.payload
             if offset is None:
@@ -102,10 +146,18 @@ class RagEngine:
         self.bm25 = BM25Okapi([tokenize(self.payloads[i]["text"]) for i in self.ids])
         self.last_timings: dict[str, float] = {}
 
+    def ping(self) -> None:
+        """Lève une exception si Qdrant ne répond plus."""
+        self.client.count(self.collection)
+
     # --- étapes ---------------------------------------------------------------
     def _dense(self, question: str, n: int) -> list[tuple[str, float]]:
-        vector = self.embedder.encode(self.query_prefix + question, normalize_embeddings=True).tolist()
-        result = self.client.query_points(self.collection, query=vector, limit=n, with_payload=False)
+        vector = self.embedder.encode(
+            self.query_prefix + question, normalize_embeddings=True
+        ).tolist()
+        result = self.client.query_points(
+            self.collection, query=vector, limit=n, with_payload=False
+        )
         return [(str(p.id), p.score) for p in result.points]
 
     def _sparse(self, text: str, n: int) -> list[str]:
@@ -113,14 +165,26 @@ class RagEngine:
         order = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)[:n]
         return [self.ids[i] for i in order if scores[i] > 0]
 
-    def _format(self, point_id: str, score: float) -> dict:
+    def _format(self, point_id: str, score: float) -> dict[str, Any]:
         p = self.payloads[point_id]
-        return {"id": point_id, "text": p["text"], "doc_id": p["doc_id"], "page": p["page"],
-                "category": p["category"], "score": float(score)}
+        return {
+            "id": point_id,
+            "text": p["text"],
+            "doc_id": p["doc_id"],
+            "page": p["page"],
+            "category": p["category"],
+            "score": float(score),
+        }
 
     # --- API publique ---------------------------------------------------------
-    def retrieve(self, question: str, k: int = 5, mode: str = "rerank",
-                 n_candidates: int = 20, rerank_candidates: int = 10) -> list[dict]:
+    def retrieve(
+        self,
+        question: str,
+        k: int = 5,
+        mode: str = "rerank",
+        n_candidates: int = 20,
+        rerank_candidates: int = 10,
+    ) -> list[dict[str, Any]]:
         """Renvoie les k meilleurs passages (dicts : text, doc_id, page, category, score).
 
         n_candidates : taille des listes dense et BM25 avant fusion.
@@ -158,7 +222,7 @@ class RagEngine:
         t0 = time.perf_counter()
         candidates = [i for i, _ in fused[:rerank_candidates]]
         scores = self.reranker.predict([(english, self.payloads[i]["text"]) for i in candidates])
-        ranked = sorted(zip(candidates, scores), key=lambda x: x[1], reverse=True)[:k]
+        ranked = sorted(zip(candidates, scores, strict=True), key=lambda x: x[1], reverse=True)[:k]
         t["rerank_ms"] = (time.perf_counter() - t0) * 1000
         t["total_ms"] = sum(t.values())
         self.last_timings = t
@@ -168,7 +232,7 @@ class RagEngine:
 _engine: RagEngine | None = None
 
 
-def retrieve(question: str, k: int = 5, mode: str = "rerank") -> list[dict]:
+def retrieve(question: str, k: int = 5, mode: str = "rerank") -> list[dict[str, Any]]:
     """Raccourci : crée le moteur au premier appel, puis le réutilise."""
     global _engine
     if _engine is None:
