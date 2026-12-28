@@ -7,3 +7,4 @@ asyncpg
 openai
 python-dotenv
 httpx
+neo4j

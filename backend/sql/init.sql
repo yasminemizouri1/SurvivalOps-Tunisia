@@ -29,3 +29,9 @@ CREATE TABLE IF NOT EXISTS events (
     governorate   TEXT,
     is_fictional  BOOLEAN NOT NULL DEFAULT TRUE
 );
+
+-- survivants saisis dans l'interface ; sans ligne, la valeur du scenario s'applique
+CREATE TABLE IF NOT EXISTS occupancy (
+    shelter_id  TEXT    PRIMARY KEY,                  -- identifiant du scenario ('alpha', ...)
+    survivors   INTEGER NOT NULL CHECK (survivors >= 0)
+);

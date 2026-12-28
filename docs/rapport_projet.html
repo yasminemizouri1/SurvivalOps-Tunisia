@@ -7,8 +7,9 @@
 <h2>2. Périmètre réalisé</h2>
 <table>
 <tr><th>Réalisé</th><th>Prévu au cadrage, non réalisé</th></tr>
-<tr><td>Ingestion des guides PDF dans Qdrant ; recherche hybride et reranker ; API FastAPI en streaming ; historique PostgreSQL ; interface React ; tests et CI ; conteneurs</td><td>Routeur agentique ; GraphRAG (Neo4j) ; carte Leaflet et calculs géospatiaux ; outils SQL d'inventaire ; multimodal</td></tr>
+<tr><td>Ingestion ; recherche hybride et reranker ; routeur à règles ; calculs SQL des stocks ; graphe Neo4j et itinéraire sûr ; carte Leaflet ; API en streaming ; interface React ; tests, CI, conteneurs</td><td>RAG multimodal ; générateur d'événements simulés ; PostGIS ; évaluation sur 50 questions ; traçage Langfuse</td></tr>
 </table>
+<p>Les abris, hôpitaux, routes, stocks et zones infectées sont <b>fictifs</b>.</p>
 
 <h2>3. Architecture</h2>
 <pre>
@@ -16,7 +17,8 @@ Navigateur (React + TypeScript)
    |  POST /api/v1/chat/stream (SSE)
 nginx (port 8080, non root)
    |
-API FastAPI  ----&gt; PostgreSQL (sessions, messages, citations)
+API FastAPI  ----&gt; PostgreSQL (stocks, abris, historique)
+   |  \----------&gt; Neo4j (abris, hôpitaux, routes)
    |  \----------&gt; LLM Gemini (API compatible OpenAI)
    |  HTTP
 Retriever (bge-m3, BM25, RRF, cross-encoder) ----&gt; Qdrant
@@ -49,19 +51,24 @@ Retriever (bge-m3, BM25, RRF, cross-encoder) ----&gt; Qdrant
 </table>
 <p>L'objectif de Faithfulness &ge; 0,85 est atteint sur cet échantillon, qui reste très petit. Le même modèle rédige et juge, et le juge a donné deux notes opposées à une même réponse. La justesse par rapport à la réponse attendue n'est pas mesurée. Le jeu de référence contient 15 triplets, dont 5 évalués.</p>
 
-<h2>7. API et interface</h2>
-<p>Les entrées sont validées par Pydantic v2. Le flux SSE envoie <i>status</i>, <i>sources</i>, <i>token</i>, <i>done</i> ou <i>error</i>. La recherche, bloquante, est exécutée dans un thread, une à la fois (sémaphore). Le bouton Stop coupe la connexion ; la réponse partielle est enregistrée avec le statut <i>partial</i>. L'interface affiche les citations cliquables, le texte des passages, le TTFT et la latence.</p>
+<h2>7. Routeur, calculs et graphe</h2>
+<p>Un routeur à règles (expressions régulières, donc explicable et journalisé) choisit entre les documents, le calcul SQL et le graphe. Il classe correctement 50 questions sur 50, mais les règles et les questions ont la même origine : ce score est optimiste et ne dit rien de formulations nouvelles.</p>
+<p>Les calculs sont faits par PostgreSQL : 150 survivants pendant 30 jours demandent 17 032,5 L d'eau (3,785 L par personne et par jour). Neo4j contient 14 lieux et 24 routes ; l'itinéraire est le plus court en kilomètres qui évite les zones infectées (fonction <i>find_safe_route</i>). Ces deux réponses n'utilisent pas le LLM : aucun chiffre n'est inventé.</p>
+<p><img src="screenshots/carte_itineraire.jpg" width="420"/></p>
+
+<h2>8. API et interface</h2>
+<p>Les entrées sont validées par Pydantic v2. Le flux SSE envoie <i>status</i>, <i>tool</i>, <i>sources</i>, <i>token</i>, <i>done</i> ou <i>error</i>. La recherche, bloquante, est exécutée dans un thread, une à la fois (sémaphore). Le bouton Stop coupe la connexion ; la réponse partielle est enregistrée avec le statut <i>partial</i>. L'interface affiche les citations cliquables, le texte des passages, le TTFT et la latence.</p>
 <p><img src="screenshots/chat_metriques.jpg" width="460"/></p>
 <p><img src="screenshots/source_drawer.jpg" width="460"/></p>
 
-<h2>8. Qualité et CI</h2>
-<p>46 tests Pytest sans base de données ni modèle (mocks), Ruff, Mypy en mode strict sur <i>app</i> et <i>backend</i>, et un workflow GitHub Actions sur chaque push et pull request. La couverture mesurée porte sur <i>app</i> et <i>backend</i> ; les scripts et le frontend ne sont pas testés.</p>
+<h2>9. Qualité et CI</h2>
+<p>57 tests Pytest sans serveur ni modèle (mocks et SQLite en mémoire), Ruff, Mypy en mode strict sur <i>app</i> et <i>backend</i>, et un workflow GitHub Actions sur chaque push et pull request. La couverture mesurée porte sur <i>app</i> et <i>backend</i> ; les scripts et le frontend ne sont pas testés.</p>
 
-<h2>9. Conteneurisation</h2>
+<h2>10. Conteneurisation</h2>
 <p>Dockerfiles multi-stage, utilisateurs non root, sondes de santé et <i>docker-compose.prod.yml</i>.</p>
 <table>
 <tr><th>Image</th><th>Taille</th></tr>
-<tr><td>API</td><td>274 Mo</td></tr>
+<tr><td>API</td><td>280 Mo</td></tr>
 <tr><td>Frontend</td><td>74 Mo</td></tr>
 <tr><td>Retriever (torch CPU, hors modèles)</td><td>2,23 Go</td></tr>
 </table>
@@ -69,7 +76,7 @@ Retriever (bge-m3, BM25, RRF, cross-encoder) ----&gt; Qdrant
 
 <p>Temps mesurés dans les conteneurs (CPU, modèles chargés) : environ 2 à 3 s de recherche en mode hybride et 6 à 8 s avec le reranker. La première requête est plus lente.</p>
 
-<h2>10. Limites et passage à l'échelle</h2>
+<h2>11. Limites et passage à l'échelle</h2>
 <ul>
 <li><b>Latence</b> : l'objectif de TTFT &lt; 500 ms n'est pas atteint (plusieurs secondes sur CPU). Pistes : GPU, reranker plus léger ou exporté en ONNX.</li>
 <li><b>Débit</b> : une recherche à la fois par retriever. Il faudrait plusieurs réplicas sur des machines avec GPU ; l'autoscaling de l'API seule ne suffit pas.</li>

@@ -65,3 +65,43 @@ metadata: { name: postgres, namespace: survivalops }
 spec:
   selector: { app: postgres }
   ports: [{ port: 5432 }]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: { name: neo4j, namespace: survivalops }
+spec:
+  serviceName: neo4j
+  replicas: 1
+  selector: { matchLabels: { app: neo4j } }
+  template:
+    metadata: { labels: { app: neo4j } }
+    spec:
+      # évite que Kubernetes injecte des variables NEO4J_* que l'image prendrait pour des réglages
+      enableServiceLinks: false
+      containers:
+        - name: neo4j
+          image: neo4j:5.26
+          ports: [{ containerPort: 7687 }]
+          env:
+            - name: NEO4J_USER
+              valueFrom: { secretKeyRef: { name: survivalops-secrets, key: NEO4J_USER } }
+            - name: PASSWORD
+              valueFrom: { secretKeyRef: { name: survivalops-secrets, key: NEO4J_PASSWORD } }
+            - { name: NEO4J_AUTH, value: "$(NEO4J_USER)/$(PASSWORD)" }
+          readinessProbe: { tcpSocket: { port: 7687 }, initialDelaySeconds: 20 }
+          resources:
+            requests: { cpu: 100m, memory: 512Mi }
+            limits: { memory: 1Gi }
+          volumeMounts: [{ name: data, mountPath: /data }]
+  volumeClaimTemplates:
+    - metadata: { name: data }
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources: { requests: { storage: 2Gi } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: neo4j, namespace: survivalops }
+spec:
+  selector: { app: neo4j }
+  ports: [{ port: 7687 }]

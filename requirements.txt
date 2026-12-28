@@ -72,3 +72,4 @@ uvicorn[standard]
 sse-starlette
 sqlalchemy[asyncio]
 asyncpg
+neo4j

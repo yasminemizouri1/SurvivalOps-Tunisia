@@ -14,6 +14,8 @@ function newMessage(role: ChatMessage["role"], content: string): ChatMessage {
     step: null,
     error: null,
     citations: [],
+    tool: null,
+    path: [],
     metrics: { ttftMs: null, totalMs: null, retrievalMs: null },
   };
 }
@@ -65,6 +67,9 @@ export function useChatStream() {
           break;
         case "sources":
           update((m) => ({ ...m, citations: event.citations }));
+          break;
+        case "tool":
+          update((m) => ({ ...m, tool: event.tool, path: event.path }));
           break;
         case "token":
           if (firstToken) {

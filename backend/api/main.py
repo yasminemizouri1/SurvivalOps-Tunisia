@@ -12,11 +12,17 @@ from typing import Any, Literal, cast
 from uuid import UUID, uuid4
 
 import anyio
-from fastapi import Depends, FastAPI, Request, Response
+from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from sqlalchemy.ext.asyncio import create_async_engine
 from sse_starlette.sse import EventSourceResponse
 
 from app.services.rag_engine import RagEngine
+from backend.agents.graph import SafeRouteGraph
+from backend.agents.inventory import Inventory
+from backend.agents.itinerary import ShelterRoute, routes_to_shelters
+from backend.agents.router import Decision, route
+from backend.agents.scenario import load_scenario
+from backend.agents.tools import graph_answer, sql_answer
 from backend.api.config import settings
 from backend.api.database import Message, Store
 from backend.api.llm import stream_answer
@@ -24,9 +30,15 @@ from backend.api.retrieval import RemoteEngine
 from backend.api.schemas import (
     CitationDTO,
     HealthResponse,
+    MapDTO,
     MessageDTO,
+    PositionDTO,
     QueryRequest,
+    ResourceEntryDTO,
+    ResourceInput,
+    ShelterRouteDTO,
     StreamChunkDTO,
+    SurvivorsDTO,
 )
 
 log = logging.getLogger("survivalops")
@@ -39,6 +51,15 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     try:
         app.state.store = Store(db_engine)
         await app.state.store.create_tables()
+        app.state.inventory = Inventory(db_engine)
+        await app.state.inventory.setup()
+        app.state.graph = SafeRouteGraph.connect(
+            settings.neo4j_uri, settings.neo4j_user, settings.neo4j_password
+        )
+        try:
+            await app.state.graph.setup()
+        except Exception:  # les documents et les calculs restent disponibles
+            log.exception("Neo4j injoignable : les itinéraires sont indisponibles")
         app.state.engine = (
             RemoteEngine(settings.retriever_url)
             if settings.retriever_url
@@ -48,6 +69,8 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         app.state.lock = asyncio.Semaphore(1)
         yield
     finally:
+        if graph := getattr(app.state, "graph", None):
+            await graph.close()
         await db_engine.dispose()
 
 
@@ -74,6 +97,32 @@ def event(**fields: Any) -> dict[str, str]:
     return {"data": StreamChunkDTO(**fields).model_dump_json(exclude_none=True)}
 
 
+async def tool_events(
+    app: FastAPI, decision: Decision, session_id: UUID, store: Store
+) -> AsyncIterator[dict[str, str]]:
+    """Calcul SQL ou graphe : réponse construite à partir des données, sans LLM."""
+    started = time.perf_counter()
+    path: list[str] = []
+    if decision.tool == "sql":
+        yield event(type="status", message="Calcul sur les stocks...")
+        answer = await sql_answer(decision, app.state.inventory)
+    else:
+        yield event(type="status", message="Recherche d'un itinéraire...")
+        answer, found = await graph_answer(decision, app.state.graph)
+        path = found.path if found else []
+    latency = round((time.perf_counter() - started) * 1000)
+    yield event(type="tool", tool=decision.tool, path=path)
+    yield event(type="token", content=answer)
+    await store.add_message(session_id, "assistant", answer, latency_ms=latency)
+    yield event(
+        type="done",
+        session_id=session_id,
+        ttft_ms=latency,
+        latency_ms=latency,
+        total_latency_ms=latency,
+    )
+
+
 async def chat_events(
     app: FastAPI, query: QueryRequest, store: Store
 ) -> AsyncIterator[dict[str, str]]:
@@ -90,6 +139,12 @@ async def chat_events(
     try:
         yield event(type="status", message="Recherche...", session_id=session_id)
         await store.add_message(session_id, "user", query.prompt)
+        decision = route(query.prompt)
+        log.info("Routage : %s (%s)", decision.tool, decision.reason)
+        if decision.tool != "rag":
+            async for item in tool_events(app, decision, session_id, store):
+                yield item
+            return
         search_started = time.perf_counter()
         mode = query.mode or settings.rag_mode
         passages = await search(app, query.prompt, query.top_k, mode)
@@ -170,6 +225,60 @@ async def chat_stream(
 @app.get("/api/v1/sessions/{session_id}/messages", response_model=list[MessageDTO])
 async def session_messages(session_id: UUID, store: Store = Depends(get_store)) -> list[Message]:
     return await store.messages(session_id)
+
+
+@app.get("/api/v1/map", response_model=MapDTO)
+async def map_data(request: Request) -> MapDTO:
+    inventory = request.app.state.inventory
+    stocks, survivors = await inventory.stocks(), await inventory.survivors()
+    scenario = load_scenario()
+    places = [
+        {**p, "survivors": survivors.get(p["id"], p["survivors"])} for p in scenario["places"]
+    ]
+    return MapDTO.model_validate({**scenario, "places": places, "resources": stocks})
+
+
+@app.put("/api/v1/shelters/{shelter_id}/survivors", status_code=204)
+async def set_survivors(shelter_id: str, body: SurvivorsDTO, request: Request) -> None:
+    if not await request.app.state.inventory.set_survivors(shelter_id, body.survivors):
+        raise HTTPException(404, "Abri introuvable.")
+
+
+@app.post("/api/v1/routes", response_model=list[ShelterRouteDTO])
+async def shelter_routes(position: PositionDTO, request: Request) -> list[ShelterRoute]:
+    """POST : la position ne figure ni dans l'URL ni dans les journaux d'accès."""
+    try:
+        return await routes_to_shelters(request.app.state.graph, position.lat, position.lon)
+    except Exception as error:
+        log.exception("Calcul des itinéraires impossible")
+        raise HTTPException(503, "Les itinéraires sont indisponibles (Neo4j).") from error
+
+
+@app.get("/api/v1/resources", response_model=list[ResourceEntryDTO])
+async def list_resources(request: Request) -> list[dict[str, Any]]:
+    return cast(list[dict[str, Any]], await request.app.state.inventory.entries())
+
+
+@app.post("/api/v1/resources", response_model=ResourceEntryDTO, status_code=201)
+async def add_resource(item: ResourceInput, request: Request) -> ResourceEntryDTO:
+    new_id = await request.app.state.inventory.add(item.type, item.quantity, item.unit)
+    return ResourceEntryDTO(id=new_id, **item.model_dump())
+
+
+@app.put("/api/v1/resources/{resource_id}", response_model=ResourceEntryDTO)
+async def update_resource(
+    resource_id: int, item: ResourceInput, request: Request
+) -> ResourceEntryDTO:
+    inventory = request.app.state.inventory
+    if not await inventory.update(resource_id, item.type, item.quantity, item.unit):
+        raise HTTPException(404, "Ressource introuvable.")
+    return ResourceEntryDTO(id=resource_id, **item.model_dump())
+
+
+@app.delete("/api/v1/resources/{resource_id}", status_code=204)
+async def delete_resource(resource_id: int, request: Request) -> None:
+    if not await request.app.state.inventory.remove(resource_id):
+        raise HTTPException(404, "Ressource introuvable.")
 
 
 @app.get("/health", response_model=HealthResponse)

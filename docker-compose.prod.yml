@@ -30,6 +30,18 @@ services:
       interval: 5s
       retries: 30
 
+  neo4j:
+    image: neo4j:5.26
+    restart: unless-stopped
+    environment:
+      NEO4J_AUTH: ${NEO4J_USER:?à définir dans .env}/${NEO4J_PASSWORD:?à définir dans .env}
+    volumes:
+      - neo4j_data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:7474"]
+      interval: 10s
+      retries: 30
+
   retriever:
     build: { context: ., dockerfile: Dockerfile.retriever }
     image: survivalops-retriever
@@ -54,6 +66,9 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB}
       RETRIEVER_URL: http://retriever:8100
+      NEO4J_URI: bolt://neo4j:7687
+      NEO4J_USER: ${NEO4J_USER}
+      NEO4J_PASSWORD: ${NEO4J_PASSWORD}
       RAG_MODE: hybrid
       LLM_MODE: ${LLM_MODE:-mock}
       LLM_API_KEY: ${LLM_API_KEY:-}
@@ -63,6 +78,7 @@ services:
     security_opt: ["no-new-privileges:true"]
     depends_on:
       postgres: { condition: service_healthy }
+      neo4j: { condition: service_healthy }
       retriever: { condition: service_healthy }
 
   frontend:
@@ -78,4 +94,5 @@ services:
 volumes:
   qdrant_data:
   pg_data:
+  neo4j_data:
   hf_models:

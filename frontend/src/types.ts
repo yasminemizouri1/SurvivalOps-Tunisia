@@ -2,6 +2,31 @@ export type RagMode = "rerank" | "hybrid";
 
 export type ScoreType = "cross_encoder" | "rrf" | "cosine";
 
+export type Tool = "rag" | "sql" | "graph";
+
+export type RiskLevel = "faible" | "moyen" | "eleve";
+
+export interface Place {
+  id: string;
+  name: string;
+  kind: "abri" | "hopital";
+  governorate: string;
+  zone: string;
+  lat: number;
+  lon: number;
+  capacity: number;
+  survivors: number;
+  risk_level: RiskLevel;
+}
+
+export interface MapData {
+  notice: string;
+  infected_zones: string[];
+  places: Place[];
+  roads: { source: string; target: string; km: number }[];
+  resources: { type: string; unit: string; quantity: number }[];
+}
+
 export interface Citation {
   doc_id: string;
   page: number;
@@ -16,6 +41,7 @@ export interface Citation {
 export type StreamEvent =
   | { type: "status"; message: string; session_id?: string }
   | { type: "sources"; citations: Citation[] }
+  | { type: "tool"; tool: Tool; path: string[] }
   | { type: "token"; content: string }
   | {
       type: "done";
@@ -44,5 +70,28 @@ export interface ChatMessage {
   step: string | null;
   error: string | null;
   citations: Citation[];
+  /** Outil SQL ou graphe utilisé à la place de la recherche documentaire. */
+  tool: Tool | null;
+  path: string[];
   metrics: Metrics;
+}
+
+export interface Position {
+  lat: number;
+  lon: number;
+}
+
+export interface ShelterRoute {
+  shelter_id: string;
+  /** Vide : aucun itinéraire sûr. */
+  path: string[];
+  approach_km: number | null;
+  total_km: number | null;
+}
+
+export interface ResourceEntry {
+  id: number;
+  type: string;
+  quantity: number;
+  unit: string;
 }

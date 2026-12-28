@@ -34,6 +34,9 @@ class Settings:
     embed_model: str = os.getenv("RAG_EMBED_MODEL", "BAAI/bge-m3")
     # vide : le moteur tourne dans le processus de l'API (développement)
     retriever_url: str = os.getenv("RETRIEVER_URL", "")
+    neo4j_uri: str = os.getenv("NEO4J_URI", "bolt://127.0.0.1:7687")
+    neo4j_user: str = os.getenv("NEO4J_USER", "neo4j")
+    neo4j_password: str = os.getenv("NEO4J_PASSWORD", "")
     database_url: URL = field(default_factory=_database_url)
 
 

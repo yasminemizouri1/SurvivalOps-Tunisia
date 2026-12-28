@@ -4,6 +4,9 @@
 !requirements-retriever.txt
 !app
 !backend
+!data
+data/*
+!data/sim
 !frontend
 frontend/node_modules
 frontend/dist

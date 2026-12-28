@@ -120,7 +120,7 @@ class RagEngine:
         from sentence_transformers import CrossEncoder, SentenceTransformer
 
         self.collection = collection
-        self.client = QdrantClient(url=qdrant_url, check_compatibility=False)
+        self.client = QdrantClient(url=qdrant_url, check_compatibility=False, timeout=60)
         if not self.client.collection_exists(collection):
             raise RuntimeError(f"La collection '{collection}' n'existe pas dans Qdrant.")
 
