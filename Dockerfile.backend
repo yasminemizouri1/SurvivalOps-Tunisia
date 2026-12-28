@@ -1,0 +1,21 @@
+# API FastAPI, sans modèles. docker build -f Dockerfile.backend -t survivalops-api .
+FROM python:3.11-slim AS build
+RUN python -m venv /venv
+COPY requirements-api.txt .
+RUN /venv/bin/pip install --no-cache-dir -r requirements-api.txt \
+ && /venv/bin/pip uninstall -y pip \
+ && find /venv -name __pycache__ -type d -prune -exec rm -rf {} + \
+ && find /venv -type d -name tests -prune -exec rm -rf {} +
+
+FROM python:3.11-slim
+ENV PYTHONUNBUFFERED=1 PATH=/venv/bin:$PATH
+WORKDIR /srv
+COPY --from=build /venv /venv
+COPY app app
+COPY backend backend
+RUN useradd --uid 10001 --create-home api
+# utilisateur non root
+USER 10001
+EXPOSE 8000
+HEALTHCHECK --interval=10s --timeout=8s --start-period=20s CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=7)"]
+CMD ["uvicorn", "backend.api.main:app", "--host", "0.0.0.0", "--port", "8000"]

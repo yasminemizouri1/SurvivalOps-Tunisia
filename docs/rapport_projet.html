@@ -1,0 +1,78 @@
+<h1>SurvivalOps Tunisia</h1>
+<p><i>Rapport technique, Projet Fédérateur IA &amp; Big Data (M2)<br/>Yasmine Mizouri et Ayoub Louati</i></p>
+
+<h2>1. Problématique</h2>
+<p>En situation de crise, l'information utile est dispersée dans de longs guides officiels, souvent en anglais (le manuel Sphere fait 458 pages). L'opérateur a besoin d'une réponse rapide, en français, et vérifiable. SurvivalOps Tunisia répond à une question à partir de ces guides et montre les passages utilisés. C'est un projet pédagogique : il ne remplace pas les services d'urgence.</p>
+
+<h2>2. Périmètre réalisé</h2>
+<table>
+<tr><th>Réalisé</th><th>Prévu au cadrage, non réalisé</th></tr>
+<tr><td>Ingestion des guides PDF dans Qdrant ; recherche hybride et reranker ; API FastAPI en streaming ; historique PostgreSQL ; interface React ; tests et CI ; conteneurs</td><td>Routeur agentique ; GraphRAG (Neo4j) ; carte Leaflet et calculs géospatiaux ; outils SQL d'inventaire ; multimodal</td></tr>
+</table>
+
+<h2>3. Architecture</h2>
+<pre>
+Navigateur (React + TypeScript)
+   |  POST /api/v1/chat/stream (SSE)
+nginx (port 8080, non root)
+   |
+API FastAPI  ----&gt; PostgreSQL (sessions, messages, citations)
+   |  \----------&gt; LLM Gemini (API compatible OpenAI)
+   |  HTTP
+Retriever (bge-m3, BM25, RRF, cross-encoder) ----&gt; Qdrant
+</pre>
+<p>En développement, le moteur tourne dans le processus de l'API. En production locale, il est isolé dans le service <i>retriever</i> : l'API reste petite et les modèles sont chargés une seule fois.</p>
+
+<h2>4. Données et recherche</h2>
+<p>Corpus : 16 guides PDF (CDC, OMS, Sphere, FEMA / Ready.gov), découpés par la méthode parent-document, soit 3 556 morceaux dans la collection <i>guides_bge</i> (bge-m3, 1 024 dimensions, distance cosinus).</p>
+<ol>
+<li>Recherche dense avec bge-m3 : la question en français retrouve des passages en anglais.</li>
+<li>BM25 sur la question traduite localement (opus-mt fr-en), car BM25 ne traverse pas les langues.</li>
+<li>Fusion RRF : score(d) = somme de 1 / (60 + rang(d)) sur les deux listes. Elle utilise les rangs, donc pas besoin de normaliser des scores différents.</li>
+<li>Cross-encoder bge-reranker-base sur 10 candidats.</li>
+</ol>
+
+<h2>5. Évaluation de la recherche (10 requêtes)</h2>
+<table>
+<tr><th>Mode</th><th>Recall@5 (page)</th><th>MRR@5</th><th>Temps moyen</th></tr>
+<tr><td>Vecteurs seuls</td><td>0,70</td><td>0,53</td><td>290 ms</td></tr>
+<tr><td>Hybride (BM25 + RRF)</td><td>0,90</td><td>0,63</td><td>904 ms</td></tr>
+<tr><td>Hybride + reranker</td><td>0,90</td><td>0,54</td><td>5 646 ms</td></tr>
+</table>
+<p>L'hybride apporte le gain principal. Le reranker n'améliore pas ces mesures et coûte environ 5 secondes sur CPU : l'API utilise donc le mode hybride par défaut, et le reranker reste disponible à la demande. Le benchmark n'accepte qu'une page par question, ce qui est sévère. Le MRR a été calculé à la main.</p>
+
+<h2>6. Évaluation des réponses (Ragas)</h2>
+<table>
+<tr><th>Évaluation (5 questions)</th><th>Faithfulness</th><th>Answer Relevance</th></tr>
+<tr><td>Avec la recherche réelle (hybride + reranker)</td><td>1,000</td><td>0,906</td></tr>
+<tr><td>Avec le passage de référence</td><td>1,000 (1er essai : 0,800)</td><td>0,915</td></tr>
+</table>
+<p>L'objectif de Faithfulness &ge; 0,85 est atteint sur cet échantillon, qui reste très petit. Le même modèle rédige et juge, et le juge a donné deux notes opposées à une même réponse. La justesse par rapport à la réponse attendue n'est pas mesurée. Le jeu de référence contient 15 triplets, dont 5 évalués.</p>
+
+<h2>7. API et interface</h2>
+<p>Les entrées sont validées par Pydantic v2. Le flux SSE envoie <i>status</i>, <i>sources</i>, <i>token</i>, <i>done</i> ou <i>error</i>. La recherche, bloquante, est exécutée dans un thread, une à la fois (sémaphore). Le bouton Stop coupe la connexion ; la réponse partielle est enregistrée avec le statut <i>partial</i>. L'interface affiche les citations cliquables, le texte des passages, le TTFT et la latence.</p>
+<p><img src="screenshots/chat_metriques.jpg" width="460"/></p>
+<p><img src="screenshots/source_drawer.jpg" width="460"/></p>
+
+<h2>8. Qualité et CI</h2>
+<p>46 tests Pytest sans base de données ni modèle (mocks), Ruff, Mypy en mode strict sur <i>app</i> et <i>backend</i>, et un workflow GitHub Actions sur chaque push et pull request. La couverture mesurée porte sur <i>app</i> et <i>backend</i> ; les scripts et le frontend ne sont pas testés.</p>
+
+<h2>9. Conteneurisation</h2>
+<p>Dockerfiles multi-stage, utilisateurs non root, sondes de santé et <i>docker-compose.prod.yml</i>.</p>
+<table>
+<tr><th>Image</th><th>Taille</th></tr>
+<tr><td>API</td><td>274 Mo</td></tr>
+<tr><td>Frontend</td><td>74 Mo</td></tr>
+<tr><td>Retriever (torch CPU, hors modèles)</td><td>2,23 Go</td></tr>
+</table>
+<p>L'objectif de moins de 350 Mo est tenu pour l'API et le frontend, pas pour le retriever, qui contient PyTorch. Les manifests Kubernetes (StatefulSets, Deployments, Ingress Nginx, HPA) sont écrits mais n'ont pas été déployés sur un cluster.</p>
+
+<p>Temps mesurés dans les conteneurs (CPU, modèles chargés) : environ 2 à 3 s de recherche en mode hybride et 6 à 8 s avec le reranker. La première requête est plus lente.</p>
+
+<h2>10. Limites et passage à l'échelle</h2>
+<ul>
+<li><b>Latence</b> : l'objectif de TTFT &lt; 500 ms n'est pas atteint (plusieurs secondes sur CPU). Pistes : GPU, reranker plus léger ou exporté en ONNX.</li>
+<li><b>Débit</b> : une recherche à la fois par retriever. Il faudrait plusieurs réplicas sur des machines avec GPU ; l'autoscaling de l'API seule ne suffit pas.</li>
+<li><b>10 millions de documents</b> : l'index BM25 est construit en mémoire au démarrage et ne tiendrait pas. Il faudrait les vecteurs creux de Qdrant (ou OpenSearch), la quantification des vecteurs, le sharding et une ingestion par lots distribuée.</li>
+<li><b>Résilience</b> : pas de reprise d'un flux SSE interrompu, pas d'authentification ni de limitation de débit.</li>
+</ul>

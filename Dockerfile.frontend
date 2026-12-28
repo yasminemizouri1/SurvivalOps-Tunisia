@@ -1,0 +1,16 @@
+# docker build -f Dockerfile.frontend -t survivalops-frontend .
+FROM node:22-alpine AS build
+WORKDIR /web
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+COPY frontend/ ./
+RUN npm run build
+
+# nginx non root : écoute sur 8080
+FROM nginxinc/nginx-unprivileged:1.27-alpine
+COPY frontend/nginx.conf /etc/nginx/templates/default.conf.template
+COPY --from=build /web/dist /usr/share/nginx/html
+# adresse de l'API, modifiable au lancement
+ENV API_URL=http://api:8000
+EXPOSE 8080
+HEALTHCHECK --interval=10s CMD ["wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
