@@ -6,62 +6,45 @@ Assistant décisionnel de gestion de crise pour opérateurs de protection civile
 
 > Projet Fédérateur IA & Big Data (M2) — scénario fictif, connaissances et méthodes réelles. Simulation pédagogique : ne remplace pas les services d'urgence.
 
-## Vision produit
+## Ce que fait l'application
 
-L'opérateur pose une question en langage naturel (par exemple « Nous sommes 150 survivants avec 8 jours de nourriture, une épidémie est signalée près de l'abri Alpha, que faire ? »). Le système :
+L'opérateur pose une question en français. Un routeur à règles choisit **un** outil :
 
-1. **route** la question vers le bon outil (agent) ;
-2. **récupère les preuves** dans les guides d'urgence (RAG hybride + reranker) ;
-3. **calcule** les stocks et besoins (SQL, aucun chiffre inventé par le LLM) ;
-4. **explore le graphe** abris / routes / menaces (Neo4j) ;
-5. **répond en streaming** avec citations, et met à jour un tableau de bord cartographique.
+1. **documents** : recherche hybride dans 16 guides d'urgence, puis réponse en streaming avec citations ;
+2. **calcul** : stocks et besoins calculés en SQL, sans LLM ;
+3. **itinéraire** : plus court chemin dans un graphe Neo4j qui évite les zones infectées, sans LLM.
 
-## Périmètre
+L'interface ajoute une carte (Grand Tunis, position de l'utilisateur, itinéraire vers chaque abri) et une
+page pour gérer les stocks et les survivants. **Abris, hôpitaux, routes, stocks et zones infectées sont
+fictifs.** Par défaut les réponses documentaires sont factices (`LLM_MODE=mock`) ; `LLM_MODE=gemini`
+active le LLM.
 
-Une plateforme intégrée qui démontre Hybrid RAG, GraphRAG, RAG multimodal (tranche limitée) et routage agentique contrôlé dans un seul scénario, avec une zone pilote Grand Tunis. **Tous les événements et états d'abris sont générés et fictifs.** La carte donne un contexte géographique, pas de menace en temps réel.
+### État d'avancement
+
+| Réalisé | Prévu au cadrage, non réalisé |
+|---|---|
+| Recherche dense + BM25 + RRF, reranker | RAG multimodal (tableaux, images) |
+| Routeur à règles, calculs SQL, graphe Neo4j | Planification combinant plusieurs outils, Text-to-SQL |
+| API FastAPI (SSE), interface React, carte | PostGIS, générateur d'événements simulés |
+| Tests, CI, Docker ; manifestes Kubernetes (non déployés) | Traçage Langfuse, garde-fous (PII, seuil de refus), cache |
+
+Limites des mesures : Recall@5 sur 10 questions (sans BM25 seul), Ragas sur 5 des 15 questions de
+référence, premier token en plusieurs secondes sur CPU (objectif : moins de 800 ms).
 
 ## Architecture
 
-```
-React (carte Leaflet + chat SSE)
-        │
-FastAPI async (Pydantic v2)
-        │
-Routeur agentique ──┬── RAG hybride : Qdrant (dense + BM25) + Cross-Encoder
-                    ├── SQL : PostgreSQL + PostGIS (inventaire, calculs)
-                    ├── Graphe : Neo4j (abris, routes, menaces)
-                    ├── Géospatial : find_safe_route (Neo4j, PostGIS en extension)
-                    └── Multimodal (tranche) : tableaux et images indexés dans Qdrant
-        │
-LLM + réponse citée      Évaluation : Ragas · Traçage : Langfuse
-```
-
-Schéma d'architecture (rendu automatiquement par GitHub) :
-
 ```mermaid
 flowchart TD
-    U[Utilisateur] --> UI[React Dashboard<br/>carte + chat SSE]
+    U[Utilisateur] --> UI[React : chat, carte, ressources]
     UI --> API[FastAPI async]
-    API --> R{Routeur agentique}
-    R --> H[Hybrid RAG<br/>BM25 + dense + reranker]
-    R --> G[GraphRAG]
-    R --> M[Multimodal<br/>tableaux / images]
-    R --> S[Resource SQL Tools]
-    R --> GEO[Geospatial Tools]
+    API --> R{Routeur à règles}
+    R --> H[Recherche hybride<br/>dense + BM25 + RRF]
+    R --> S[Calculs SQL]
+    R --> G[Itinéraire sûr]
     H --> Q[(Qdrant)]
-    M --> Q
+    H --> L[LLM : réponse citée]
+    S --> P[(PostgreSQL)]
     G --> N[(Neo4j)]
-    GEO --> N
-    S --> P[(PostgreSQL + PostGIS)]
-    GEO -.extension.-> P
-    H --> C[Contexte + preuves]
-    G --> C
-    M --> C
-    S --> C
-    GEO --> C
-    C --> L[LLM]
-    L --> A[Réponse + sources]
-    A --> UI
 ```
 
 ## Structure du dépôt
@@ -70,7 +53,7 @@ flowchart TD
 .github/workflows/   CI (ruff + pytest)
 backend/
   api/               FastAPI async, streaming SSE
-  agents/            routeur et outils (RAG, SQL, graphe, géospatial)
+  agents/            routeur et outils (SQL, graphe, itinéraires)
   tests/             pytest
 scripts/             ingestion du corpus, benchmarks, évaluation
 frontend/            React + Leaflet
@@ -93,7 +76,7 @@ Qdrant : http://localhost:6333/dashboard · Neo4j : http://localhost:7474
 
 ## Backlog MoSCoW
 
-Jalon final : **séance 7 (soutenance)**. MVP gelé à la fin de la semaine 1. Détail complet et critères d'acceptation : [docs/matrice_moscow_backlog.md](docs/matrice_moscow_backlog.md).
+Jalon final : **séance 7 (soutenance)**. MVP gelé à la fin de la semaine 1. Détail complet et critères d'acceptation : [docs/matrice_moscow_backlog.md](docs/matrice_moscow_backlog.md). Ci-dessous, le **plan initial** ; l'avancement réel est en haut de cette page.
 
 ### Must Have (indispensables)
 
@@ -159,7 +142,7 @@ Revue croisée obligatoire : chaque Pull Request est relue par l'autre membre.
 
 ## Documents du projet
 
-- [Fiche de cadrage](docs/fiche_cadrage_projet.md)
+- [Fiche de cadrage](docs/fiche_cadrage_projet.md) (plan initial, séance 1)
 - [Backlog MoSCoW](docs/matrice_moscow_backlog.md)
 - [Architecture détaillée](docs/architecture.md)
 - [Choix de la base vectorielle](docs/choix_base_vectorielle.md)
@@ -264,8 +247,6 @@ kubectl apply -f k8s/
 | Déplacement | graphe Neo4j | « Chemin de l'abri Alpha à l'hôpital B » |
 
 La carte et la page ressources sont dans l'interface (onglets). Données fictives : `data/sim/scenario.json`. En développement, lancer aussi Neo4j : `docker compose up -d neo4j`.
-
-**État réel** : le RAG multimodal, PostGIS, Langfuse et le générateur d'événements du cadrage ne sont pas réalisés. Le routeur est à règles.
 
 ### Position et gestion des stocks
 
